@@ -2,6 +2,12 @@
 
 Conventions and traps for the one-shot command line. Entry format: `date - what - why`.
 
+2026-11-13 - Parse module selectors before interactive dispatch, then accept only wizard visibility/help options around its mode token. Use NDesk for visibility toggles and stop entry detection at `--`. - A first-token check rejected `--prv -i`, stole a plugin's leading `-i`, and silently ignored unsupported wizard options; subprocess regressions cover dispatch while a callback audit covers every global alias, arity and option-looking value.
+
+2026-11-13 - Validate completion arguments before script output, policy probes or profile writes, using one shell-edition parser for validation and dispatch. - Extra tokens were silently ignored and a misspelled edition selected the detected shell instead; real subprocess failures and pure accepted-syntax checks protect both outcomes without changing real profiles.
+
+2026-11-13 - After discovering selectors, reparse global state with the selected module's option arity before dispatch or copying InputArgs, and rebuild module arguments with attached literal values. - The global-only pass could activate help from a plugin's `-i -h` value or remove a switch-looking value from a gadget's extra arguments; correcting only output encoding left the same bug in every other global field.
+
 2026-07-30 - `-s` NOW MEANS THE FIRST LINE OF STDIN, EVERYWHERE, and the reading lives in
 `Helpers/Core/StdinCommandReader.cs` so the ViewState plugin's own `-s` gets the same
 answer as the CLI (it used `Console.ReadLine()` and silently built a signed ViewState

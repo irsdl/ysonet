@@ -343,7 +343,10 @@ a branch that bypasses the boundary is caught.
 
 `--prv|--display-private` widens what the tool LISTS. A contributor may keep
 unpublished gadgets and plugins in the git-ignored `Generators\Private\` and
-`Plugins\Private\` folders, which the csproj already compiles. A gadget declares
+`Plugins\Private\` folders. The csproj compiles these only with
+`IncludePrivateModules=true`; `PrivateBuildRoot` must point outside the public
+checkout. Ordinary builds exclude them. The visibility flag cannot load modules
+absent from the running binary. A gadget declares
 itself private with `GadgetTags.Private` in its `Labels()`; a plugin declares it
 with `IPlugin.IsPrivate()`. Without the flag, such a module is absent from
 `--fullhelp`, `--credit`, `--list`, `--sf`, `--raf`, `--category`, the
@@ -399,7 +402,7 @@ both pipes concurrently and share a 15-second deadline for process exit and EOF.
 The wizard scopes QuickEdit changes with `IDisposable`, restoring the original flags
 when the session ends, including exceptions.
 
-`completion` is a first-arg subcommand (like `interactive`/`wizard`) that manages
+`completion` is a first-arg subcommand that manages
 PowerShell tab completion for end users. The recommended path is per-session and
 needs no install: `ysonet completion powershell | Out-String | Invoke-Expression`
 (execution policy restricts script files, not IEval'd strings, so it works even
@@ -451,8 +454,11 @@ in `Helpers/CompletionCommand.cs`.
    shared gadget/plugin runner, restoring stdout before writing the returned data.
    `ValidateKnownOptions` checks global and selected-module option metadata without
    invoking module option callbacks again; plugin-owned selectors remain plugin-owned.
-   It resolves output encoding using that complete vocabulary so a module alias such
-   as `-of` cannot be mistaken for `-o f`.
+   After selector discovery it resets and reparses global state with that complete
+   vocabulary before mode selection and `InputArgs` assignment. A module alias such
+   as `-of` cannot be mistaken for `-o f`, and a module value such as `-h` cannot
+   activate global help. Module-only arguments are rebuilt with attached values so
+   switch-looking strings survive the later module parse.
    `GetDefaultOutputFormat()` picks base64 for BinaryFormatter/ObjectStateFormatter/
    MessagePackTypeless(+Lz4)/SharpSerializerBinary. LosFormatter is already base64.
 
@@ -548,9 +554,12 @@ calls `Environment.Exit`; it returns a `RunResult`:
 `Program.Main` was rewired onto these with byte-identical CLI output (regression tested).
 
 **Interactive mode** (`Interactive/`, wizard-first) is an extra entry mode, detected in
-`Main` before option parsing via `IsInteractiveInvocation` (triggers `interactive`,
-`wizard`, `-i`, `--interactive` as the FIRST arg only, so an option value cannot trigger
-it). The top menu (`Wizard.cs`) offers gadget build, plugin build, formatter search, the
+`Main` after global option parsing via `IsInteractiveInvocation`. It accepts
+`interactive`, `wizard`, `-i`, or `--interactive`, with visibility flags and help
+in either order. Entry parsing honors option termination and refuses unsupported
+arguments. Module selectors take precedence so plugin `-i` options keep their
+meaning even before `-p`; option values cannot trigger the wizard. The top menu
+(`Wizard.cs`) offers gadget build, plugin build, formatter search, the
 run-all-formatters sweep, credits, help, and a check-for-updates entry (which calls
 `Helpers/UpdateChecker.cs`). The gadget picker can be narrowed by category **on request,
 inside** the "Build a gadget payload" flow (not a separate top-menu path): the module

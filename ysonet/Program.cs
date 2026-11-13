@@ -107,21 +107,8 @@ namespace ysonet
                 System.Environment.Exit(Helpers.Core.IsolatedSelfTest.RunChild());
             }
 
-            // Interactive mode is an extra entry mode, detected before normal
-            // option parsing so the one-shot CLI is completely unchanged. It is
-            // only triggered when the user is not running a plugin (plugins own
-            // -i inside their own argv).
-            if (IsInteractiveInvocation(args))
-            {
-                // Interactive mode never reaches the OptionSet, so the private
-                // visibility flag is read straight from argv here.
-                int interactiveCode = ysonet.Interactive.InteractiveMode.Run(
-                    PrivateModulePolicy.WantsPrivate(args));
-                System.Environment.Exit(interactiveCode);
-            }
-
             // `ysonet completion ...` manages shell tab completion (print/install/
-            // uninstall/status). Detected as a first-arg subcommand, like interactive.
+            // uninstall/status). Detected as a first-arg subcommand.
             if (Helpers.CompletionCommand.IsInvocation(args))
             {
                 System.Environment.Exit(Helpers.CompletionCommand.Run(args));
@@ -132,6 +119,32 @@ namespace ysonet
             try
             {
                 List<string> commandArgsExtra = options.Parse(args);
+
+                // Read selectors first: a plugin can own -i even when it precedes
+                // -p. Interactive entry only accepts its own small option set,
+                // so payload options and misspellings cannot be silently ignored.
+                if (plugin_name == "" && gadget_name == "" && IsInteractiveInvocation(args))
+                {
+                    List<string> interactiveExtra = InteractiveEntryOptions().Parse(args);
+                    if (interactiveExtra.Count != 1)
+                        throw new ArgumentException("Unknown option or unexpected argument in interactive mode: "
+                            + interactiveExtra[1] + ". Use 'ysonet -i --help' for its options.");
+                    if (show_help)
+                    {
+                        Console.WriteLine("Usage: ysonet.exe <-i|--interactive|interactive|wizard> [--prv|--display-private] [--help]");
+                        Console.WriteLine("Start the interactive wizard. Visibility flags and help may appear before or after the mode.");
+                        Console.WriteLine("Choose payload settings in the wizard; use -g or -p for a one-shot command.");
+                        return;
+                    }
+                    Environment.Exit(ysonet.Interactive.InteractiveMode.Run(
+                        PrivateModulePolicy.WantsPrivate(args)));
+                }
+
+                // The first pass discovers selectors but cannot know a module's
+                // option arity. Re-read globals with that vocabulary before acting
+                // on a switch or copying it into the generation context.
+                if (plugin_name != "" || gadget_name != "")
+                    commandArgsExtra = ValidateKnownOptions(args, true);
 
                 if (test && testClr2)
                     throw new OptionException(
@@ -163,7 +176,7 @@ namespace ysonet
 
             // No arguments is an information request; an incomplete command is not.
             if (args.Length == 0) show_help = true;
-            if (!runMyTest && !isSearchFormatterAndRunMode)
+            if (plugin_name == "" && gadget_name == "" && !runMyTest && !isSearchFormatterAndRunMode)
                 ValidateKnownOptions(args);
 
             // A module whose visibility declaration could not be read is treated as
@@ -416,12 +429,6 @@ namespace ysonet
 
         }
 
-        // Detects whether the user asked for interactive mode. Triggers, and only
-        // as the first argument so they cannot collide with an option value (for
-        // example -c "interactive"):
-        //   ysonet.exe interactive | wizard | -i | --interactive
-        // Because the trigger must be first, a plugin or gadget run (which starts
-        // with -p/-g) is never mistaken for interactive mode.
         // A module whose Labels() / IsPrivate() could not be read is listed as
         // PUBLIC, so a broken module can never be swallowed by the visibility rule.
         // That guess is worth reporting, but only to someone debugging: it goes to
@@ -443,14 +450,24 @@ namespace ysonet
             if (args == null || args.Length == 0)
                 return false;
 
-            string first = args[0];
-            if (first == null)
-                return false;
+            // Only entry options may precede the mode. Do not scan arbitrary
+            // tokens: a command value or a token after -- must stay data.
+            List<string> extra = InteractiveEntryOptions().Parse(args.TakeWhile(a => a != "--"));
+            string first = extra.Count == 0 ? null : extra[0];
 
             return string.Equals(first, "-i", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(first, "--interactive", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(first, "interactive", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(first, "wizard", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static OptionSet InteractiveEntryOptions()
+        {
+            return new OptionSet
+            {
+                { PrivateModulePolicy.FlagOptionName, v => { } },
+                { "h|help", v => { } }
+            };
         }
 
         // Parse the repeated --category=axis=value values and dispatch. Two shapes:
@@ -603,7 +620,7 @@ namespace ysonet
 
         // NDesk returns unknown arguments to support module-specific options. Check
         // against the selected modules without invoking their option callbacks twice.
-        private static void ValidateKnownOptions(string[] args)
+        private static List<string> ValidateKnownOptions(string[] args, bool reparseGlobals = false)
         {
             var sets = new List<OptionSet>();
             if (plugin_name != "")
@@ -623,6 +640,7 @@ namespace ysonet
             // Resolve the encoding with the complete option vocabulary. The global
             // parser alone treats a module's -of as -o with the value "f".
             outputformat = "";
+            var moduleArguments = new List<string>();
             var accepted = new OptionSet();
             var seen = new HashSet<string>(StringComparer.Ordinal);
             foreach (OptionSet set in sets)
@@ -639,9 +657,19 @@ namespace ysonet
                     foreach (string name in option.GetNames())
                     {
                         if (!seen.Add(name)) continue;
+                        Option global = options.FirstOrDefault(o => o.GetNames().Contains(name));
                         accepted.Add(name + suffix, value =>
                         {
                             if (outputEncoding) outputformat = value;
+                            if (reparseGlobals)
+                            {
+                                string argument = "--" + name + (option.OptionValueType == OptionValueType.None
+                                    ? (value == null ? "-" : "+") : "=" + value);
+                                if (global != null && global.OptionValueType == option.OptionValueType)
+                                    options.Parse(new[] { argument });
+                                else
+                                    moduleArguments.Add(argument);
+                            }
                             int number;
                             if (variant && !int.TryParse(value, out number))
                                 throw new OptionException("Invalid option --" + name
@@ -650,9 +678,21 @@ namespace ysonet
                     }
                 }
             }
+            if (reparseGlobals) ResetGlobalArguments();
             List<string> extra = accepted.Parse(args);
             if (extra.Count > 0)
                 throw new ArgumentException("Unknown option or unexpected argument: " + extra[0]);
+            return moduleArguments;
+        }
+
+        private static void ResetGlobalArguments()
+        {
+            outputformat = outputpath = gadget_name = bridged_gadget_chain = formatter_name = "";
+            searchFormatter = cmd = plugin_name = listCategory = listOption = "";
+            rawcmd = cmdstdin = test = testClr2 = minify = useSimpleType = false;
+            show_help = show_credit = show_fullhelp = show_private = isDebugMode = false;
+            isSearchFormatterAndRunMode = runMyTest = checkUpdate = dosAcknowledged = legacyFx = false;
+            rawCategoryValues.Clear();
         }
 
         private static void WriteOutputOrFail(string outputformat, object raw, bool showOutputLength, string outputFilePath)

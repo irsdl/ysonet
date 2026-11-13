@@ -1,5 +1,9 @@
 using System;
 using System.IO;
+using System.Linq;
+using System.Reflection;
+using NDesk.Options;
+using ysonet.Helpers;
 
 namespace ysonet.Tests
 {
@@ -15,6 +19,12 @@ namespace ysonet.Tests
             Run("Payload and debug streams stay separate", CliPayloadStreamsStaySeparate);
             Run("Explicit help and discovery succeed on stdout", CliInformationSucceeds);
             Run("Plugin option aliases preserve the requested output encoding", CliPluginOptionAliases);
+            Run("Module option values cannot activate global switches", CliModuleValuesStayValues);
+            Run("Interactive aliases and visibility flags work in either order", CliInteractiveArgumentOrder);
+            Run("Interactive entry respects values, module selectors and option termination", CliInteractiveArgumentBoundaries);
+            Run("Every global option alias preserves values, arity and ordering", CliGlobalOptionAliases);
+            Run("The wizard refuses every one-shot global option without executing it", CliWizardRejectsOneShotOptions);
+            Run("Completion rejects unknown and conflicting arguments before acting", CliCompletionArguments);
         }
 
         private static void AssertCliFailure(string args, string diagnostic)
@@ -25,6 +35,175 @@ namespace ysonet.Tests
             AssertEqual("", output, args + " must leave stdout empty");
             AssertTrue(error.IndexOf(diagnostic, StringComparison.OrdinalIgnoreCase) >= 0,
                 args + " must explain " + diagnostic + "; got: " + error);
+        }
+
+        private static void CliModuleValuesStayValues()
+        {
+            foreach (string value in new[] { "-h", "--help", "--fullhelp" })
+                AssertCliFailure("-p ThirdPartyGadgets -i " + value + " -g NoSuchGadget -f Json.NET", "does not exist");
+            AssertCliFailure("-p ThirdPartyGadgets -i --testclr2 -t -g NoSuchGadget -f Json.NET", "does not exist");
+        }
+
+        private static void CliInteractiveArgumentOrder()
+        {
+            foreach (string mode in new[] { "-i", "--interactive", "interactive", "wizard" })
+            {
+                foreach (string visibility in new[] { "--prv", "--display-private" })
+                {
+                    foreach (string args in new[] { mode + " " + visibility, visibility + " " + mode })
+                    {
+                        int exit; string output, error;
+                        AssertTrue(TryRunYsonet(args, "", out exit, out output, out error), "the CLI is built");
+                        // Redirected stdin cannot supply console keys. Reaching the menu
+                        // proves real dispatch without leaving an interactive child alive.
+                        AssertTrue(error.Contains("Build a gadget payload"), args + " opens the wizard: " + error + output);
+                        AssertTrue(exit != 0 && error.Contains("Interactive mode error:"), "closed console input ends the wizard");
+                        AssertEqual("", output, "the wizard leaves the payload stream empty");
+                    }
+                }
+            }
+        }
+
+        private static void CliInteractiveArgumentBoundaries()
+        {
+            AssertCliFailure("-- -i --prv", "Unknown");
+            AssertCliFailure("--prv -c -i", "Missing arguments");
+            AssertCliFailure("--command interactive", "Missing arguments");
+            AssertCliFailure("--command wizard", "Missing arguments");
+            AssertCliFailure("-i ignored -p ThirdPartyGadgets -g NoSuchGadget -f Json.NET", "does not exist");
+            AssertCliFailure("--prv -i --no-such-option", "Unknown");
+            AssertCliFailure("-i --no-such-option", "Unknown");
+            AssertCliFailure("-i --command ignored", "Unknown");
+            AssertCliFailure("--prv -i -- --display-private", "Unknown");
+            foreach (string mode in new[] { "-i", "--interactive", "interactive", "wizard" })
+            {
+                int exit; string output, error;
+                AssertTrue(TryRunYsonet("--prv " + mode + " --help", "", out exit, out output, out error), "the CLI is built");
+                AssertEqual(0, exit, "interactive help succeeds");
+                AssertTrue(output.Contains("Usage:") && output.Contains("--display-private"), "interactive help documents its accepted arguments");
+                AssertEqual("", error, "interactive help has no error");
+            }
+        }
+
+        private static void CliGlobalOptionAliases()
+        {
+            // Exercise the real callbacks without entering Main or executing a mode.
+            // Restore every field so this catalogue-wide audit cannot affect later rows.
+            var fields = typeof(ysonet.Program).GetFields(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)
+                .Where(f => !f.IsInitOnly && !f.IsLiteral && f.FieldType != typeof(OptionSet)).ToArray();
+            object[] saved = fields.Select(f => f.GetValue(null)).ToArray();
+            string[] categories = ysonet.Program.rawCategoryValues.ToArray();
+            Action restore = () =>
+            {
+                for (int i = 0; i < fields.Length; i++) fields[i].SetValue(null, saved[i]);
+                ysonet.Program.rawCategoryValues.Clear();
+                ysonet.Program.rawCategoryValues.AddRange(categories);
+            };
+            Func<string[], string> parse = argv =>
+            {
+                restore();
+                AssertEqual(0, ysonet.Program.options.Parse(argv).Count, "all supplied arguments were consumed");
+                return string.Join("\n", fields.Select(f => f.Name + "=" + f.GetValue(null)))
+                    + "\n" + string.Join("\n", ysonet.Program.rawCategoryValues);
+            };
+            try
+            {
+                int aliases = 0;
+                foreach (Option option in ysonet.Program.options)
+                {
+                    foreach (string value in option.OptionValueType == OptionValueType.None
+                        ? new[] { "" } : new[] { "literal value", "-i", "--interactive", "interactive", "wizard", "--prv", "--" })
+                    {
+                        string first = "--" + option.GetNames()[0];
+                        string expected = parse(value == "" ? new[] { first } : new[] { first + "=" + value });
+                        foreach (string name in option.GetNames())
+                        {
+                            aliases++;
+                            foreach (string token in new[] { "-" + name, "--" + name })
+                            {
+                                // A bare -- terminates parsing even with a pending
+                                // value; its literal spelling needs the attached form.
+                                string[] argv = value == "" ? new[] { token }
+                                    : value == "--" ? new[] { token + "=" + value } : new[] { token, value };
+                                AssertEqual(expected, parse(argv), "alias " + token + " preserves " + value);
+                                string[] reordered = argv.Concat(new[] { "--debugmode" }).ToArray();
+                                AssertEqual(parse(reordered), parse(new[] { "--debugmode" }.Concat(argv).ToArray()),
+                                    token + " is independent of flag order");
+                                if (value != "")
+                                    AssertEqual(expected, parse(new[] { token + "=" + value }), token + " accepts an attached value");
+                                else
+                                    AssertEqual(expected, parse(new[] { token + "+" }), token + " accepts explicit enable");
+                            }
+                        }
+                    }
+                    if (option.OptionValueType == OptionValueType.Required)
+                    {
+                        foreach (string[] argv in new[] { new[] { "--" + option.GetNames()[0] },
+                            new[] { "--" + option.GetNames()[0], "--" } })
+                        {
+                            restore();
+                            bool refused = false;
+                            try { ysonet.Program.options.Parse(argv); }
+                            catch (OptionException) { refused = true; }
+                            AssertTrue(refused, option.Prototype + " refuses a missing value, including before --");
+                        }
+                    }
+                }
+                AssertTrue(aliases > 100, "the complete global option vocabulary was exercised");
+            }
+            finally { restore(); }
+        }
+
+        private static void CliCompletionArguments()
+        {
+            // Keep the harmless script query first so the unchanged-code failure
+            // is established without ever reaching a profile-changing command.
+            AssertCliFailure("completion powershell --no-such-option", "Unknown");
+            foreach (string args in new[] { "completion help unexpected", "completion status --no-such-option",
+                "completion install typo", "completion install pwsh powershell",
+                "completion uninstall --force", "completion remove pwsh powershell" })
+                AssertCliFailure(args, "argument");
+            // Validate accepted setup syntax without changing any real profile.
+            foreach (string edition in new[] { "pwsh", "powershellcore", "ps7", "7",
+                "powershell", "windowspowershell", "ps", "ps5", "5" })
+            {
+                foreach (string force in new[] { "force", "-f", "--force" })
+                {
+                    AssertTrue(CompletionCommand.ValidateArguments(new[] { "completion", "install", edition, force }, "install") == null,
+                        "the edition and force aliases are accepted");
+                    AssertTrue(CompletionCommand.ValidateArguments(new[] { "completion", "install", force, edition }, "install") == null,
+                        "force can precede the edition");
+                }
+                foreach (string command in new[] { "uninstall", "remove" })
+                    AssertTrue(CompletionCommand.ValidateArguments(new[] { "completion", command, edition }, command) == null,
+                        "uninstall aliases accept each edition");
+            }
+            string expected = null;
+            foreach (string alias in new[] { "powershell", "pwsh", "ps" })
+            {
+                int exit; string output, error;
+                AssertTrue(TryRunYsonet("completion " + alias, out exit, out output, out error), "CLI exists");
+                AssertEqual(0, exit, alias + " emits the completion script");
+                AssertEqual("", error, "the script stream has no diagnostics");
+                if (expected == null) expected = output;
+                else AssertEqual(expected, output, "completion script aliases agree");
+            }
+        }
+
+        private static void CliWizardRejectsOneShotOptions()
+        {
+            foreach (Option option in ysonet.Program.options)
+            {
+                if (option.GetNames().Contains("help") || option.GetNames().Contains("display-private"))
+                    continue;
+                foreach (string name in option.GetNames())
+                {
+                    string token = (name.Length == 1 ? "-" : "--") + name;
+                    string args = "-i " + token
+                        + (option.OptionValueType == OptionValueType.None ? "" : " NoSuchModuleOrValue");
+                    AssertCliFailure(args, "Unknown");
+                }
+            }
         }
 
         private static void CliIncompleteRequestsFail()

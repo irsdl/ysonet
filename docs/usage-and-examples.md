@@ -10,6 +10,11 @@ Back to [documentation index](README.md).
 `--help` prints a compact command guide. Use `--fullhelp` for the complete catalogue
 and global options, or `-g <name> -h` / `-p <name> -h` for one module.
 
+Global switches are resolved with the selected module's option vocabulary.
+A module option value such as `-h` stays a value rather than selecting global
+help. A bare `--` ends option parsing; use an attached value such as
+`--command=--` when the literal input is `--`.
+
 ## Command line
 
 Use `ysonet.exe --fullhelp` to see the full details. You can also see a specific gadget's or plugin's help:
@@ -693,8 +698,13 @@ result names no 4.x assembly anywhere. Note that any option a plugin does not re
 ## Private gadgets and plugins (`--display-private`)
 
 A contributor can keep unpublished gadgets and plugins in the git-ignored
-`ysonet/Generators/Private/` and `ysonet/Plugins/Private/` folders, which the build
-already compiles. Such a module can declare itself PRIVATE, and then YSoNet does not
+`ysonet/Generators/Private/` and `ysonet/Plugins/Private/` folders. Ordinary builds
+exclude these sources. A private build must opt in with
+`-p:IncludePrivateModules=true` and set `PrivateBuildRoot` to an output directory
+outside the public checkout. `--prv` only widens listings in the binary being run;
+it cannot load modules that were not compiled into that binary.
+
+Such a module can declare itself PRIVATE, and then YSoNet does not
 LIST it: it is absent from `--help`, `--fullhelp`, `--credit`, `--list`, `--sf`,
 `--raf`, `--category`, the "not supported" suggestion lists, tab completion, and
 every interactive screen. The point is recording and documentation hygiene - a demo
@@ -706,7 +716,13 @@ research.
 ./ysonet.exe --list gadgets --display-private
 ./ysonet.exe --help --prv
 ./ysonet.exe -i --prv
+./ysonet.exe --prv -i
 ```
+
+The wizard also accepts `--display-private` in either position. Use
+`ysonet.exe -i --help` for its entry options. Set payload options inside the
+wizard, or use a one-shot `-g`/`-p` command; unsupported wizard arguments fail
+with an error instead of being ignored.
 
 Two things do not change:
 

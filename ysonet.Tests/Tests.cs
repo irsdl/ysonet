@@ -2857,6 +2857,10 @@ namespace ysonet.Tests
             AssertTrue(PrivateModulePolicy.WantsPrivate(new string[] { "-i", "--prv" }), "-i --prv");
             AssertTrue(PrivateModulePolicy.WantsPrivate(new string[] { "-i", "--display-private" }), "-i --display-private");
             AssertTrue(PrivateModulePolicy.WantsPrivate(new string[] { "interactive", "--prv" }), "interactive --prv");
+            AssertTrue(PrivateModulePolicy.WantsPrivate(new string[] { "--display-private", "-i" }), "visibility before the mode");
+            AssertTrue(!PrivateModulePolicy.WantsPrivate(new string[] { "-i", "--prv", "--display-private-" }), "the last toggle wins");
+            AssertTrue(PrivateModulePolicy.WantsPrivate(new string[] { "--prv-", "-i", "--display-private+" }), "an explicit enable wins");
+            AssertTrue(!PrivateModulePolicy.WantsPrivate(new string[] { "-i", "--", "--prv" }), "a terminated option is data");
 
             AssertTrue(!PrivateModulePolicy.WantsPrivate(new string[] { "-i" }), "-i alone");
             AssertTrue(!PrivateModulePolicy.WantsPrivate(new string[] { "-i", "--private" }), "a lookalike is not the flag");

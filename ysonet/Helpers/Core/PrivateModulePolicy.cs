@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using NDesk.Options;
 using ysonet.Generators;
 using ysonet.Plugins;
 
@@ -122,24 +123,15 @@ namespace ysonet.Helpers.Core
 
         // ---- Interactive entry -------------------------------------------------
 
-        // Pre-parse scan for interactive mode, which is dispatched before any option
-        // parsing and therefore never reaches the OptionSet. Only the two exact
-        // tokens count, matched case-sensitively like NDesk matches an option name,
-        // so `ysonet -i --prv` and `ysonet -i --display-private` behave the same as
-        // the flag does on the one-shot CLI.
+        // Use the CLI parser for interactive visibility too: repeated flags,
+        // +/- toggles and -- termination must mean the same thing on both paths.
         public static bool WantsPrivate(string[] args)
         {
             if (args == null)
                 return false;
-            foreach (string a in args)
-            {
-                if (a == null)
-                    continue;
-                if (string.Equals(a, ShortFlagName, StringComparison.Ordinal)
-                    || string.Equals(a, LongFlagName, StringComparison.Ordinal))
-                    return true;
-            }
-            return false;
+            bool showPrivate = false;
+            new OptionSet { { FlagOptionName, v => showPrivate = v != null } }.Parse(args);
+            return showPrivate;
         }
     }
 }

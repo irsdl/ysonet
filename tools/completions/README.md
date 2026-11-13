@@ -41,6 +41,13 @@ is on in every new window:
 .\ysonet.exe completion uninstall   # remove it again (deletes the file if empty)
 ```
 
+`install` and `uninstall` accept an optional `pwsh` or `powershell` edition.
+`install` also accepts `force`, `-f`, or `--force`, before or after the edition.
+`remove` is an alias for `uninstall`; `pwsh` and `ps` are aliases for the
+`powershell` script command. Script, status and help commands accept no extra
+arguments. Unknown arguments and conflicting editions fail before any profile
+change or script output.
+
 Why PowerShell 7+ only: a profile is a script *file*, so it only loads if the
 execution policy allows unsigned local scripts. Windows PowerShell 5.1 is often
 `AllSigned` or `Restricted` (which block it), and we do not want to ask you to

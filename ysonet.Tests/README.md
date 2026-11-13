@@ -71,6 +71,13 @@ deserialization. `CliContractTests.cs` owns these checks. The focused entry poin
 runs the sink-probe check, whose successful non-sink fixture is a test-runner child
 that returns zero without writing a record. It also runs the existing Resx subprocess
 runtime-effect check against the test-owned sink, covering the short `-of` alias.
+It also exercises all global option aliases, required values, attached values and
+flag ordering through their real callbacks; wizard aliases, visibility flags, help,
+option termination and plugin `-i` precedence are checked in real subprocesses.
+Completion argument validation covers script aliases, unknown arguments, shell
+edition aliases, force ordering and conflicts without editing real profiles.
+Module-value checks also ensure values such as `-h` do not activate global
+switches before the module parses them.
 
 ### Option metadata
 

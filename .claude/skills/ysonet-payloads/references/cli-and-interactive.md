@@ -57,8 +57,17 @@ YSoNet has four main entry modes:
 .\ysonet.exe --fullhelp
 ```
 
-`interactive`, `wizard`, `-i`, and `--interactive` start the wizard only when they are
-the first argument. `completion` is another first-argument subcommand.
+`interactive`, `wizard`, `-i`, and `--interactive` start the wizard. Its visibility
+flags (`--prv`, `--display-private`) and `-h`/`--help` may appear before or after
+the mode. For example, `--prv -i` and `-i --prv` are equivalent. Other wizard
+arguments are rejected; choose payload settings in its editor. A one-shot module
+selector keeps plugin `-i` options in the plugin's argument list. `completion`
+and `doctor` are first-argument subcommands.
+
+Completion script, status and help commands reject extra arguments. Completion
+`install`/`uninstall` accept an optional shell edition; only `install` accepts
+`force`/`-f`/`--force`. Unknown arguments and conflicting editions fail before
+script output or profile changes.
 
 ## One-shot gadget commands
 
@@ -93,6 +102,10 @@ the selected plugin's help:
 .\ysonet.exe --list options -p <Plugin>
 ```
 
+Module option values retain their literal meaning even when they look like a
+global switch, such as `-h`. Global options are resolved with the selected module's
+option vocabulary before choosing a mode or configuring generation.
+
 ## Global arguments
 
 | Argument | Meaning |
@@ -125,6 +138,11 @@ the selected plugin's help:
 | `--runmytest` | Developer testing-arena entry point. It is not part of ordinary payload use. |
 
 `-t` and `--testclr2` select different runtimes and cannot be combined.
+
+`--prv` exposes only modules already compiled into the running binary. Ordinary
+builds exclude private sources. A local private build needs
+`-p:IncludePrivateModules=true` and `PrivateBuildRoot` outside the public checkout;
+run the executable from that separate output directory.
 
 ## Discovery and help
 

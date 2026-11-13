@@ -47,6 +47,13 @@ namespace ysonet.Helpers
         public static int Run(string[] args)
         {
             string sub = args.Length >= 2 ? (args[1] ?? "").Trim().ToLowerInvariant() : "";
+            string argumentError = ValidateArguments(args, sub);
+            if (argumentError != null)
+            {
+                Console.Error.WriteLine(argumentError);
+                Console.Error.WriteLine("Use 'ysonet completion --help' for accepted arguments.");
+                return 2;
+            }
 
             switch (sub)
             {
@@ -77,6 +84,27 @@ namespace ysonet.Helpers
                     PrintHelp();
                     return -1;
             }
+        }
+
+        // Validate before any script output, policy probe or profile write.
+        internal static string ValidateArguments(string[] args, string sub)
+        {
+            bool install = sub == "install";
+            bool profileCommand = install || sub == "uninstall" || sub == "remove";
+            ShellKind edition = ShellKind.Unknown;
+            for (int i = 2; i < args.Length; i++)
+            {
+                string token = (args[i] ?? "").Trim().ToLowerInvariant();
+                if (install && (token == "force" || token == "-f" || token == "--force"))
+                    continue;
+                ShellKind requested = ParseEditionToken(token);
+                if (!profileCommand || requested == ShellKind.Unknown)
+                    return "Unknown completion argument: " + args[i];
+                if (edition != ShellKind.Unknown && requested != edition)
+                    return "Conflicting completion edition arguments: choose powershell or pwsh.";
+                edition = requested;
+            }
+            return null;
         }
 
         // ---- subcommands -------------------------------------------------------
@@ -113,12 +141,8 @@ namespace ysonet.Helpers
             // Target: an explicit request wins; otherwise the shell we are in;
             // when that is unknown, fall back to pwsh (the only persistable host).
             string req = (explicitShell ?? "").Trim().ToLowerInvariant();
-            ShellKind target;
-            if (req == "pwsh" || req == "powershellcore" || req == "ps7" || req == "7")
-                target = ShellKind.PowerShellCore;
-            else if (req == "powershell" || req == "windowspowershell" || req == "ps" || req == "ps5" || req == "5")
-                target = ShellKind.WindowsPowerShell;
-            else
+            ShellKind target = ParseEditionToken(req);
+            if (target == ShellKind.Unknown)
             {
                 string dn;
                 target = DetectShell(out dn) == ShellKind.WindowsPowerShell
@@ -385,6 +409,9 @@ namespace ysonet.Helpers
             Console.Error.WriteLine("                    the policy blocks unsigned scripts; add 'force' to write anyway.");
             Console.Error.WriteLine("  uninstall         Remove the loader from your PowerShell profile(s).");
             Console.Error.WriteLine("  status            Show the detected shell and whether completion is installed.");
+            Console.Error.WriteLine("  install [pwsh|powershell] [force|-f|--force]");
+            Console.Error.WriteLine("  uninstall [pwsh|powershell]  (alias: remove)");
+            Console.Error.WriteLine("  Script command aliases: pwsh, ps. Other arguments are rejected.");
             Console.Error.WriteLine();
             Console.Error.WriteLine("Note: 'install' targets PowerShell 7+ (pwsh) only, because Windows PowerShell 5.1");
             Console.Error.WriteLine("is often AllSigned/Restricted and cannot load an unsigned profile. The per-session");
@@ -713,7 +740,7 @@ namespace ysonet.Helpers
         private static bool HasToken(string[] args, string token)
         {
             for (int i = 2; i < args.Length; i++)
-                if (string.Equals(args[i], token, StringComparison.OrdinalIgnoreCase))
+                if (string.Equals((args[i] ?? "").Trim(), token, StringComparison.OrdinalIgnoreCase))
                     return true;
             return false;
         }
@@ -733,26 +760,31 @@ namespace ysonet.Helpers
 
         private static ShellKind ResolveTargetEdition(string explicitShell)
         {
-            if (!string.IsNullOrEmpty(explicitShell))
-            {
-                switch (explicitShell)
-                {
-                    case "pwsh":
-                    case "powershellcore":
-                    case "ps7":
-                    case "7":
-                        return ShellKind.PowerShellCore;
-                    case "powershell":
-                    case "windowspowershell":
-                    case "ps":
-                    case "ps5":
-                    case "5":
-                        return ShellKind.WindowsPowerShell;
-                }
-            }
+            ShellKind edition = ParseEditionToken(explicitShell);
+            if (edition != ShellKind.Unknown)
+                return edition;
 
             string name;
             return DetectShell(out name);
+        }
+
+        private static ShellKind ParseEditionToken(string token)
+        {
+            switch ((token ?? "").Trim().ToLowerInvariant())
+            {
+                case "pwsh":
+                case "powershellcore":
+                case "ps7":
+                case "7":
+                    return ShellKind.PowerShellCore;
+                case "powershell":
+                case "windowspowershell":
+                case "ps":
+                case "ps5":
+                case "5":
+                    return ShellKind.WindowsPowerShell;
+            }
+            return ShellKind.Unknown;
         }
 
         internal static string ProfilePathFor(ShellKind edition)

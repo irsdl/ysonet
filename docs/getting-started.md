@@ -82,13 +82,18 @@ These are development snapshots, not published releases. You can also
 Choose a gadget or plugin, fill in its settings, and generate a payload.
 The wizard explains each setting, marks required values, and remembers your last command.
 
-Launch it by passing `interactive` (or `-i`) as the first argument:
+Launch it by passing `interactive` (or `-i`):
 
 ```powershell
 .\ysonet.exe interactive
 ```
 
 `wizard` and `--interactive` work too. Run the command from the extracted folder.
+
+`--prv` and `--display-private` may go before or after the mode, so
+`ysonet.exe --prv -i` and `ysonet.exe -i --prv` open the same wizard.
+Use `ysonet.exe -i --help` for entry options. Choose payload settings inside
+the wizard; other command-line options are rejected rather than ignored.
 
 The interactive start screen groups building, discovery, help, and appearance tools.
 This is actual output captured from `.\ysonet.exe -i` in v2026.9.2; only the
