@@ -25,6 +25,49 @@ namespace ysonet.Tests
             Run("Every global option alias preserves values, arity and ordering", CliGlobalOptionAliases);
             Run("The wizard refuses every one-shot global option without executing it", CliWizardRejectsOneShotOptions);
             Run("Completion rejects unknown and conflicting arguments before acting", CliCompletionArguments);
+            Run("Wine container self-tests warn without contaminating payload output", CliWineContainerSelfTestNotice);
+        }
+
+        private static void CliWineContainerSelfTestNotice()
+        {
+            const string marker = "YSONET_WINE_CONTAINER";
+            string saved = Environment.GetEnvironmentVariable(marker);
+            try
+            {
+                Environment.SetEnvironmentVariable(marker, "1");
+                int exit; string output, error;
+                const string command = "-g PSObject -f NoSuchFormatter -c harmless";
+                AssertTrue(TryRunYsonet(command + " -t", out exit, out output, out error),
+                    "the CLI is built");
+                AssertTrue(exit != 0, "invalid formatter still fails");
+                AssertEqual("", output, "self-test notice stays off stdout");
+                AssertTrue(error.Contains("[container self-test]") && error.Contains("PSObject")
+                    && error.Contains("https://ysonet.com/linux-and-macos/#experimental-wine-container"),
+                    "-t explains the Wine limitation before generation fails: " + error);
+
+                AssertTrue(TryRunYsonet(command + " --testclr2", out exit, out output, out error),
+                    "the CLI is built");
+                AssertTrue(error.Contains("[container self-test]"),
+                    "--testclr2 gets the same container notice");
+
+                AssertTrue(TryRunYsonet(command, out exit, out output, out error),
+                    "the CLI is built");
+                AssertTrue(!error.Contains("[container self-test]"),
+                    "generation without -t has no self-test notice");
+
+                AssertTrue(TryRunYsonet("--list gadgets", out exit, out output, out error),
+                    "the CLI is built");
+                AssertEqual(0, exit, "discovery succeeds in the container environment");
+                AssertTrue(!error.Contains("[container self-test]"),
+                    "information requests have no self-test notice");
+
+                Environment.SetEnvironmentVariable(marker, null);
+                AssertTrue(TryRunYsonet(command + " -t", out exit, out output, out error),
+                    "the CLI is built");
+                AssertTrue(!error.Contains("[container self-test]"),
+                    "ordinary Windows runs have no Wine notice");
+            }
+            finally { Environment.SetEnvironmentVariable(marker, saved); }
         }
 
         private static void AssertCliFailure(string args, string diagnostic)

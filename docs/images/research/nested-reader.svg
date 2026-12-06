@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="240" viewBox="0 0 420 240" role="img" aria-labelledby="title desc">
+  <title id="title">Two reads inside one saved object</title>
+  <desc id="desc">An outer reader restores an object with an embedded value. A second reader interprets that value under its own rules.</desc>
+  <rect width="420" height="240" rx="12" fill="#f2f6f8"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#142d39">
+    <rect x="16" y="16" width="388" height="82" rx="8" fill="#fff" stroke="#5d7887"/>
+    <text x="210" y="50" font-size="20" font-weight="650">Outer reader</text>
+    <text x="210" y="78" font-size="16">Restores the enclosing object</text>
+    <path d="M210 102v28m-6-6 6 6 6-6" fill="none" stroke="#345969" stroke-width="2"/>
+    <rect x="16" y="140" width="388" height="84" rx="8" fill="#d8e9eb" stroke="#476d70"/>
+    <text x="210" y="175" font-size="20" font-weight="650">Inner reader</text>
+    <text x="210" y="203" font-size="16">Interprets the embedded value</text>
+  </g>
+</svg>

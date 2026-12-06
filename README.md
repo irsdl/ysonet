@@ -72,7 +72,7 @@ The full documentation lives in [docs/](docs/README.md):
 - [Getting Started](docs/getting-started.md) - install, build from source, and the interactive wizard.
 - [Moving from ysoserial.net](docs/moving-from-ysoserial-net.md) - saved commands, changed defaults, and the interactive workflow.
 - [Quick reference](docs/quick-reference.md) - find a module, get focused help, and save output.
-- [Linux and macOS](docs/linux-and-macos.md) - use a Windows VM or launch from WSL.
+- [Linux and macOS](docs/linux-and-macos.md) - use a Windows VM or WSL, or build the experimental Wine container from the Dockerfile shipped in new CI and release ZIPs; local `-t` has limits.
 - [Upgrade notes](docs/release-notes/README.md) - what changed and what to check.
 - [Usage and Examples](docs/usage-and-examples.md) - command-line options and worked examples.
 - [Gadgets and Plugins](docs/gadgets-and-plugins.md) - the full gadget and plugin catalog.
@@ -81,11 +81,35 @@ The full documentation lives in [docs/](docs/README.md):
 - [Credits](docs/credits.md) - who built the tool and found the gadgets and plugins.
 - [Sponsors](docs/sponsors.md) - the people funding the work.
 
+## Docker on Linux or macOS
+
+New CI build ZIPs and future release ZIPs include a `Dockerfile` and `DOCKER.md`.
+For the latest branch build, download the `ysonet-<commit>` artifact from a
+successful [CI Build run](https://github.com/irsdl/ysonet/actions/workflows/build.yml)
+(GitHub sign-in required), then extract its `ysonet-ci.zip` into a clean directory.
+For a published version, extract the release ZIP directly. In either case, run
+these commands from the directory containing `ysonet.exe` and `Dockerfile`:
+
+```sh
+docker build -t ysonet-wine:local .
+docker run --rm --network none ysonet-wine:local --list gadgets
+```
+
+The CI workflow builds and smoke-tests the image from the same packaged ZIP.
+No prebuilt YSoNet image is published. This Wine image is for payload generation;
+local `-t` checks can fail inside Wine. See [Linux and macOS](docs/linux-and-macos.md#experimental-wine-container)
+for output files and limits.
+
 ## Quick start (command line)
 
 ```bash
 ./ysonet.exe -f Json.Net -g ObjectDataProvider -o raw -c "calc" -t
 ```
+
+`-t` runs the payload locally. In the experimental Wine container, some local
+self-tests need Windows components that the image does not include. See the
+[container limitation](docs/linux-and-macos.md#experimental-wine-container)
+before using `-t` there.
 
 Start with the [quick reference](docs/quick-reference.md). See all options with `ysonet.exe --fullhelp`, and per-gadget or per-plugin help with `-g NameHere -help` or `-p NameHere -help`. More in [Usage and Examples](docs/usage-and-examples.md).
 

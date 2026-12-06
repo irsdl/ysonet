@@ -1,8 +1,14 @@
 # Behavioral CI gates
 
 Both workflows build Debug with `RunYsonetTests=false`, then explicitly run NORMAL
-so the log and environment evidence survive a failed test. Pull requests, pushes to
-`master`, and manual CI runs also run NORMAL against an extracted Release ZIP.
+so the log and environment evidence survive a failed test. Branch pushes, pull
+requests, and manual CI runs also run NORMAL against an extracted Release ZIP.
+After packaged NORMAL succeeds, CI downloads that same ZIP into a Linux job,
+builds the bundled Dockerfile, runs offline container smoke checks, and confirms
+the image executable has the packaged ZIP's SHA-256 hash. The downloadable CI
+artifact and future release ZIPs both carry `Dockerfile` and `DOCKER.md` so
+users can build an image from the matching executable. No derived image is
+published; see [the Wine container guide](../container/README.md).
 The publishing workflow requires FULL against its Release ZIP before creating a tag
 or publishing. The ZIP tested is the artifact uploaded; testing does not modify it.
 

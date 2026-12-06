@@ -63,7 +63,7 @@ updates use the newest stable release that is at least one month old.
 | YamlDotNet | 4.3.2 | 18.1.0 | Gadget | **CVE-2018-1000210** (GHSA-rpch-cqj9-h65r), affects <= 4.3.2, fixed in 5.0.0 | **Keep. The advisory is the gadget.** |
 | fastJSON | 2.1.27 | 2.4.0.4 | Gadget | None published | Keep |
 | FsPickler (+ .CSharp, .Json) | 4.6 | 5.3.2 | Gadget | None published | Keep |
-| FSharp.Core | 3.1.2.5 | 9.x | Gadget | None published | Keep. Required by FsPickler 4.6. |
+| FSharp.Core | 3.1.2.5 | 9.x | Gadget | None published | Keep. Required by FsPickler 4.6 and the FSharp TypeConfuseDelegate profile. |
 | SharpSerializer | 3.0.1 | 4.0.2 | Gadget | None published | Keep |
 | Microsoft.IdentityModel | 7.0.0 | 7.0.0 | Gadget | None for this package id | Keep. Already the final release. |
 | MessagePack (+ .Annotations) | 2.5.302 | 3.x | Tool | CVE-2024-48924 (< 2.5.187), CVE-2026-48109 (< 2.5.301), plus the fix restored from 2.5.205 by the upstream merge release | Updated to upstream's recommended combined-fix 2.5.x release. |
@@ -90,8 +90,10 @@ type attributes in SharpSerializer) is what the payloads rely on. Newer releases
 that surface. A scanner will report these only as "outdated", not as vulnerable.
 
 `FSharp.Core 3.1.2.5` is not a choice of ours. FsPickler 4.6 binds to the package's net40
-asset, assembly version 4.3.1.0, which is copied beside `ysonet.exe`. This is one pinned
-NuGet package required by that serializer.
+asset, assembly version 4.3.1.0, which is copied beside `ysonet.exe`. The
+TypeConfuseDelegateFSharp profile also builds its graph against that asset and stages
+the same package's net20 asset for exact CLR2 local testing. Both assets come from
+this one pinned NuGet package.
 
 ### Microsoft.IdentityModel 7.0.0
 
@@ -196,7 +198,7 @@ Notes:
 | Path | What it is |
 |---|---|
 | `ysonet/Helpers/ModifiedVulnerableBinaryFormatters/` | A copy of the .NET Framework 4.8 `BinaryFormatter` reference source (referencesource, January 2020), modified to detach it from internal types **and with some security mechanisms disabled**. It exists so payloads can be minified and parsed. See `info.txt` in that folder. |
-| `ExploitClass/` (ships as `E.dll`) | Attacker C# source, shipped as content and compiled on demand by gadgets that need a runtime-compiled assembly. |
+| `ExploitClass/` (ships as `E.dll`) | Attacker C# source compiled into the default `E.dll` and also shipped as content for gadgets that compile source on demand. |
 | `ysonet/Helpers/Assemblies/LocalCodeCompiler.cs` | Compiles C# at runtime from a file chain, for the same gadgets. |
 
 These are intended. A scanner or reviewer that reports "insecure deserializer with

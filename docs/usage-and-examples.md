@@ -417,6 +417,8 @@ profile and therefore are not accumulated in the command name.
 | Gadget | Choose it for | Distinguishing graph or requirement |
 |---|---|---|
 | `TypeConfuseDelegate` | .NET Framework 4.5-4.8.1 | Built-in `ComparisonComparer<T>` and an ordered-tree root; three root variants. |
+| `TypeConfuseDelegateFSharp` | .NET Framework 2.0-4.8.1 with FSharp.Core 2.3.0.0 | Equality-comparer and dictionary root; no Workflow setting. BinaryFormatter and LosFormatter work from 2.0; SoapFormatter needs 3.5. |
+| `TypeConfuseDelegateHashtable` | Measured on .NET Framework 4.8.1 | Built-in `ComparisonComparer<T>` and a Hashtable root. The target must use non-randomized string hashing. |
 | `TypeConfuseDelegateNetFx40` | Exactly .NET Framework 4.0 | Built-in Workflow reconstruction of `Array.FunctorComparer<T>`; a genuine 4.0 install is required. |
 | `TypeConfuseDelegateNetFx35` | Exactly .NET Framework 3.5 / CLR 2 | Built-in Workflow reconstruction plus System.Core 3.5; local testing uses the CLR2 host. |
 | `TypeConfuseDelegatePowerShell` | The measured 4.8.1 PowerShell target | PowerShell Utility's equality comparer plus the Workflow type-check application setting. |
@@ -425,6 +427,11 @@ profile and therefore are not accumulated in the command name.
 
 The renamed profiles were not previously published, so the old development names are not
 kept as aliases. Each profile appears once in listings and completion.
+
+`TypeConfuseDelegateHashtable` normally writes both x86 and x64 collision branches and
+adds an inert `cmd` comment to the child arguments. `--exactargv --rawcmd` keeps those
+arguments unchanged, but works only on x86. Its local `--test` checks this process's
+hash configuration; verify the target's configuration separately.
 
 ## Target the CLR v2 generation (`--legacyfx`)
 

@@ -35,8 +35,10 @@ and a [runtime evidence matrix](runtime-evidence.md). Read the
 
 .NET Framework 4.8 and 4.8.1 work too. Running a release does not require Visual
 Studio or MSBuild. These are YSoNet's requirements; payload targets have separate
-requirements in module help. On Linux or macOS, use the
-[Windows VM or WSL workflow](linux-and-macos.md).
+requirements in module help. On Linux or macOS, use a
+[Windows VM, WSL, or the experimental Wine container](linux-and-macos.md).
+Release ZIPs built from this source include `Dockerfile` and `DOCKER.md` for a
+local container build; older downloads may not have them.
 
 For command-line help, run `.\ysonet.exe -h` from the same folder.
 Older versions are on the [YSoNet releases page](https://github.com/irsdl/ysonet/releases).
@@ -72,10 +74,14 @@ Use a development build when you need changes that have not reached a release ye
 2. In that run's **Artifacts** section, download `ysonet-<commit>`.
    [Artifact downloads](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
    require sign-in and expire.
-3. Extract the whole archive and run `.\ysonet.exe -i` as above.
+3. Extract the downloaded GitHub artifact, then extract its `ysonet-ci.zip`
+   into a clean directory. Run `.\ysonet.exe -i` there as above.
 
 These are development snapshots, not published releases. You can also
 [build from source](#build-from-source).
+New ZIPs inside CI artifacts include the same Dockerfile as future published
+releases. Extract one to a clean directory and follow its `DOCKER.md` to build
+an image for that exact commit.
 
 ## Interactive mode (beta) - the easy way to start
 

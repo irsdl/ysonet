@@ -1,0 +1,14 @@
+# Local evaluation only. Publish after the runtime and redistribution review.
+# The dated base is pinned to the digest tested for this repository.
+FROM nyamisty/docker-wine-dotnet:win64-stable-11.0-20260921@sha256:1d26809d1397818a86ca1a85b09500bed2a2e7129c6be1a81ddb217b24819345
+
+LABEL org.opencontainers.image.source="https://github.com/irsdl/ysonet"
+WORKDIR /app
+ENV YSONET_WINE_CONTAINER=1
+
+# Build with an extracted, complete YSoNet release ZIP as the context.
+# Never use the repository root as context: it may contain ignored local content.
+COPY . /app/
+RUN test -f /app/ysonet.exe && test -f /app/dlls/System.Management.Automation.dll
+
+ENTRYPOINT ["wine", "ysonet.exe"]

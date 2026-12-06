@@ -188,9 +188,12 @@ def _isolated_published_checks(root, config):
     from . import isolation
     findings, batch = [], []
     files = published_files(root, config)
-    for start in range(0, len(files), 20):
+    # Keep peak worker memory bounded for large GitHub source captures. A batch
+    # of 20 can exhaust the isolated worker even when each document passes alone.
+    batch_size = 5
+    for start in range(0, len(files), batch_size):
         batch = []
-        for path in files[start:start + 20]:
+        for path in files[start:start + batch_size]:
             with open(path, encoding="utf-8") as handle:
                 text = handle.read()
             key = os.path.relpath(path, str(root)).replace("\\", "/")

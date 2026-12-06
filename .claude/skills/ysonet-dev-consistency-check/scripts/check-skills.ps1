@@ -155,3 +155,6 @@ foreach ($f in $skillFiles) {
 "--------------------------------------------------------------------"
 "Totals: $($skillFiles.Count) skills, $totalFail hard failures, $totalWarn warnings."
 if ($totalFail -gt 0) { "Result: FAIL (fix hard failures before release)." } else { "Result: no hard failures." }
+
+& (Join-Path $RepoRoot 'tools/agent-skills/sync.ps1') -Check
+if ($LASTEXITCODE -ne 0) { exit 1 }

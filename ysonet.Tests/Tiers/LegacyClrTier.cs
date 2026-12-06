@@ -411,6 +411,22 @@ namespace ysonet.Tests
                 + "qualified mscorlib arguments")
                 .InLanes(RuntimeVersion.NetFx35).WithMinify(),
 
+            // The FSharp equality-comparer profile needs FSharp.Core 2.3.0.0 beside
+            // the victim. The exact assembly manifest prevents a machine-wide or
+            // partial-name bind from standing in for the packaged target dependency.
+            FSharpLegacyRow(LegacyClrLane.BinaryFormatter, false,
+                "Dictionary rebuild reaches the FSharp equality comparer on CLR 2"),
+            FSharpLegacyRow(LegacyClrLane.BinaryFormatter, true,
+                "the minified dictionary keeps the exact FSharp identity"),
+            FSharpLegacyRow(LegacyClrLane.LosFormatter, false,
+                "ObjectStateFormatter carries the same dictionary graph"),
+            FSharpLegacyRow(LegacyClrLane.LosFormatter, true,
+                "the minified ObjectStateFormatter graph keeps the exact dependency"),
+            FSharpLegacyRow(LegacyClrLane.SoapFormatter, false,
+                "the direct SOAP HashSet root needs System.Core 3.5"),
+            FSharpLegacyRow(LegacyClrLane.SoapFormatter, true,
+                "the minified direct SOAP root preserves its 3.5 trigger"),
+
             // Microsoft.VisualBasic is versioned off the VB product number, so its CLR-v2
             // identity is 8.0.0.0 rather than 2.0.0.0. These two rows are what prove the map
             // got that right against a real target rather than in a fixture.
@@ -700,6 +716,22 @@ namespace ysonet.Tests
                 "the minified graph and document survive ResXResourceReader enumeration",
                 "-M", "BinaryFormatter", "-g", "TempFileCollection", "--legacyfx", "--minify"),
         };
+
+        private static LegacyClrRow FSharpLegacyRow(string formatter, bool minify,
+            string note)
+        {
+            LegacyClrRow row = LegacyClrRow.Fires("TypeConfuseDelegateFSharp",
+                formatter, LegacyEffect.Command, note)
+                .WithDependency(new Clr2SelfTestDependency(
+                    TypeConfuseDelegateFSharpGenerator.TargetDependencyPath(),
+                    TypeConfuseDelegateFSharpGenerator.TargetFSharpIdentity,
+                    TypeConfuseDelegateFSharpGenerator.TargetDependencyFileName));
+            if (formatter == LegacyClrLane.SoapFormatter)
+                row.InLanes(RuntimeVersion.NetFx35);
+            if (minify)
+                row.WithMinify();
+            return row;
+        }
 
         // How long a child gets before it is killed and the row fails loudly.
         private const int LegacyChildTimeoutMs = 90000;

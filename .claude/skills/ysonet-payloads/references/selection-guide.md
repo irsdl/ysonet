@@ -113,6 +113,11 @@ not evidence of failure.
 `--legacyfx` rewrites supported framework identities for CLR 2 generation. It does not
 prove that the gadget, target libraries, or complete graph work on .NET 2.0, 3.0, or 3.5.
 
+For TypeConfuseDelegate command profiles, check the specific comparer and trigger:
+`TypeConfuseDelegateFSharp` needs FSharp.Core 2.3.0.0 on the target and reaches CLR2
+without a Workflow setting. `TypeConfuseDelegateHashtable` uses only framework types
+but needs the target's non-randomized string hash; its `--exactargv` form is x86-only.
+
 ## Variants and extra options
 
 A formatter annotation such as `BinaryFormatter (3)` means that formatter has three

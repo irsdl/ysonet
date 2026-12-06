@@ -7,6 +7,9 @@ Pointers:
 
 - Project and dev rules (build target, versioning, dependency policy, hygiene, no local
   artifacts in commits): `CLAUDE.md`
+- Agent Skills have one canonical package under `.claude/skills/`; synchronized
+  Codex and Copilot entry points live under `.agents/skills/` and `.github/skills/`.
+  See `tools/agent-skills/sync.ps1` and the skill section in `CLAUDE.md`.
 - Architecture and code map (how the tool works, where every piece lives, how to add
   gadgets/plugins/serializers): `docs/ARCHITECTURE.md`
 - Gadget/plugin rules - self-containment (a gadget's whole payload stays in its own file,

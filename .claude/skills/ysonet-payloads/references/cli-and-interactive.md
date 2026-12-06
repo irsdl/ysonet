@@ -253,6 +253,13 @@ Use it only when the user explicitly requests self-testing and the input is safe
 operator's machine. `--testclr2` and `--legacyfx -t` use the separately shipped CLR2 host
 where supported. Some modules refuse local self-test or isolate a DoS effect in a child.
 
+In the experimental Linux/amd64 Wine container, `-t` and `--testclr2` run inside
+Wine. Some local effects need Windows components absent from the image; PSObject
+generation works, but its local `-t` does not complete there. The CLI warns on
+stderr when a self-test is requested in that image. Use a Windows machine or VM
+for a Windows local effect check; a failed or silent Wine test does not settle
+whether the payload works on the target.
+
 ## Interactive mode
 
 Launch the menu-driven wizard with:

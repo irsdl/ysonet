@@ -112,6 +112,14 @@ namespace ysonet.Tests
                 RunRuntimeEvidenceTests();
                 return FinishRun();
             }
+            if (Array.IndexOf(args, "--bundled-e") >= 0)
+            {
+                if (args.Length != 1) return 2;
+                TestEnvironment.Strict = true;
+                Run("The bundled E.dll contains the class used by ActivitySurrogateSelector",
+                    BundledExploitClassIsCompiled);
+                return FinishRun();
+            }
             if (Array.IndexOf(args, "--discovery") >= 0)
             {
                 if (args.Length != 1) return 2;
@@ -162,6 +170,10 @@ namespace ysonet.Tests
                 return TypeConfuseDelegatePowerShellProbe(tcdPowerShellProbe);
             if (Environment.GetEnvironmentVariable(TcdPowerShellFocusedVar) != null)
                 return RunTypeConfuseDelegatePowerShellFocused();
+            if (Environment.GetEnvironmentVariable(TcdFSharpFocusedVar) != null)
+                return RunTypeConfuseDelegateFSharpFocused();
+            if (Environment.GetEnvironmentVariable(TcdHashtableFocusedVar) != null)
+                return RunTypeConfuseDelegateHashtableFocused();
             // Hidden self-spawned probe: deserialize one XAML-container payload and exit.
             // XamlContainersEvadeSortedSetBinder runs it in a child process because firing the
             // XAML wrapper in-process can fail-fast the CLR (see that test).
@@ -339,6 +351,7 @@ namespace ysonet.Tests
             Run("The CLR4 test host parses args and reads an inert payload", Clr4HostReadsAnInertPayload);
             Run("PayloadRunner.Encode base64/hex", EncodeFormats);
             Run("PayloadRunner.GenerateGadget is deterministic", GenerateDeterministic);
+            Run("PSObject emits the target assembly identity from the bundled build", PSObjectUsesTargetAssemblyIdentity);
             Run("Plugin argv rebuild matches CLI output", PluginArgvRebuild);
             Run("A plugin's non-raw -c still wraps in cmd /c, and --rawcmd bypasses it", PluginNonRawPathStillWrapsTheCommand);
             Run("Every global option is surfaced or excluded", OptionCompleteness);
@@ -790,6 +803,8 @@ namespace ysonet.Tests
             Run("--legacyfx refuses an ambiguous operator input", LegacyFxRefusesAnAmbiguousOperatorInput);
             Run("--legacyfx is global context surfaced only by compatible gadgets", LegacyFxIsAGlobalOptionOnEverySurface);
             Run("--legacyfx compiles a carried assembly with the CLR-v2 compiler", LegacyFxCompilesTheCarriedAssemblyForClr2);
+            Run("The bundled E.dll contains the class used by ActivitySurrogateSelector",
+                BundledExploitClassIsCompiled);
             Run("--legacyfx leaves no rewritable identity in any gadget/formatter cell",
                 LegacyFxLeavesNoRewritableIdentity);
             Run("--legacyfx reaches every payload layer, inner and bridged",
@@ -815,6 +830,8 @@ namespace ysonet.Tests
             // tier. Its wire rows build a payload and so run only under the --dos gate; its
             // safety and metadata rows always run.
             RunHashPEFileHandleTests(options);
+            RunTypeConfuseDelegateFSharpTests(options);
+            RunTypeConfuseDelegateHashtableTests(options);
 
             // ---- LEGACY tier support, checked without needing CLR 2 ----
             // The table, the classifier and the version-evidence rule are pure logic, so they
@@ -1390,6 +1407,29 @@ namespace ysonet.Tests
             byte[] b = GenerateOdpJson("calc.exe");
             AssertTrue(a != null && a.Length > 0, "payload produced");
             AssertTrue(BytesEqual(a, b), "same inputs give same bytes");
+        }
+
+        private static void PSObjectUsesTargetAssemblyIdentity()
+        {
+            // These are the pre-fix Windows outputs. Building from the bundled 1.3.3.7
+            // assembly must preserve the wire identity of the target's 3.0.0.0 assembly.
+            var expected = new Dictionary<string, string>
+            {
+                { "BinaryFormatter", "180d29fd4f931fd7172ee5f4631e9b3d887dfaa032cbaa456443efcc0f11c28a" },
+                { "LosFormatter", "934448bae9047abb51f08591ab55f00ab14100739e7c9eae98d2f073bf62ef92" },
+                { "NetDataContractSerializer", "32beb57c0ceaebb56a8619e85785010ae5c0bf87fe92779e9fe537f93e02118e" },
+                { "SoapFormatter", "6bbe745dcb97d57c9a234c72b41f0bd112456a6e0f881c07f1cc2fb7bddf13e7" },
+            };
+            foreach (var cell in expected)
+            {
+                InputArgs input = new InputArgs();
+                input.Cmd = "echo ysonet-container-probe";
+                byte[] payload = (byte[])new PSObjectGenerator().Generate(cell.Key, input);
+                string hash;
+                using (var sha = System.Security.Cryptography.SHA256.Create())
+                    hash = BitConverter.ToString(sha.ComputeHash(payload)).Replace("-", "").ToLowerInvariant();
+                AssertEqual(cell.Value, hash, cell.Key + " target wire bytes");
+            }
         }
 
         private static void PluginArgvRebuild()
@@ -19630,6 +19670,115 @@ namespace ysonet.Tests
             AssertTrue(refused.ErrorMessage != null
                 && refused.ErrorMessage.IndexOf("--legacyfx", StringComparison.Ordinal) >= 0,
                 "and the message names the option: " + (refused == null ? "" : refused.ErrorMessage));
+        }
+
+        /// <summary>
+        /// The default gadget embeds the built E.dll, so generation alone cannot catch a
+        /// successful build of an empty assembly. Read metadata without constructing E: its
+        /// shipped constructor is an example effect, not a test-owned sink.
+        /// </summary>
+        private static void BundledExploitClassIsCompiled()
+        {
+            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "E.dll");
+            AssertTrue(File.Exists(path), "E.dll is shipped beside the test binary");
+            byte[] dll = File.ReadAllBytes(path);
+            var assembly = System.Reflection.Assembly.Load(dll);
+            Type exploitClass = assembly.GetType("E", false);
+            AssertTrue(exploitClass != null, "the bundled assembly defines class E");
+            AssertTrue(exploitClass.GetConstructor(Type.EmptyTypes) != null,
+                "class E has the public parameterless constructor the gadget instantiates");
+
+            RunResult result = PayloadRunner.GenerateGadget(new GenerationRequest
+            {
+                GadgetName = "ActivitySurrogateSelector",
+                FormatterName = "BinaryFormatter",
+                OutputFormat = "",
+                InputArgs = new InputArgs(),
+            });
+            AssertTrue(result != null && result.Success,
+                "the default gadget generates with the bundled assembly: "
+                + (result == null ? "no result" : result.ErrorMessage));
+            AssertTrue(PayloadBytes(result.Raw).Length > 0,
+                "the default gadget returns serialized bytes");
+
+            foreach (string formatter in new[] { "BinaryFormatter", "SoapFormatter", "LosFormatter" })
+            {
+                for (int variant = 1; variant <= 3; variant++)
+                {
+                    foreach (bool minify in new[] { false, true })
+                    {
+                        var input = new InputArgs();
+                        input.Minify = minify;
+                        input.ExtraArguments.Add("--variant");
+                        input.ExtraArguments.Add(variant.ToString());
+                        RunResult cell = PayloadRunner.GenerateGadget(new GenerationRequest
+                        {
+                            GadgetName = "ActivitySurrogateSelector",
+                            FormatterName = formatter,
+                            OutputFormat = "",
+                            InputArgs = input,
+                        });
+                        string label = formatter + " variant " + variant + " minify=" + minify;
+                        AssertTrue(cell != null && cell.Success,
+                            label + " generates with the bundled assembly: "
+                            + (cell == null ? "no result" : cell.ErrorMessage));
+                        AssertTrue(PayloadBytes(cell.Raw).Length > 0,
+                            label + " returns serialized bytes");
+                    }
+                }
+            }
+
+            // Exercise that same default path with a test-owned E.dll in an isolated copy of
+            // the tool. The real shipped DLL stays untouched and its constructor never runs.
+            string marker = MarkerPath("bundled_e");
+            string source = null;
+            string isolated = TestArtifactPath("ysonet_bundled_e_run");
+            SafeDelete(marker);
+            SafeDeleteDir(isolated);
+            try
+            {
+                Directory.CreateDirectory(isolated);
+                string baseDir = AppDomain.CurrentDomain.BaseDirectory;
+                foreach (string dependency in Directory.GetFiles(baseDir, "*.dll"))
+                    File.Copy(dependency, Path.Combine(isolated, Path.GetFileName(dependency)));
+                File.Copy(Path.Combine(baseDir, "ysonet.exe"), Path.Combine(isolated, "ysonet.exe"));
+                File.Copy(Path.Combine(baseDir, "ysonet.exe.config"),
+                    Path.Combine(isolated, "ysonet.exe.config"));
+                source = WriteTestArtifact("ysonet_bundled_e_fixture.cs",
+                    "public class E { public E() { System.IO.File.WriteAllText(@\""
+                    + marker + "\", \"fired\"); } }");
+                File.WriteAllBytes(Path.Combine(isolated, "E.dll"),
+                    LocalCodeCompiler.GetAsmBytes(source));
+
+                var start = new System.Diagnostics.ProcessStartInfo(
+                    Path.Combine(isolated, "ysonet.exe"),
+                    "-g ActivitySurrogateSelector -f BinaryFormatter -t");
+                start.WorkingDirectory = isolated;
+                start.UseShellExecute = false;
+                start.CreateNoWindow = true;
+                start.RedirectStandardOutput = true;
+                start.RedirectStandardError = true;
+                using (var process = System.Diagnostics.Process.Start(start))
+                {
+                    process.OutputDataReceived += delegate { };
+                    process.ErrorDataReceived += delegate { };
+                    process.BeginOutputReadLine();
+                    process.BeginErrorReadLine();
+                    if (!process.WaitForExit(40000))
+                    {
+                        try { process.Kill(); } catch { }
+                        throw new TimeoutException("The bundled-assembly self-test did not exit.");
+                    }
+                }
+                AssertTrue(WaitForFile(marker, MarkerWaitMs),
+                    "the default gadget constructs E from its bundled DLL during deserialization");
+            }
+            finally
+            {
+                SafeDelete(marker);
+                SafeDelete(source);
+                SafeDeleteDir(isolated);
+            }
         }
 
         /// <summary>

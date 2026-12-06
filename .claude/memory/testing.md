@@ -236,3 +236,7 @@
 2026-09-25 - Runtime evidence export reads recorded capability states without calling the lazy probe API; phases and unknown dimensions stay independent. Release sidecars bind to the exact tested ZIP and public checkout, and stale or missing observations fail publication. - Reporting must never cause effects or promote unverified cells into passes.
 
 2026-09-25 - Record the installed Windows build and update revision separately from Environment.OSVersion, and label the latter as the API-reported version. - A .NET Framework runner without a supportedOS manifest can report Windows 6.2 even on a modern Windows build, making an otherwise precise runtime-evidence header misleading.
+
+2026-11-25 - PSObject generation can load the bundled rewritten assembly for its local type and set `SerializationInfo.AssemblyName` to the target's normal identity; all four formatter outputs then match the Windows baseline under Wine without an ambient PowerShell installation. - Keep generator-side assembly availability separate from the target-side wire identity, and prove both bytes and a safe local effect when changing this path.
+
+2026-11-25 - A Wine container may generate a payload even when its local `-t` effect cannot complete because the container lacks target-side Windows components; mark that container explicitly and warn on stderr only when a CLI self-test is requested. - Generation coverage and local effect coverage are different claims, and normal payload stdout must stay clean.

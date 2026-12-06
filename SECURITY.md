@@ -1,5 +1,9 @@
 # Security guidance for defenders and reviewers
 
+For concerns about YSoNet's published research content or suspected abuse,
+[open an issue](https://github.com/irsdl/ysonet/issues). Do not post credentials
+or private target details in a public issue.
+
 ## Do not build a deserialization blocklist from YSoNet
 
 > [!CAUTION]

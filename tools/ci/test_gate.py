@@ -32,8 +32,15 @@ def sha256(path):
 def package(source, archive):
     if not (source / 'ysonet.exe').is_file():
         raise ValueError('Release output is missing ysonet.exe')
-    if not (source / '.claude/skills/ysonet-payloads/SKILL.md').is_file():
-        raise ValueError('Release output is missing the shipped Agent Skill')
+    for entry in ('Dockerfile', 'DOCKER.md',
+                  '.claude/skills/ysonet-payloads/SKILL.md',
+                  '.claude/skills/ysonet-payloads/references/cli-and-interactive.md',
+                  '.claude/skills/ysonet-payloads/references/selection-guide.md',
+                  '.claude/skills/ysonet-payloads/references/full-help.md',
+                  '.agents/skills/ysonet-payloads/SKILL.md',
+                  '.github/skills/ysonet-payloads/SKILL.md'):
+        if not (source / entry).is_file():
+            raise ValueError('Release output is missing required package file: ' + entry)
     files = [path for path in source.rglob('*') if path.is_file()]
     if any(path.name.lower() in {name.lower() for name in TEST_FILES} for path in files):
         raise ValueError('Release output contains test-only harness files')
@@ -55,7 +62,13 @@ def extract_package(archive, destination):
             if path.name.lower() in {name.lower() for name in TEST_FILES}:
                 raise ValueError('The package contains test-only harness files')
             seen.add(key)
-        for required in ('ysonet.exe', 'ysonet.exe.config', '.claude/skills/ysonet-payloads/skill.md'):
+        for required in ('ysonet.exe', 'ysonet.exe.config', 'dockerfile', 'docker.md',
+                         '.claude/skills/ysonet-payloads/skill.md',
+                         '.claude/skills/ysonet-payloads/references/cli-and-interactive.md',
+                         '.claude/skills/ysonet-payloads/references/selection-guide.md',
+                         '.claude/skills/ysonet-payloads/references/full-help.md',
+                         '.agents/skills/ysonet-payloads/skill.md',
+                         '.github/skills/ysonet-payloads/skill.md'):
             if required not in seen:
                 raise ValueError('The package is missing ' + required)
         source.extractall(destination)

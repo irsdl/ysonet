@@ -61,6 +61,8 @@ TextFormattingRunProperties (BinaryFormatter, DataContractSerializer, Json.NET, 
 ToolboxItemContainer (BinaryFormatter, LosFormatter, SoapFormatter)
 TypeConfuseDelegate (BinaryFormatter (3), LosFormatter (3), NetDataContractSerializer (3), SoapFormatter (2))
 TypeConfuseDelegateFileOperations (BinaryFormatter (5), LosFormatter (5), NetDataContractSerializer (5), SoapFormatter (5))
+TypeConfuseDelegateFSharp (BinaryFormatter, LosFormatter, SoapFormatter)
+TypeConfuseDelegateHashtable (BinaryFormatter, LosFormatter, NetDataContractSerializer, SoapFormatter)
 TypeConfuseDelegateMono (BinaryFormatter, LosFormatter, NetDataContractSerializer)
 TypeConfuseDelegateNetFx35 (BinaryFormatter, LosFormatter, SoapFormatter)
 TypeConfuseDelegateNetFx40 (BinaryFormatter, LosFormatter, SoapFormatter)

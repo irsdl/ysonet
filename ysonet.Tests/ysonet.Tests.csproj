@@ -112,6 +112,8 @@
     <Compile Include="CompletionUxTests.cs" />
     <Compile Include="TestRegistrationCoverage.cs" />
     <Compile Include="TypeConfuseDelegatePowerShellTests.cs" />
+    <Compile Include="TypeConfuseDelegateFSharpTests.cs" />
+    <Compile Include="TypeConfuseDelegateHashtableTests.cs" />
     <Compile Include="BootstrapperBuilderTests.cs" />
     <Compile Include="ColorConvertedBitmapExtensionTests.cs" />
     <Compile Include="FileSystemInfoTimeSetterTests.cs" />

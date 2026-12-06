@@ -2,7 +2,7 @@
 
 # Review gaps
 
-512 reference(s). A gap is unverified, never a pass.
+529 reference(s). A gap is unverified, never a pass.
 
 | Reference | Required work |
 |---|---|
@@ -79,6 +79,7 @@
 | <https://codewhitesec.blogspot.com/2022/06/bypassing-dotnet-serialization-binders.html> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://community.chocolatey.org/install.ps1> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://community.opentext.com/t5/Security-Research-Blog/New-NET-deserialization-gadget-for-compact-payload-When-size/ba-p/1763282> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://community.owasp.org/vulnerabilities/Insecure_Deserialization> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://community.progress.com/s/article/resolving-security-vulnerability-cve-2017-9248> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://crowdstrike.com/en-us/blog/owassrf-exploit-analysis-and-recommendations> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://csoonline.com/article/4203872/jetbrains-says-a-crafted-http-request-could-break-teamcity.html> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
@@ -87,6 +88,7 @@
 | <https://cyku.tw/play-with-dotnet-viewstate-exploit-and-create-fileless-webshell> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://darkreading.com/cloud-security/citrix-recording-manager-zero-day-bug-unauthenticated-rce> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://darkreading.com/vulnerabilities-threats/reseachers-release-details-of-new-rce-exploit-chain-for-sharepoint> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://dbu.gs/vulnerability/PT-2022-19168> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://dbugs.ptsecurity.com/vulnerability/PT-2022-19168> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://devblogs.microsoft.com/dotnet/binaryformatter-removed-from-dotnet-9> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://devblogs.microsoft.com/dotnet/farewell-enableviewstatemac> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
@@ -95,6 +97,7 @@
 | <https://devme4f.github.io/posts/2023/dotnetnuke_cve-2017-9822> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://docs.metasploit.com/api/Msf/Util/DotNetDeserialization.html> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://docs.metasploit.com/docs/development/developing-modules/libraries/deserialization/dot-net-deserialization.html> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://docs.protobuf-net.dev/3_0.html> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://docs.ravendb.net/7.1/client-api/security/deserialization-security> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://dotnet9.com/2022/05/Net-advanced-code-audit-detailed-explanation-of-deserialization-gadget-Xaml> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://dreadlocked.github.io/2019/10/25/kentico-cms-rce> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
@@ -162,6 +165,7 @@
 | <https://github.com/isclayton/viewstalker> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://github.com/johniwasz/rce-serialization-dotnet> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0009.md> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://github.com/mandiant/heyserial> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://github.com/mdsecactivebreach/SharpShooter> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://github.com/med0x2e/GadgetToJScript> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
@@ -203,7 +207,9 @@
 | <https://hacktricks.wiki/en/pentesting-web/deserialization/basic-.net-deserialization-objectdataprovider-gadgets-expandedwrapper-and-json.net.html> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://hacktricks.wiki/en/pentesting-web/deserialization/exploiting-__viewstate-parameter.html> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://hacktron.ai/blog/dassault-delmia-apriso-rce> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://hacktron.ai/blog/delmia-apriso-rce> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://hadrian.io/blog/cve-2025-53690-critical-vulnerability-in-sitecore-leads-to-remote-code-execution> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://hadrian.io/vulnerability-alerts/cve-2025-53690-critical-vulnerability-in-sitecore-leads-to-remote-code-execution> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://helpnetsecurity.com/2026/07/28/teamcity-rce-cve-2026-63077-fixed> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://herodevs.com/vulnerability-directory/cve-2024-48924> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://hnd3884.github.io/posts/cve-2022-22005-microsoft-sharepoint-RCE> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
@@ -230,6 +236,8 @@
 | <https://kth.diva-portal.org/smash/record.jsf?pid=diva2%3A1905323&dswid=-4319> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://kudelskisecurity.com/research/gladinet-centrestack-and-gladinet-triofox---critical-rce> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://kudelskisecurity.com/research/persistent-exploitation-of-asp-net-components-fuels-remote-code-execution-attacks> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://labs.eye.security/sharepoint-under-siege> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://labs.eye.security/wsus-deserialization-exploit-in-the-wild-cve-2025-59287> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://labs.mwrinfosecurity.com/advisories/milestone-xprotect-net-deserialization-vulnerability> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://labs.watchtowr.com/buy-a-help-desk-bundle-a-remote-access-solution-solarwinds-web-help-desk-pre-auth-rce-chain-s> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://labs.watchtowr.com/by-executive-order-we-are-banning-blacklists-domain-level-rce-in-veeam-backup-replication-cve-2025-23120> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
@@ -383,6 +391,12 @@
 | <https://securityweek.com/solarwinds-patches-high-severity-flaws-in-access-rights-manager> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://siebene.github.io/2023/03/27/Learning-Exploit-of-NET-Remoting> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://slcyber.io/blog/sitecore-unsafe-deserialization-again-cve-2025-27218> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://slcyber.io/research/advisory-sitecore-rce-via-insecure-deserialization-cve-2021-42237> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://slcyber.io/research/leveraging-an-order-of-operations-bug-to-achieve-rce-in-sitecore-8-x---10-x> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://slcyber.io/research/moveit-transfer-rce-part-two-cve-2023-34362> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://slcyber.io/research/rce-in-progress-ws-ftp-ad-hoc-via-iis-http-modules-cve-2023-40044> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://slcyber.io/research/sitecore-experience-platform-pre-auth-rce-cve-2021-42237> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://slcyber.io/research/sitecore-unsafe-deserialisation-again-cve-2025-27218> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://slideshare.net/DorTumarkin/deserial-killers-bsides-las-vegas-appsec-il-2018-113212745> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://slideshare.net/slideshow/dangerous-contents-securing-net-deserialization/83686352> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://slideshare.net/slideshow/net-deserialization-attacks/264388492> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
@@ -419,7 +433,10 @@
 | <https://swisskyrepo.github.io/PayloadsAllTheThings/API%20Key%20Leaks/IIS-Machine-Keys> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://swisskyrepo.github.io/PayloadsAllTheThings/Insecure%20Deserialization/DotNET> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://synacktiv.com/ressources/advisories/Sitecore_CSRF_deserialize_RCE.pdf> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://synacktiv.com/sites/default/files/2026-08/synacktiv_x33fcon_2026_ddd_dcom_dotnet_deserialization_slides.pdf> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://systemweakness.com/exploiting-json-serialization-in-net-core-694c111faa15> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://tantosec.com/blog/2026/09/telerik-padding-oracle-to-shell> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
+| <https://tantosec.com/blog/2026/10/telerik-file-read-to-rce> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://telerik.com/products/aspnet-ajax/documentation/knowledge-base/asyncupload-insecure-direct-object-reference> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://telerik.com/products/aspnet-ajax/documentation/knowledge-base/asyncupload-unrestricted-file-upload> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |
 | <https://telerik.com/products/aspnet-ajax/documentation/knowledge-base/common-allows-javascriptserializer-deserialization> | Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review. |

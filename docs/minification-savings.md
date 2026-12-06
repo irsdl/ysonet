@@ -25,8 +25,11 @@ Depending on the format it:
 
 ## How this was measured
 
-- Tool: ysonet **v2026.8.1**, Debug build. Every number below comes from one
-  measuring pass on that build, so the table is internally consistent.
+- Tool: ysonet **v2026.8.1**, Debug build, for the original snapshot. The
+  TypeConfuseDelegateFSharp and TypeConfuseDelegateHashtable rows were measured
+  on the unpublished **v2026.11.1** Debug build, when those profiles joined the
+  public catalog.
+  Each row compares raw and minified output from the same build.
 - Size = the number of bytes the tool writes for the payload, in its default output
   encoding for that gadget or formatter (base64 for BinaryFormatter and similar, raw
   text for XML/JSON/XAML). The same encoding is used with and without `--minify`, so
@@ -99,8 +102,8 @@ minify-capable plugin modes (M plugins)".
 
 ## Summary
 
-- **Gadgets:** across 272 gadget x formatter combinations (60 gadgets), `--minify`
-  shrinks 238 of them. The average cut is about **18%** (median 15.7%), up to
+- **Gadgets:** across 279 gadget x formatter combinations (62 gadgets), `--minify`
+  shrinks 245 of them. The average cut is about **18%** (median 15.6%), up to
   **90.9%**. Thirty-four combinations do not shrink; none becomes larger
   (see [Where it does little](#where-minification-does-little)).
 - **Plugins:** across 27 minify-capable plugin modes (12 plugins), the average cut is
@@ -332,6 +335,13 @@ Every gadget and every formatter in this snapshot, minify off vs on.
 |  | LosFormatter | 2,768 | 2,220 | 548 | 19.8% |
 |  | NetDataContractSerializer | 3,841 | 3,532 | 309 | 8% |
 |  | SoapFormatter | 4,489 | 3,816 | 673 | 15% |
+| TypeConfuseDelegateFSharp | BinaryFormatter | 13,524 | 12,400 | 1,124 | 8.3% |
+|  | LosFormatter | 13,528 | 12,408 | 1,120 | 8.3% |
+|  | SoapFormatter | 16,304 | 14,826 | 1,478 | 9.1% |
+| TypeConfuseDelegateHashtable | BinaryFormatter | 3,292 | 2,824 | 468 | 14.2% |
+|  | LosFormatter | 5,992 | 2,832 | 3,160 | 52.7% |
+|  | NetDataContractSerializer | 6,841 | 6,397 | 444 | 6.5% |
+|  | SoapFormatter | 5,202 | 4,284 | 918 | 17.6% |
 | TypeConfuseDelegateMono | BinaryFormatter | 2,632 | 2,152 | 480 | 18.2% |
 |  | LosFormatter | 2,640 | 2,160 | 480 | 18.2% |
 |  | NetDataContractSerializer | 3,262 | 3,020 | 242 | 7.4% |

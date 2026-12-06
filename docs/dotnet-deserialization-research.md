@@ -39,7 +39,7 @@ Back to [documentation index](README.md).
 - [Use of Deserialisation in .NET Framework Methods and Classes (session-token research)](https://soroush.me/downloadable/use_of_deserialisation_in_dotnet_framework_methods_and_classes.pdf)
 - [ASP.NET resource files (.resx) and deserialisation issues](https://soroush.me/blog/asp-net-resource-files-resx-and-deserialization-issues) - the .resx research, with the [paper](https://soroush.me/downloadable/aspnet_resource_files_resx_deserialization_issues.pdf) linked from the post.
 - [SharePoint CVE-2026-50522: ZDI-26-412 advisory](https://www.zerodayinitiative.com/advisories/ZDI-26-412/)
-- [SharePoint CVE-2026-50522: NVD record](https://nvd.nist.gov/vuln/detail/CVE-2026-50522)
+- [SharePoint CVE-2026-50522: NVD record](https://web.archive.org/web/20260906000940/https://nvd.nist.gov/vuln/detail/cve-2026-50522)
 - [SharePoint CVE-2026-50522: Microsoft update](https://support.microsoft.com/en-us/servicing/office/update/2026/5002882)
 - [Breaking change: BinaryFormatter serialization methods are obsolete (.NET 5)](https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/5.0/binaryformatter-serialization-obsolete)
 - [Breaking change: BinaryFormatter serialization APIs produce compiler errors (.NET 7)](https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/7.0/binaryformatter-apis-produce-errors)
@@ -47,7 +47,7 @@ Back to [documentation index](README.md).
 - [BinaryFormatter migration guide](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/) - Microsoft guidance for moving off insecure BinaryFormatter to safe serializers.
 - [BinaryFormatter is being removed in .NET 9 (announcement)](https://github.com/dotnet/announcements/issues/293) - Official announcement removing BinaryFormatter entirely from .NET 9.
 - [OWASP Deserialization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html) - OWASP defensive guidance including .NET serializers and TypeNameHandling.
-- [OWASP: Insecure Deserialization](https://owasp.org/www-community/vulnerabilities/Insecure_Deserialization) - OWASP community background explainer on insecure deserialization.
+- [OWASP: Insecure Deserialization](https://community.owasp.org/vulnerabilities/Insecure_Deserialization) - OWASP community background explainer on insecure deserialization.
 - [Insecure deserialization - PortSwigger Web Security Academy](https://portswigger.net/web-security/deserialization) - Learning material covering deserialization including .NET ViewState.
 - [Exploiting insecure deserialization vulnerabilities - PortSwigger](https://portswigger.net/web-security/deserialization/exploiting) - Tutorial on exploiting deserialization, including gadget chains.
 - [ASP.NET ViewState without MAC enabled - PortSwigger](https://portswigger.net/kb/issues/00400600_asp-net-viewstate-without-mac-enabled) - Reference on unsigned ViewState enabling deserialization attacks.
@@ -112,7 +112,7 @@ Back to [documentation index](README.md).
   - [CA5369: Use XmlReader for Deserialize](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca5369)
   - [SYSLIB0011: BinaryFormatter serialization is obsolete](https://learn.microsoft.com/en-us/dotnet/fundamentals/syslib-diagnostics/syslib0011)
 - [YSoSerial.Net references (pwntester gist)](https://gist.github.com/pwntester/f3693395000331d93de99f1ae560eb7a) - Curated reference list maintained alongside the original ysoserial.net.
-- [protobuf-net v3.0 release notes (DynamicType removed)](https://protobuf-net.github.io/protobuf-net/3_0.html) - Drops DynamicType because object-typed metadata carries BinaryFormatter-like deserialization danger.
+- [protobuf-net v3.0 release notes (DynamicType removed)](https://docs.protobuf-net.dev/3_0.html) - Drops DynamicType because object-typed metadata carries BinaryFormatter-like deserialization danger.
 - [RavenDB deserialization security](https://docs.ravendb.net/7.1/client-api/security/deserialization-security/) - Serialization binder and RegisterForbiddenNamespace defenses against gadget RCE.
 - [Serialization vulnerabilities (rce-serialization-dotnet)](https://johniwasz.github.io/rce-serialization-dotnet/serialization/serialization.html) - Reference enumerating unsafe .NET serializers with deserialization RCE examples.
 - [SerialDetector speeds up discovery of .NET deserialization bugs (The Daily Swig)](https://web.archive.org/web/20251117215145/https://portswigger.net/daily-swig/open-source-tool-serialdetector-speeds-up-discovery-of-net-deserialization-bugs) - Coverage of the SerialDetector research and its Azure DevOps Server findings.
@@ -126,7 +126,7 @@ Back to [documentation index](README.md).
 - [Y4er dotnet-deserialization: .NET Remoting](https://github.com/Y4er/dotnet-deserialization/blob/main/.NET%20Remoting.md) - .NET Remoting deserialization exploitation notes.
 - [Y4er dotnet-deserialization: Json.Net](https://github.com/Y4er/dotnet-deserialization/blob/main/Json.Net.md) - Json.NET TypeNameHandling ObjectDataProvider gadget analysis.
 - [Ivan1ee NET-Deserialize (index of the .NET code-audit series)](https://github.com/Ivan1ee/NET-Deserialize) - Index of 20+ formatter-by-formatter .NET deserialization audit articles.
-- [.NET advanced code-audit deserialization series (Anquanke subject index)](https://www.anquanke.com/subject/id/173339) - Ivan1ee formatter-by-formatter .NET deserialization series landing page.
+- [.NET advanced code-audit deserialization series (Anquanke subject index)](https://web.archive.org/web/20220522033959/https://www.anquanke.com/subject/id/173339) - Ivan1ee formatter-by-formatter .NET deserialization series landing page.
 - [nice_0e3 .NET security blog (deserialization category)](https://www.cnblogs.com/nice0e3/category/2025550.html) - Chinese blog series on .NET deserialization gadget chains.
 - [.NET ViewState deserialization (Chaitin)](https://rivers.chaitin.cn/blog/cq9ka0h0lnechd245pu0) - Chaitin overview of ASP.NET ViewState/ObjectStateFormatter deserialization.
 - [Why Microsoft removed BinaryFormatter (Japanese)](https://zenn.dev/litharge/articles/16862a6d6884b8) - Japanese explainer on why BinaryFormatter deserialization is insecure and was removed.
@@ -169,6 +169,7 @@ Back to [documentation index](README.md).
 - [(De)serial Killers (Dor Tumarkin, BSides Las Vegas / AppSec IL 2018 - slides)](https://www.slideshare.net/DorTumarkin/deserial-killers-bsides-las-vegas-appsec-il-2018-113212745)
 - [Transformers: Dark Side of the Type - Weaponizing the Conversion Layer (Oleksandr Mirosh, Black Hat USA 2026 - slides)](https://i.blackhat.com/BH-USA-26/Presentations/BHUS26-Mirosh-Transformers-Dark-Side-Slides.pdf) - treats string-to-object conversion as its own bug class, separate from insecure deserialization: five primitives that resolve an attacker-named type with no serializer in between (TypeConverter.ConvertFrom, static Parse, new T(string), property accessors, custom logic), with ResXFileRef, ResourceSet, WorkflowServiceBehavior, XamlImageInfo, ImageSourceConverter and ObjectDataProvider as the gadgets, plus CVE-2020-1460 and four 2026 SharePoint CVEs walked end to end.
 - [Transformers: Dark Side of the Type - Weaponizing the Conversion Layer (Oleksandr Mirosh, Black Hat USA 2026 - whitepaper)](https://i.blackhat.com/BH-USA-26/Presentations/BHUS26-Mirosh-Transformers-Dark-Side-WP.pdf) - the full 66-page paper behind the slides: a table classifying every .NET string-to-object mechanism and why BitConverter, XmlConvert, conversion operators and Convert.ChangeType fall out of scope, a four-condition definition of an Insecure String Transformer, the type-availability split between the GAC on .NET Framework and shared framework plus deps.json on modern .NET, the gadget listings, the full SharePoint disclosure chains, and hunting regexes with a triage checklist. Cites Soroush Dalili's .RESX paper for ResXFileRef and for ResourceSet, ResXResourceSet and ResourceReader as the stream gadgets.
+- [DDD: DCOM, DotNet, Deserialization (Synacktiv, x33fcon 2026 - slides)](https://www.synacktiv.com/sites/default/files/2026-08/synacktiv_x33fcon_2026_ddd_dcom_dotnet_deserialization_slides.pdf) - .NET COM server activation, OBJREF structures and deserialization during DCOM exploitation.
 
 ## Related tools
 
@@ -206,7 +207,7 @@ Back to [documentation index](README.md).
 - [DCOMIllusionist](https://github.com/synacktiv/DCOMIllusionist) - Synacktiv DCOM in-memory fileless lateral movement via .NET deserialization.
 - [Aladdin](https://github.com/nettitude/Aladdin) - Generates remoting deserialization payloads executing .NET assemblies in AddInProcess.
 - [desharialize](https://github.com/Voulnet/desharialize) - Serializes custom payloads for SharePoint deserialization RCE (CVE-2019-0604).
-- [SharpShooter](https://github.com/mdsecactivebreach/SharpShooter) - Payload framework weaponizing the DotNetToJScript deserialization gadget for WSH scripts.
+- [SharpShooter](https://web.archive.org/web/20260306074033/https://github.com/mdsecactivebreach/SharpShooter) - Payload framework weaponizing the DotNetToJScript deserialization gadget for WSH scripts.
 - [dotNetFuzz](https://github.com/debasishm89/dotNetFuzz) - A .NET Deserialize_* fuzzer built on Forshaw's DotNetToJScript.
 - [dp_crypto](https://github.com/bao7uo/dp_crypto) - Padding-oracle key recovery for the Telerik dialog handler (CVE-2017-9248).
 - [VulnerableDotNetHTTPRemoting](https://github.com/nccgroup/VulnerableDotNetHTTPRemoting/tree/master/ysoserial.net-v2) - NCC Group vulnerable .NET HTTP Remoting lab plus a ysoserial.net variant for testing.
@@ -253,7 +254,7 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://www.netwrix.com/en/resources/blog/generating-deserialization-payloads-for-messagepack-cs-typeless-mode/
 - https://johniwasz.github.io/rce-serialization-dotnet/serialization/NET8JSON.html
 - https://systemweakness.com/exploiting-json-serialization-in-net-core-694c111faa15
-- https://dotnet9.com/2022/05/Net-advanced-code-audit-detailed-explanation-of-deserialization-gadget-Xaml
+- https://web.archive.org/web/20231204022659/https://dotnet9.com/2022/05/Net-advanced-code-audit-detailed-explanation-of-deserialization-gadget-Xaml
 - https://znlive.com/xmlserializer-deserialization-vulnerability
 - https://zeroed.tech/blog/viewstate-the-unpatchable-iis-forever-day-being-actively-exploited/
 - https://zeroed.tech/blog/decrypting-viewstate-messages/
@@ -282,7 +283,7 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://www.cnblogs.com/zpchcbd/p/17395442.html
 - https://www.cnblogs.com/nice0e3/p/16945401.html
 - https://exp10it.io/posts/asp-net-viewstate-deserialization/
-- https://www.anquanke.com/post/id/221630
+- https://web.archive.org/web/20221103223516/https://www.anquanke.com/post/id/221630
 - https://3gstudent.github.io/DotNet%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96-%E7%94%9F%E6%88%90ViewState%E7%9A%84%E7%A8%8B%E5%BA%8F%E5%AE%9E%E7%8E%B0
 - https://3gstudent.github.io/GadgetToJScript%E5%88%A9%E7%94%A8%E5%88%86%E6%9E%90
 - https://blog.wanghw.cn/security/dotnet-viewstate-no-file-godzilla-memshell.html
@@ -302,6 +303,9 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://www.rapid7.com/blog/post/ra-microsoft-sharepoint-remote-code-execution-cve-2026-63520/
 - https://www.vulncheck.com/blog/cve-2026-63520-sharepoint-unsafe-type-rce
 - https://blog.viettelcybersecurity.com/sharepoint_cve-2026-65660/
+- https://tantosec.com/blog/2026/09/telerik-padding-oracle-to-shell/
+- https://tantosec.com/blog/2026/10/telerik-file-read-to-rce/
+- https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0048.md
 
 ### Usage
 
@@ -309,7 +313,7 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://www.rapid7.com/blog/post/ve-cve-2026-55040-microsoft-sharepoint-jwt-token-authentication-bypass-fixed/
 - https://thehackernews.com/2026/05/microsoft-patches-sharepoint-rce-flaw.html
 - https://cloud.google.com/blog/topics/threat-intelligence/viewstate-deserialization-zero-day-vulnerability
-- https://research.eye.security/sharepoint-under-siege/
+- https://labs.eye.security/sharepoint-under-siege/
 - https://www.microsoft.com/en-us/security/blog/2025/07/22/disrupting-active-exploitation-of-on-premises-sharepoint-vulnerabilities/
 - https://success.trendmicro.com/en-US/solution/KA-0019926
 - https://www.bleepingcomputer.com/news/security/centrestack-rce-exploited-as-zero-day-to-breach-file-sharing-servers/
@@ -321,7 +325,7 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://www.telerik.com/report-server/documentation/knowledge-base/deserialization-vulnerability-cve-2024-1800
 - https://blog.blacklanternsecurity.com/p/aspnet-cryptography-for-pentesters
 - https://www.zerodayinitiative.com/blog/2023/9/21/finding-deserialization-bugs-in-the-solarwind-platform
-- https://www.assetnote.io/resources/research/moveit-transfer-rce-part-two-cve-2023-34362
+- https://www.slcyber.io/research/moveit-transfer-rce-part-two-cve-2023-34362
 - https://starlabs.sg/blog/2023/04-microsoft-exchange-powershell-remoting-deserialization-leading-to-rce-cve-2023-21707/
 - https://www.thezdi.com/blog/2023/2/27/cve-2022-38108-rce-in-solarwinds-network-performance-monitor
 - https://www.microsoft.com/en-us/security/blog/2022/09/30/analyzing-attacks-using-the-exchange-vulnerabilities-cve-2022-41040-and-cve-2022-41082/
@@ -333,7 +337,7 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://gmo-cybersecurity.com/blog/net-remoting-english/
 - https://testbnull.medium.com/some-notes-of-microsoft-exchange-deserialization-rce-cve-2021-42321-f6750243cdcd
 - https://peterjson.medium.com/some-notes-about-microsoft-exchange-deserialization-rce-cve-2021-42321-110d04e8852
-- https://www.assetnote.io/resources/research/sitecore-experience-platform-pre-auth-rce-cve-2021-42237
+- https://www.slcyber.io/research/sitecore-experience-platform-pre-auth-rce-cve-2021-42237
 - https://www.mdsec.co.uk/2021/09/nsa-meeting-proposal-for-proxyshell/
 - https://web.archive.org/web/20220809200800/https://labs.withsecure.com/blog/autocad-designing-a-kill-chain/
 - https://www.zerodayinitiative.com/blog/2021/6/1/cve-2021-31181-microsoft-sharepoint-webpart-interpretation-conflict-remote-code-execution-vulnerability
@@ -368,17 +372,17 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://devme4f.github.io/posts/2023/dotnetnuke_cve-2017-9822/
 - https://vnptcyber.io/tin-tuc/blog/some-notes-of-microsoft-exchange-deserialization-rce-cve-2021-42321
 - https://securitylab.github.com/research/exchange-rce-CVE-2020-0688/
-- https://research.eye.security/wsus-deserialization-exploit-in-the-wild-cve-2025-59287/
+- https://labs.eye.security/wsus-deserialization-exploit-in-the-wild-cve-2025-59287/
 - https://blog.securelayer7.net/cve-2026-44963-veeam-backup-authenticated-rce-binaryformatter-bypass/
 - https://github.com/sinsinology/CVE-2022-26503
 - https://security.snyk.io/vuln/SNYK-DOTNET-SERVICESTACKTEXT-10500472
 - https://cloud.google.com/blog/topics/threat-intelligence/knowledgedeliver-viewstate-deserialization-vulnerability
 - https://www.sonicwall.com/blog/critical-viewstate-deserialization-zero-day-in-sitecore-cve-2025-53690-
 - https://unit42.paloaltonetworks.com/initial-access-broker-exploits-leaked-machine-keys/
-- https://hadrian.io/blog/cve-2025-53690-critical-vulnerability-in-sitecore-leads-to-remote-code-execution
+- https://hadrian.io/vulnerability-alerts/cve-2025-53690-critical-vulnerability-in-sitecore-leads-to-remote-code-execution
 - https://versprite.com/resources/vs-labs/exploitation-of-remote-services/
-- https://blog.stratumsecurity.com/2023/01/23/remote-code-execution-through-deserializtion/
-- https://www.hacktron.ai/blog/dassault-delmia-apriso-rce/
+- https://web.archive.org/web/20260715172222/https://blog.stratumsecurity.com/2023/01/23/remote-code-execution-through-deserializtion/
+- https://www.hacktron.ai/blog/delmia-apriso-rce
 - https://www.telerik.com/products/aspnet-ajax/documentation/knowledge-base/asyncupload-unrestricted-file-upload
 - https://www.telerik.com/products/aspnet-ajax/documentation/knowledge-base/asyncupload-insecure-direct-object-reference
 - https://community.progress.com/s/article/resolving-security-vulnerability-cve-2017-9248
@@ -398,15 +402,15 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://testbnull.medium.com/microsoft-exchange-from-deserialization-to-post-auth-rce-cve-2021-28482-e713001d915f
 - https://www.thezdi.com/blog/2021/8/17/from-pwn2own-2021-a-new-attack-surface-on-microsoft-exchange-proxyshell
 - https://www.rapid7.com/blog/post/2021/08/12/proxyshell-more-widespread-exploitation-of-microsoft-exchange-servers/
-- https://attackerkb.com/topics/RY7LpTmyCj/cve-2021-34523
+- https://web.archive.org/web/20241215162444/https://attackerkb.com/topics/RY7LpTmyCj/cve-2021-34523
 - https://www.zerodayinitiative.com/advisories/ZDI-21-1304/
 - https://www.rapid7.com/blog/post/ra-cve-2021-42237-analysis/
-- https://www.assetnote.io/resources/research/advisory-sitecore-rce-via-insecure-deserialization-cve-2021-42237
+- https://www.slcyber.io/research/advisory-sitecore-rce-via-insecure-deserialization-cve-2021-42237
 - https://hnd3884.github.io/posts/cve-2022-22005-microsoft-sharepoint-RCE/
 - https://securitylab.github.com/advisories/GHSL-2022-001_Orckestra_C1_CMS/
 - https://www.veeam.com/kb4288
 - https://www.veeam.com/kb4289
-- https://dbugs.ptsecurity.com/vulnerability/PT-2022-19168
+- https://dbu.gs/vulnerability/PT-2022-19168
 - https://www.thezdi.com/blog/2023/9/21/finding-deserialization-bugs-in-the-solarwind-platform
 - https://github.com/Orckestra/C1-CMS-Foundation/security/advisories/GHSA-gfhp-jgp6-838j
 - https://unit42.paloaltonetworks.com/proxynotshell-cve-2022-41040-cve-2022-41082/
@@ -418,7 +422,7 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://www.tenable.com/blog/cve-2023-29357-cve-2023-24955-exploit-chain-released-for-microsoft-sharepoint-server
 - https://www.darkreading.com/vulnerabilities-threats/reseachers-release-details-of-new-rce-exploit-chain-for-sharepoint
 - https://www.rapid7.com/blog/post/2023/06/01/rapid7-observed-exploitation-of-critical-moveit-transfer-vulnerability/
-- https://www.assetnote.io/resources/research/rce-in-progress-ws-ftp-ad-hoc-via-iis-http-modules-cve-2023-40044
+- https://www.slcyber.io/research/rce-in-progress-ws-ftp-ad-hoc-via-iis-http-modules-cve-2023-40044
 - https://www.rapid7.com/blog/post/ra-cve-2023-40044-analysis/
 - https://www.zerodayinitiative.com/advisories/ZDI-24-403/
 - https://www.telerik.com/products/reporting/documentation/knowledge-base/deserialization-vulnerability-cve-2024-1801-cve-2024-1856
@@ -433,8 +437,8 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://www.darkreading.com/cloud-security/citrix-recording-manager-zero-day-bug-unauthenticated-rce
 - https://www.huntress.com/blog/gladinet-centrestack-triofox-local-file-inclusion-flaw
 - https://thehackernews.com/2025/10/from-lfi-to-rce-active-exploitation.html
-- https://attackerkb.com/topics/Dyo4zUm2tv/cve-2025-27218
-- https://slcyber.io/blog/sitecore-unsafe-deserialization-again-cve-2025-27218/
+- https://web.archive.org/web/20250408175001/https://attackerkb.com/topics/Dyo4zUm2tv/cve-2025-27218
+- https://www.slcyber.io/research/sitecore-unsafe-deserialisation-again-cve-2025-27218
 - https://www.0xlanks.me/blog/cve-2025-28367-advisory/
 - https://undercodetesting.com/unauthenticated-rce-vulnerability-in-mojoportal-cms-cve-from-directory-traversal-to-code-execution/
 - https://zeropath.com/blog/microsoft-sharepoint-cve-2025-30382-deserialization-rce
@@ -455,7 +459,7 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://www.csoonline.com/article/4203872/jetbrains-says-a-crafted-http-request-could-break-teamcity.html
 - https://blog.orange.tw/posts/2021-08-proxylogon-a-new-attack-surface-on-ms-exchange-part-1/
 - https://labs.watchtowr.com/bypassing-authentication-like-its-the-90s-pre-auth-rce-chain-s-in-kentico-xperience-cms/
-- https://www.assetnote.io/resources/research/leveraging-an-order-of-operations-bug-to-achieve-rce-in-sitecore-8-x---10-x
+- https://www.slcyber.io/research/leveraging-an-order-of-operations-bug-to-achieve-rce-in-sitecore-8-x---10-x
 - https://labs.watchtowr.com/buy-a-help-desk-bundle-a-remote-access-solution-solarwinds-web-help-desk-pre-auth-rce-chain-s/
 - https://www.zerodayinitiative.com/blog/2024/12/11/solarwinds-access-rights-manager-one-vulnerability-to-lpe-them-all
 - https://github.com/FDlucifer/Proxy-Attackchain
@@ -474,10 +478,10 @@ A collection of research and advisories that use YSoNet / ysoserial.net.
 - https://github.com/advisories/GHSA-6r7c-6w96-8pvw
 - https://milestonesys.my.site.com/developer/s/article/XProtect-NET-security-vulnerability
 - https://github.com/advisories/GHSA-qjrp-xr9r-wmrg
-- https://attackerkb.com/topics/o59vR5d8MG/cve-2025-3935
+- https://web.archive.org/web/20251230142836/https://attackerkb.com/topics/o59vR5d8MG/cve-2025-3935
 - https://advisories.gitlab.com/pkg/nuget/umbracoforms/CVE-2025-68924/
 - https://www.bleepingcomputer.com/news/security/knowledgedeliver-flaw-exploited-as-a-zero-day-to-install-web-shells/
-- https://www.zcgonvh.com/post/weaponizing_CVE-2020-0688_and_about_dotnet_deserialize_vulnerability.html
+- https://web.archive.org/web/20260618115403/https://www.zcgonvh.com/post/weaponizing_CVE-2020-0688_and_about_dotnet_deserialize_vulnerability.html
 - https://thehackernews.com/2025/12/net-soapwn-flaw-opens-door-for-file.html
 - https://www.herodevs.com/vulnerability-directory/cve-2024-48924
 - https://www.secpod.com/learn/security-research/solarwinds-fixed-critical-rce-cve-2024-28991-in-access-rights-manager-patch-now

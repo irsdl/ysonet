@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="254" viewBox="0 0 360 254" role="img" aria-labelledby="title desc">
+  <title id="title">Reading a saved type name</title>
+  <desc id="desc">A class record in a saved report names System.Data.DataSet. A data-only decoder returns a SerializationRecord with the same type name as metadata. The named DataSet is not constructed.</desc>
+  <rect x="1" y="1" width="358" height="252" rx="12" fill="#f8fafc" stroke="#a6b5c6"/>
+  <g font-family="system-ui, sans-serif" fill="#16283c">
+    <rect x="16" y="16" width="328" height="68" rx="6" fill="#e2edfc" stroke="#5378a0"/>
+    <text x="31" y="44" font-size="19" font-weight="700">Saved class record</text>
+    <text x="31" y="70" font-size="17">Names System.Data.DataSet</text>
+    <path d="M35 92v42m-6-8 6 8 6-8" fill="none" stroke="#355d88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="53" y="118" font-size="17">Decode as data</text>
+    <rect x="16" y="143" width="328" height="68" rx="6" fill="#def2ed" stroke="#447e72"/>
+    <text x="31" y="171" font-size="19" font-weight="700">SerializationRecord</text>
+    <text x="31" y="197" font-size="17">TypeName = System.Data.DataSet</text>
+    <text x="21" y="237" font-size="16">The result describes the saved record.</text>
+  </g>
+</svg>

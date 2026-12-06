@@ -88,7 +88,14 @@ Passed: {passed}  Failed: {failed}  Environment-skipped: {skipped}
 
     def make_package(self):
         for name, value in [('ysonet.exe', 'product'), ('ysonet.exe.config', 'binding redirects'),
-                            ('.claude/skills/ysonet-payloads/SKILL.md', 'skill'), ('dependency.dll', 'bundled dependency')]:
+                            ('Dockerfile', 'container recipe'), ('DOCKER.md', 'container instructions'),
+                            ('.claude/skills/ysonet-payloads/SKILL.md', 'skill'),
+                            ('.claude/skills/ysonet-payloads/references/cli-and-interactive.md', 'CLI reference'),
+                            ('.claude/skills/ysonet-payloads/references/selection-guide.md', 'selection reference'),
+                            ('.claude/skills/ysonet-payloads/references/full-help.md', 'full-help reference'),
+                            ('.agents/skills/ysonet-payloads/SKILL.md', 'codex entry'),
+                            ('.github/skills/ysonet-payloads/SKILL.md', 'copilot entry'),
+                            ('dependency.dll', 'bundled dependency')]:
             self.write('release/' + name, value)
         archive = self.root / 'release.zip'
         gate.package(self.root / 'release', archive)
@@ -132,6 +139,11 @@ Passed: {passed}  Failed: {failed}  Environment-skipped: {skipped}
         self.assertFalse((destination / 'unpackaged.dll').exists())
         self.assertEqual('binding redirects', (destination / 'ysonet.Tests.exe.config').read_text())
         self.assertTrue((destination / '.claude/skills/ysonet-payloads/SKILL.md').is_file())
+        self.assertTrue((destination / '.claude/skills/ysonet-payloads/references/full-help.md').is_file())
+        self.assertTrue((destination / '.agents/skills/ysonet-payloads/SKILL.md').is_file())
+        self.assertTrue((destination / '.github/skills/ysonet-payloads/SKILL.md').is_file())
+        self.assertEqual('container recipe', (destination / 'Dockerfile').read_text())
+        self.assertEqual('container instructions', (destination / 'DOCKER.md').read_text())
         self.assertEqual('test victim', (destination / 'ysonet.Net40TestHost.exe').read_text())
         self.assertEqual('victim config', (destination / 'ysonet.Net40TestHost.exe.config').read_text())
         self.assertEqual(before, gate.sha256(archive))
@@ -140,7 +152,13 @@ Passed: {passed}  Failed: {failed}  Environment-skipped: {skipped}
 
     def test_missing_package_files_and_test_contamination_fail(self):
         archive = self.make_package()
-        for name in ('ysonet.exe', 'ysonet.exe.config', '.claude/skills/ysonet-payloads/SKILL.md'):
+        for name in ('ysonet.exe', 'ysonet.exe.config', 'Dockerfile', 'DOCKER.md',
+                     '.claude/skills/ysonet-payloads/SKILL.md',
+                     '.claude/skills/ysonet-payloads/references/cli-and-interactive.md',
+                     '.claude/skills/ysonet-payloads/references/selection-guide.md',
+                     '.claude/skills/ysonet-payloads/references/full-help.md',
+                     '.agents/skills/ysonet-payloads/SKILL.md',
+                     '.github/skills/ysonet-payloads/SKILL.md'):
             with self.subTest(name=name):
                 broken = self.root / 'broken.zip'
                 with zipfile.ZipFile(archive) as source, zipfile.ZipFile(broken, 'w') as target:
@@ -149,6 +167,10 @@ Passed: {passed}  Failed: {failed}  Environment-skipped: {skipped}
                             target.writestr(entry, source.read(entry))
                 with self.assertRaisesRegex(ValueError, 'missing'):
                     gate.extract_package(broken, self.root / 'extracted')
+        (self.root / 'release/.claude/skills/ysonet-payloads/references/full-help.md').unlink()
+        with self.assertRaisesRegex(ValueError, 'full-help.md'):
+            gate.package(self.root / 'release', self.root / 'incomplete.zip')
+        self.write('release/.claude/skills/ysonet-payloads/references/full-help.md', 'full-help reference')
         self.write('release/ysonet.Tests.exe', 'unwanted')
         with self.assertRaisesRegex(ValueError, 'test-only'):
             gate.package(self.root / 'release', self.root / 'contaminated.zip')

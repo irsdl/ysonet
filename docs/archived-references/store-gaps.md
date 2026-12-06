@@ -2,17 +2,27 @@
 
 # Store gaps
 
-119 reference(s). A gap is unverified, never a pass.
+98 reference(s). A gap is unverified, never a pass.
 
 | Reference | Required work |
 |---|---|
-| <https://broadcom.com/support/security-center/protection-bulletin/cve-2024-38094-microsoft-sharepoint-deserialization-vulnerability-exploited-in-the-wild> | raw_sha256 |
-| <https://cert.360.cn/warning/detail?id=e689288863456481733e01b093c986b6> | raw_sha256 |
-| <https://claranet.com/us/blog/2023-04-17-path-traversal-remote-code-execution> | raw_sha256 |
-| <https://claroty.com/team82/research/critical-vulnerabilities-found-in-rockwell-factorytalk-assetcentre> | raw_sha256 |
-| <https://claroty.com/team82/research/exploiting-a-classic-deserialization-vulnerability-in-siemens-simatic-energy-manager> | raw_sha256 |
-| <https://community.opentext.com/t5/Security-Research-Blog/New-NET-deserialization-gadget-for-compact-payload-When-size/ba-p/1763282> | raw_sha256 |
-| <https://eye.security/blog/eye-security-uncovers-actively-exploited-zero-day-in-microsoft-sharepoint-cve-2025-53770> | raw_sha256 |
+| <https://3gstudent.github.io/DotNet%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96-%E7%94%9F%E6%88%90ViewState%E7%9A%84%E7%A8%8B%E5%BA%8F%E5%AE%9E%E7%8E%B0> | content_sha256 |
+| <https://anquanke.com/post/id/221630> | content_sha256 |
+| <https://anquanke.com/subject/id/173339> | raw_sha256, content_sha256 |
+| <https://attackerkb.com/topics/Dyo4zUm2tv/cve-2025-27218> | raw_sha256 |
+| <https://attackerkb.com/topics/o59vR5d8MG/cve-2025-3935> | raw_sha256 |
+| <https://blog.talosintelligence.com/uat-10147-chinese-speaking-adversary-integrates-agentic-ai-into-post-compromise-operations> | raw_sha256, content_sha256 |
+| <https://blog.viettelcybersecurity.com/sharepoint_cve-2026-65660> | raw_sha256 |
+| <https://cert.360.cn/warning/detail?id=e689288863456481733e01b093c986b6> | content_sha256 |
+| <https://cnblogs.com/nice0e3/p/16945401.html> | content_sha256 |
+| <https://cnblogs.com/zpchcbd/p/17395442.html> | content_sha256 |
+| <https://cyku.tw/ctf-hitcon-2018-why-so-serials> | content_sha256 |
+| <https://cyku.tw/play-with-dotnet-viewstate-exploit-and-create-fileless-webshell> | content_sha256 |
+| <https://devme4f.github.io/posts/2023/dotnetnuke_cve-2017-9822> | content_sha256 |
+| <https://dotnet9.com/2022/05/Net-advanced-code-audit-detailed-explanation-of-deserialization-gadget-Xaml> | content_sha256 |
+| <https://exp10it.io/posts/asp-net-viewstate-deserialization> | content_sha256 |
+| <https://exp10it.io/posts/dotnet-insecure-serialization> | content_sha256 |
+| <https://exp10it.io/posts/dotnet-new-deserialization-gadgets> | content_sha256 |
 | <https://github.com/0xACB/viewgen> | raw source was not preserved |
 | <https://github.com/Burtsev-Alexey/net-object-deep-copy> | raw source was not preserved |
 | <https://github.com/Dor-Tumarkin/ActivitySurrogateSelector-.NET-3.5-Exploit-Generator> | raw source was not preserved |
@@ -24,25 +34,17 @@
 | <https://github.com/Ivan1ee/NET-Deserialize> | raw source was not preserved |
 | <https://github.com/KTH-LangSec/SerialDetector> | raw source was not preserved |
 | <https://github.com/NotSoSecure/Blacklist3r> | raw source was not preserved |
-| <https://github.com/Orckestra/C1-CMS-Foundation/security/advisories/GHSA-gfhp-jgp6-838j> | raw_sha256 |
 | <https://github.com/PortSwigger/dotnet-beautifier> | raw source was not preserved |
 | <https://github.com/PortSwigger/viewstate-editor> | raw source was not preserved |
 | <https://github.com/SohelParashar/.Net-Deserialization-Cheat-Sheet> | raw source was not preserved |
 | <https://github.com/Voulnet/desharialize> | raw source was not preserved |
 | <https://github.com/Y4er/dotnet-deserialization> | raw source was not preserved |
-| <https://github.com/Y4er/dotnet-deserialization/blob/main/.NET%20Remoting.md> | raw_sha256 |
-| <https://github.com/Y4er/dotnet-deserialization/blob/main/BinaryFormatter.md> | raw_sha256 |
-| <https://github.com/Y4er/dotnet-deserialization/blob/main/Json.Net.md> | raw_sha256 |
-| <https://github.com/Y4er/dotnet-deserialization/blob/main/ViewState.md> | raw_sha256 |
-| <https://github.com/advisories/GHSA-6r7c-6w96-8pvw> | raw_sha256 |
-| <https://github.com/advisories/GHSA-7j9m-j397-g4wx> | raw_sha256 |
-| <https://github.com/advisories/GHSA-7q36-4xx7-xcxf> | raw_sha256 |
-| <https://github.com/advisories/GHSA-qhmf-xw27-6rqr> | raw_sha256 |
-| <https://github.com/advisories/GHSA-qjrp-xr9r-wmrg> | raw_sha256 |
-| <https://github.com/advisories/GHSA-rpch-cqj9-h65r> | raw_sha256 |
+| <https://github.com/Y4er/dotnet-deserialization/blob/main/.NET%20Remoting.md> | content_sha256 |
+| <https://github.com/Y4er/dotnet-deserialization/blob/main/BinaryFormatter.md> | content_sha256 |
+| <https://github.com/Y4er/dotnet-deserialization/blob/main/Json.Net.md> | content_sha256 |
+| <https://github.com/Y4er/dotnet-deserialization/blob/main/ViewState.md> | content_sha256 |
 | <https://github.com/alienkeric/VisualStudio-RCE-EvilSln> | raw source was not preserved |
 | <https://github.com/arale61/VulnJsonWebApi> | raw source was not preserved |
-| <https://github.com/asynkron/Wire/security/advisories/GHSA-hpw7-3vq3-mmv6> | raw_sha256 |
 | <https://github.com/bao7uo/RAU_crypto> | raw source was not preserved |
 | <https://github.com/bao7uo/dp_crypto> | raw source was not preserved |
 | <https://github.com/blacklanternsecurity/badsecrets> | raw source was not preserved |
@@ -50,31 +52,19 @@
 | <https://github.com/codewhitesec/HttpRemotingObjRefLeak> | raw source was not preserved |
 | <https://github.com/codewhitesec/NewRemotingTricks> | raw source was not preserved |
 | <https://github.com/codewhitesec/RogueRemotingServer> | raw source was not preserved |
-| <https://github.com/danielgerlag/workflow-core/issues/1280> | raw_sha256 |
 | <https://github.com/debasishm89/dotNetFuzz> | raw source was not preserved |
 | <https://github.com/defensahacker/viewstate-decoder> | raw source was not preserved |
 | <https://github.com/dmarlow/AspNetTicketBridge> | raw source was not preserved |
-| <https://github.com/dotnet/announcements/issues/293> | raw_sha256 |
-| <https://github.com/dotnet/announcements/issues/317> | raw_sha256 |
-| <https://github.com/dotnet/designs/blob/main/accepted/2020/better-obsoletion/binaryformatter-obsoletion.md> | raw_sha256 |
-| <https://github.com/dotnet/docs/blob/main/docs/standard/serialization/system-text-json/polymorphism.md> | raw_sha256 |
-| <https://github.com/dotnet/dotnet-api-docs/pull/502> | raw_sha256 |
-| <https://github.com/dotnet/runtime/blob/main/src/libraries/System.Text.Json/docs/ThreatModel.md> | raw_sha256 |
-| <https://github.com/dotnet/runtime/issues/63747> | raw_sha256 |
 | <https://github.com/frohoff/ysoserial> | raw source was not preserved |
 | <https://github.com/gh-ost00/CVE-2024-4358> | raw source was not preserved |
 | <https://github.com/hackthebox/uni-ctf-2023> | raw source was not preserved |
 | <https://github.com/irsdl/crapsecrets> | raw source was not preserved |
 | <https://github.com/isclayton/viewstalker> | raw source was not preserved |
 | <https://github.com/johniwasz/rce-serialization-dotnet> | raw source was not preserved |
-| <https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0009.md> | raw_sha256 |
 | <https://github.com/mandiant/heyserial> | raw source was not preserved |
 | <https://github.com/mdsecactivebreach/SharpShooter> | raw source was not preserved |
 | <https://github.com/med0x2e/GadgetToJScript> | raw source was not preserved |
 | <https://github.com/mgholam/fastJSON> | raw source was not preserved |
-| <https://github.com/microsoft/mstic/blob/master/RapidReleaseTI/MachineKeyScan.ps1> | raw_sha256 |
-| <https://github.com/microsoft/referencesource/blob/dae14279dd0672adead5de00ac8f117dcf74c184/System.Data/System/Data/DataSet.cs> | raw_sha256 |
-| <https://github.com/microsoft/referencesource/blob/main/System.Data/System/Data/DataSet.cs> | raw_sha256 |
 | <https://github.com/murataydemir/CVE-2017-9822> | raw source was not preserved |
 | <https://github.com/nccgroup/freddy> | raw source was not preserved |
 | <https://github.com/nettitude/Aladdin> | raw source was not preserved |
@@ -90,38 +80,27 @@
 | <https://github.com/security-code-scan/security-code-scan> | raw source was not preserved |
 | <https://github.com/sinsinology/CVE-2022-26503> | raw source was not preserved |
 | <https://github.com/synacktiv/DCOMIllusionist> | raw source was not preserved |
+| <https://github.com/thezdi/presentations/blob/main/2023_Hexacon/whitepaper-net-deser.pdf> | raw_sha256 |
 | <https://github.com/tyranid/DotNetToJScript> | raw source was not preserved |
 | <https://github.com/tyranid/ExploitDotNetDCOM> | raw source was not preserved |
 | <https://github.com/tyranid/ExploitRemotingService> | raw source was not preserved |
 | <https://github.com/watchtowrlabs/Citrix-Virtual-Apps-XEN-Exploit> | raw source was not preserved |
 | <https://github.com/yuvadm/viewstate> | raw source was not preserved |
 | <https://github.com/zyanfx/SafeDeserializationHelpers> | raw source was not preserved |
-| <https://kb.cert.org/vuls/id/706695> | raw_sha256 |
-| <https://keysight.com/blogs/en/tech/nwvs/2022/03/10/cve-2020-17144-microsoft-exchange-server-ews-insecure-deserialization> | raw_sha256 |
-| <https://kth.diva-portal.org/smash/record.jsf?pid=diva2%3A1905323&dswid=-4319> | raw_sha256 |
-| <https://miggo.io/vulnerability-database/cve/CVE-2022-23535> | raw_sha256 |
-| <https://netspi.com/blog/technical-blog/red-teaming/re-animating-activitysurrogateselector> | raw_sha256 |
-| <https://rapid7.com/db/vulnerabilities/cve-2018-9843> | raw_sha256 |
-| <https://rapid7.com/db/vulnerabilities/cve-2021-25274> | raw_sha256 |
-| <https://rapid7.com/db/vulnerabilities/cve-2024-5016> | raw_sha256 |
-| <https://slideshare.net/DorTumarkin/deserial-killers-bsides-las-vegas-appsec-il-2018-113212745> | raw_sha256 |
-| <https://slideshare.net/slideshow/dangerous-contents-securing-net-deserialization/83686352> | raw_sha256 |
-| <https://slideshare.net/slideshow/net-deserialization-attacks/264388492> | raw_sha256 |
-| <https://speakerdeck.com/pwntester/attacking-net-serialization> | raw_sha256 |
-| <https://speakerdeck.com/pwntester/dot-net-serialization-detecting-and-defending-vulnerable-endpoints> | raw_sha256 |
-| <https://stackoverflow.com/questions/11026168/vshost-crash-regdb-e-invalidvalue-loading-specific-project> | raw_sha256 |
-| <https://stackoverflow.com/questions/13974247/how-can-i-trim-space-in-xslt-without-replacing-repating-whitespaces-by-single-on> | raw_sha256 |
-| <https://viettelsecurity.com/microsoft-sharepoint-breach-linked-to-vulnerability-discovered-by-viettel-cyber-security-customer-alert-latest-research-and-recommendations> | raw_sha256 |
-| <https://x.com/chudyPB/status/1945420677109936582> | raw_sha256 |
-| <https://youtube.com/watch?v=--6PiuvBGAU> | raw_sha256 |
-| <https://youtube.com/watch?v=8cMmNSThVAM> | raw_sha256 |
-| <https://youtube.com/watch?v=AxNO2iA2fAg> | raw_sha256 |
-| <https://youtube.com/watch?v=NqHsaVhlxAQ> | raw_sha256 |
-| <https://youtube.com/watch?v=Xfbu-pQ1tIc> | raw_sha256 |
-| <https://youtube.com/watch?v=ZBfBYoK_Wr0> | raw_sha256 |
-| <https://youtube.com/watch?v=_CJmUh0_uOM> | raw_sha256 |
-| <https://youtube.com/watch?v=eDfGpu3iE4Q> | raw_sha256 |
-| <https://youtube.com/watch?v=oxlD8VWWHE8> | raw_sha256 |
-| <https://youtube.com/watch?v=qDoBlLwREYk> | raw_sha256 |
-| <https://youtube.com/watch?v=tFYi5Nftc4A> | raw_sha256 |
-| <https://youtube.com/watch?v=v0fraChyonQ> | raw_sha256 |
+| <https://gmo-cybersecurity.com/blog/net-remoting-english> | content_sha256 |
+| <https://hackmd.io/@onsra03/SJ8Ke4ahC> | content_sha256 |
+| <https://learn.microsoft.com/dotnet/api/system.identitymodel.services.tokens.machinekeysessionsecuritytokenhandler?view=netframework-4.8.1> | content_sha256 |
+| <https://medium.com/@NourBassiouny/ascwg-2025-ctf-finals-neon-maze-challenge-writeup-7cf426672a58> | content_sha256 |
+| <https://peterjson.medium.com/some-notes-about-microsoft-exchange-deserialization-rce-cve-2021-42321-110d04e8852> | content_sha256 |
+| <https://rapid7.com/blog/post/etr-cve-2026-63520-microsoft-sharepoint-remote-code-execution-fixed> | raw_sha256 |
+| <https://rapid7.com/blog/post/ra-microsoft-sharepoint-remote-code-execution-cve-2026-63520> | raw_sha256 |
+| <https://testbnull.medium.com/microsoft-exchange-from-deserialization-to-post-auth-rce-cve-2021-28482-e713001d915f> | content_sha256 |
+| <https://testbnull.medium.com/microsoft-exchange-powershell-remoting-deserialization-lead-to-rce-cve-2023-21707-4d0e6d282f02> | content_sha256 |
+| <https://testbnull.medium.com/some-notes-of-microsoft-exchange-deserialization-rce-cve-2021-42321-f6750243cdcd> | content_sha256 |
+| <https://viblo.asia/p/insecure-serialization-and-new-gadgets-in-net-framework-p1-3RlL53kB4bB> | content_sha256 |
+| <https://viblo.asia/p/insecure-serialization-and-new-gadgets-in-net-framework-p2-r1QLxBo24Aw> | content_sha256 |
+| <https://vnptcyber.io/tin-tuc/blog/some-notes-of-microsoft-exchange-deserialization-rce-cve-2021-42321> | raw_sha256, content_sha256 |
+| <https://vulncheck.com/blog/cve-2026-63520-sharepoint-unsafe-type-rce> | raw_sha256 |
+| <https://xz.aliyun.com/t/3019> | content_sha256 |
+| <https://zcgonvh.com/post/weaponizing_CVE-2020-0688_and_about_dotnet_deserialize_vulnerability.html> | content_sha256 |
+| <https://zenn.dev/litharge/articles/16862a6d6884b8> | content_sha256 |

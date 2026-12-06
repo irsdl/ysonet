@@ -256,7 +256,9 @@
     <Compile Include="Generators\TextFormattingRunPropertiesGenerator.cs" />
     <Compile Include="Generators\Patched\PSObjectGenerator.cs" />
     <Compile Include="Generators\TypeConfuseDelegateFileOperationsGenerator.cs" />
+    <Compile Include="Generators\TypeConfuseDelegateFSharpGenerator.cs" />
     <Compile Include="Generators\TypeConfuseDelegateGenerator.cs" />
+    <Compile Include="Generators\TypeConfuseDelegateHashtableGenerator.cs" />
     <Compile Include="Generators\TypeConfuseDelegateMonoGenerator.cs" />
     <Compile Include="Generators\TypeConfuseDelegateNetFx35Generator.cs" />
     <Compile Include="Generators\TypeConfuseDelegateNetFx40Generator.cs" />
@@ -457,6 +459,13 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <!-- The FSharp CLR2 self-test uses the net20 assembly from the existing NuGet package. -->
+    <Content Include="..\packages\FSharp.Core.3.1.2.5\lib\net20\FSharp.Core.dll">
+      <Link>dlls\clr2-deps\FSharp.Core.net20.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
     <!-- Ship the PowerShell completion script inside the exe (single source of
          truth: the same file the tests check). `ysonet completion powershell`
          emits it. Obfuscar keeps resource names, so the fixed LogicalName is
@@ -487,6 +496,14 @@
     -->
     <Content Include="..\.claude\skills\ysonet-payloads\**\*.*">
       <Link>.claude\skills\ysonet-payloads\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\.agents\skills\ysonet-payloads\SKILL.md">
+      <Link>.agents\skills\ysonet-payloads\SKILL.md</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\.github\skills\ysonet-payloads\SKILL.md">
+      <Link>.github\skills\ysonet-payloads\SKILL.md</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
@@ -675,6 +692,22 @@
            Text="The build output is missing the YSoNet payload-selection reference." />
     <Error Condition="!Exists('$(YsonetSkillOutputDir)\references\full-help.md')"
            Text="The build output is missing the YSoNet full-help reference." />
+    <Error Condition="!Exists('$(TargetDir).agents\skills\ysonet-payloads\SKILL.md')"
+           Text="The build output is missing the Codex Agent Skill entry point." />
+    <Error Condition="!Exists('$(TargetDir).github\skills\ysonet-payloads\SKILL.md')"
+           Text="The build output is missing the Copilot Agent Skill entry point." />
+  </Target>
+
+  <!-- Ship the local container recipe without making it a Windows runtime
+       dependency in doctor-dependencies.txt. -->
+  <Target Name="StageContainerRecipe" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\tools\container\Dockerfile.wine"
+          DestinationFiles="$(TargetDir)Dockerfile" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\tools\container\README.md"
+          DestinationFiles="$(TargetDir)DOCKER.md" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <FileWrites Include="$(TargetDir)Dockerfile;$(TargetDir)DOCKER.md" />
+    </ItemGroup>
   </Target>
 
   <!--

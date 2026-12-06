@@ -44,6 +44,14 @@ At the start of every session, read `.claude/memory/memory.md` and then each fil
 
 ## Keep the shipped Agent Skill current
 
+The canonical skill packages live under `.claude/skills/`. Codex and Copilot discover
+generated entry points under `.agents/skills/` and `.github/skills/`; each entry point
+loads its complete canonical package. After adding or changing a skill's frontmatter,
+run `powershell -ExecutionPolicy Bypass -File tools/agent-skills/sync.ps1`, then run
+the same command with `-Check`. Ignored local skills get ignored local entry points;
+never add those to this public repository. The public `ysonet-payloads` entry points
+ship beside the binary along with the canonical package.
+
 The public user skill at `.claude/skills/ysonet-payloads/` ships beside every
 binary. It is a public surface, not only contributor tooling. Any change to the
 CLI, interactive mode, gadget or plugin catalogue, formatter support, variants,
@@ -571,7 +579,7 @@ Releases use calendar versioning: `vYEAR.MONTH.RELEASE`. The middle number is th
 - The `VERSION` file at the repo root (read raw, no trailing newline) is the single source of truth for the product version. Do not hardcode a version anywhere. At build time the `GenerateVersionInfo` target in `ysonet/ysonet.csproj` reads `VERSION` and generates all three assembly attributes into `obj/`: `AssemblyInformationalVersion` is the raw `vYEAR.MONTH.RELEASE` string (shown in the interactive banner), and `AssemblyVersion` / `AssemblyFileVersion` are the numeric form with the leading `v` stripped. `AssemblyInfo.cs` holds no version.
 - This applies to the `ysonet` project only. The helper projects (`ExploitClass` -> `E.dll`, and `TestConsoleApp`) keep their own separate assembly versions on purpose; do not tie them to `VERSION`.
 - To cut a release, edit the `VERSION` file on master. That triggers `.github/workflows/tag-build-release.yml`, which validates `^v\d+\.\d+\.\d+$`, tags `ysonet/vYEAR.MONTH.RELEASE`, builds Release, and publishes.
-- There is no "major bump". `prepare-major-release.yml` is retired and the `major` PR label is not used. Call out breaking changes in the PR description instead.
+- There is no "major bump". The retired major-release workflow was removed, and the `major` PR label is not used. Call out breaking changes in the PR description instead.
 - Ordinary merges do not change the version. Only editing `VERSION` does.
 
 ## No local artifacts in commits

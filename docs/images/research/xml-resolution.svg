@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" role="img" aria-labelledby="title desc">
+  <title id="title">How an XML reference can cross a trust boundary</title>
+  <desc id="desc">If external resolution is disabled, the parser cannot retrieve the named resource. When enabled, the application may read from a file or the network.</desc>
+  <rect width="420" height="250" rx="12" fill="#f2f6f8"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle" fill="#142d39">
+    <rect x="15" y="16" width="390" height="70" rx="8" fill="#fff" stroke="#5d7887"/>
+    <text x="210" y="45" font-size="19" font-weight="650">XML parser</text>
+    <text x="210" y="70" font-size="16">Encounters an external reference</text>
+    <path d="M210 89v20M108 138v-29h204v29m-210-6 6 6 6-6m192 0 6 6 6-6" fill="none" stroke="#345969" stroke-width="2"/>
+    <rect x="12" y="148" width="192" height="86" rx="8" fill="#e0ebed" stroke="#476d70"/>
+    <rect x="216" y="148" width="192" height="86" rx="8" fill="#f8e8d9" stroke="#886345"/>
+    <text x="108" y="176" font-size="16" font-weight="650">Resolution disabled</text>
+    <text x="108" y="205" font-size="16">No external read</text>
+    <text x="312" y="176" font-size="16" font-weight="650">Resolution enabled</text>
+    <text x="312" y="201" font-size="16">File or network</text>
+    <text x="312" y="221" font-size="16">access is possible</text>
+  </g>
+</svg>

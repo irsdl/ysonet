@@ -22,3 +22,10 @@ compare the lists against their state at archive entry, and report preservation 
 and missing source content explicitly. - The maintainer requested local preservation
 without a separate confirmation; HTTP health and metadata summaries do not prove a
 full-text archive or source-byte integrity.
+
+2026-12-05 - Keep each Agent Skill's complete package under `.claude/skills/` and
+generate small native entry points under `.agents/skills/` and `.github/skills/`;
+check their contents against the canonical frontmatter and keep locally ignored
+skill entry points ignored. - Codex and Copilot discover the skills in a checkout
+and the shipped user skill in a release without duplicating scripts or references
+or exposing private material.

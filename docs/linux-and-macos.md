@@ -7,8 +7,9 @@ Windows executable from a Linux shell.
 | Your environment | Workflow |
 |---|---|
 | Linux or macOS workstation | Run the release inside a Windows VM, or use a Windows machine you can access. |
+| Linux or macOS with Docker | Build the experimental Linux/amd64 Wine image from the `Dockerfile` in a new CI or release ZIP that includes it. No prebuilt YSoNet image is published. Local `-t` has limits described below. |
 | Windows with WSL | Keep the extracted release on a Windows drive and launch its `.exe` from WSL. |
-| Native Linux, macOS, or a Linux container | No supported native YSoNet execution path is documented. |
+| Native Linux or macOS without Wine | No supported native YSoNet execution path is documented. |
 
 ## Windows VM or separate Windows machine
 
@@ -59,6 +60,57 @@ PowerShell and launch it there. If WSL reports an executable-format error, check
 that Windows interoperability is enabled; installing the Linux .NET SDK will
 not provide the Windows .NET Framework runtime. PowerShell completion belongs in
 PowerShell; its completion script does not enable Bash or Zsh completion.
+
+## Experimental Wine container
+
+**Read before using `-t`:** The container runs local self-tests inside Wine.
+PSObject generation works, but PSObject `-t` needs Windows PowerShell
+Management Infrastructure components absent from this image and does not
+complete here. Other self-tests may fail or produce no observable effect for
+similar runtime reasons. This does not establish whether the payload works on
+a Windows target. The CLI prints a notice to stderr for `-t` and `--testclr2`
+in this image; stdout remains reserved for payload output. Use a Windows
+machine or VM when you need a Windows local effect check.
+
+New [release ZIPs](getting-started.md#installation) and
+[CI build ZIPs](getting-started.md#development-builds-optional) made from this
+source include `Dockerfile` and `DOCKER.md`. For the newest branch build,
+download the `ysonet-<commit>` artifact from a successful [CI Build run](https://github.com/irsdl/ysonet/actions/workflows/build.yml) (GitHub
+sign-in required), extract the downloaded artifact, then extract its
+`ysonet-ci.zip` into a clean directory. For a published version, extract the
+release ZIP directly into a clean directory. From the directory containing
+`ysonet.exe` and `Dockerfile`, run:
+
+```sh
+docker build -t ysonet-wine:local .
+docker run --rm --network none ysonet-wine:local --list gadgets
+```
+
+The image uses the exact executable in the ZIP. On every branch push, the CI
+Build workflow also builds and smoke-tests an image from its packaged Release
+ZIP. To save a payload on the host, make an output directory and mount it:
+
+```sh
+mkdir -p output
+docker run --rm --network none \
+  --mount "type=bind,source=$(pwd)/output,target=/out" \
+  ysonet-wine:local -g ObjectDataProvider -f Json.Net \
+  -c 'echo example' -o raw --outputpath /out/payload.json
+```
+
+The example leaves `output/payload.json` on the host. Use `--network none` for
+commands that need no network access; omit it for a task that does.
+The image is Linux/amd64, roughly 6.9 GB installed; ARM hosts need emulation.
+Do not build from the repository root. The ZIP's `DOCKER.md` explains file output
+and the image's limits.
+
+The current source generated all 212 Windows-successful gadget/formatter
+combinations in one 17-formatter sample on the pinned Wine base. The published
+v2026.9.2 release missed four PSObject combinations; the current source fixes
+their generator-side assembly load without adding a DLL to the image. This
+measures generation, not every payload's effect on a target. The container
+remains experimental. A prebuilt public image needs a redistribution review
+of its Microsoft .NET Framework base.
 
 ## Limits and validation
 

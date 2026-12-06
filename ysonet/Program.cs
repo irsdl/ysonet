@@ -356,6 +356,7 @@ namespace ysonet
             // Try to execute plugin first
             if (plugin_name != "")
             {
+                WarnContainerSelfTest(inputArgs.Test);
                 // Modules return their data. Console messages during execution are
                 // diagnostics, including legacy plugin validation and debug messages.
                 RunResult pluginResult = WithDiagnostics(() => PayloadRunner.RunPlugin(plugin_name, args));
@@ -367,6 +368,7 @@ namespace ysonet
             // othersiwe run payload generation
             else if (!isSearchFormatterAndRunMode && (cmd != "" || cmdstdin || commandIgnored) && formatter_name != "" && gadget_name != "")
             {
+                WarnContainerSelfTest(inputArgs.Test);
                 List<string> gadgetsChain = new List<string>();
 
                 if (!string.IsNullOrEmpty(bridged_gadget_chain))
@@ -427,6 +429,13 @@ namespace ysonet
                 Environment.ExitCode = RunAllFormatters(inputArgs);
             }
 
+        }
+
+        private static void WarnContainerSelfTest(bool requested)
+        {
+            if (!requested || Environment.GetEnvironmentVariable("YSONET_WINE_CONTAINER") != "1")
+                return;
+            Console.Error.WriteLine("[container self-test] -t/--testclr2 runs inside Wine. Some local effects need Windows components absent from this image (PSObject is a confirmed example). A failed or silent local test does not establish the payload's target behavior. See https://ysonet.com/linux-and-macos/#experimental-wine-container.");
         }
 
         // A module whose Labels() / IsPrivate() could not be read is listed as

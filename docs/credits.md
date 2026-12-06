@@ -2,11 +2,21 @@
 
 Who built YSoNet and who found the gadgets and plugins it ships. If you want to learn more about .NET deserialization itself, see [References](references.md) and the wider [.NET deserialization research](dotnet-deserialization-research.md) list.
 
-YSoNet continues the work of [YSoSerial.Net](https://github.com/pwntester/ysoserial.net),
-created by [Alvaro Munoz (@pwntester)](https://github.com/pwntester), and its
+## Project authorship
+
+YSoNet continues the work of [ysoserial.net](https://github.com/pwntester/ysoserial.net),
+created by [Alvaro Muñoz (@pwntester)](https://github.com/pwntester), and its
 contributors. YSoNet is developed and maintained by
 [Soroush Dalili (@irsdl)](https://github.com/irsdl). The original tool was inspired
 by [Chris Frohoff's ysoserial](https://github.com/frohoff/ysoserial) for Java.
+
+### YSoNet implementation credits
+
+Soroush Dalili wrote the YSoNet implementations of BootstrapperBuilder,
+ColorConvertedBitmapExtension, FileSystemInfoTimeSetter, HashPEFileHandle,
+TypeConfuseDelegateFSharp, TypeConfuseDelegateHashtable and XamlTypeConverterFetch.
+The two delegate adaptations build on James Forshaw's original delegate research.
+Each module's declared Finders and Contributors appear in the [catalog credits](#gadget-and-plugin-credits).
 
 Back to [documentation index](README.md).
 
@@ -15,7 +25,7 @@ Back to [documentation index](README.md).
 Special thanks to the creator and contributors of the original ysoserial.net,
 whose work YSoNet builds on, and to everyone contributing to YSoNet:
 
-- [Alvaro Munoz (@pwntester)](https://github.com/pwntester) - creator of ysoserial.net
+- [Alvaro Muñoz (@pwntester)](https://github.com/pwntester) - creator of ysoserial.net
 - [Oleksandr Mirosh](https://twitter.com/olekmirosh)
 - [irsdl](https://github.com/irsdl)
 - [JarLob](https://github.com/JarLob)
@@ -155,6 +165,10 @@ Credits for available gadgets:
         TypeConfuseDelegate
                 [Finders: James Forshaw] [Contributors: Alvaro Munoz, Soroush Dalili]
         TypeConfuseDelegateFileOperations
+                [Finders: James Forshaw] [Contributors: Soroush Dalili]
+        TypeConfuseDelegateFSharp
+                [Finders: James Forshaw, Soroush Dalili] [Contributors: Soroush Dalili]
+        TypeConfuseDelegateHashtable
                 [Finders: James Forshaw] [Contributors: Soroush Dalili]
         TypeConfuseDelegateMono
                 [Finders: James Forshaw] [Contributors: Denis Andzakovic, Soroush Dalili]

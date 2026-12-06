@@ -1388,6 +1388,32 @@ Project: https://ysonet.net or https://ysonet.com (both open the repo).
 			  Accepted input: Target path
 			  Requirements: .NET Framework, Built in
 			  Runtime versions: .NET Framework 4.5 - 4.8.1
+	(*) TypeConfuseDelegateFSharp [Targets .NET Framework 2.0-4.8.1 and requires FSharp.Core, Version=2.3.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a. BinaryFormatter and LosFormatter work from .NET Framework 2.0; the direct SoapFormatter form additionally needs .NET Framework 3.5 (System.Core 3.5). Local --test automatically uses the isolated CLR2 host and needs no Workflow or PowerShell compatibility setting.]
+		Formatters: BinaryFormatter, LosFormatter, SoapFormatter
+			Labels: An independent gadget
+			Categories:
+			  Kind: Code execution
+			  Formatter: BinaryFormatter, LosFormatter, SoapFormatter
+			  Accepted input: Command
+			  Requirements: .NET Framework, Extra assembly
+			  Runtime versions: .NET Framework 2.0 - 4.8.1
+	(*) TypeConfuseDelegateHashtable [Uses Hashtable's legacy CompatibleComparer path and deterministic string-hash collisions, with no Workflow or PowerShell dependency. The target must use the default non-randomized .NET Framework string hash; local --test checks this process only. The measured target is .NET Framework 4.8.1. The default payload supports x86 and x64 and appends an inert cmd comment to the child command line. --exactargv preserves the original child arguments but is x86-only. This alternate Hashtable root defeats only a rule that rejects an exact sorted-container wire name; it does not defeat an allowlist or a policy that rejects the delegate records below it.] (supports extra options: use the '--fullhelp' argument to view)
+		Formatters: BinaryFormatter, LosFormatter, NetDataContractSerializer, SoapFormatter
+			Labels: An independent gadget
+			Extra options:
+			      --exactargv            Preserve the original child argument string by
+			                               placing collision data after U+0000. This form
+			                               is x86-only and is required with --rawcmd;
+			                               without it, the default dual-architecture form
+			                               appends an inert cmd comment.
+			                               Default value: "false".
+
+			Categories:
+			  Kind: Code execution
+			  Formatter: BinaryFormatter, LosFormatter, NetDataContractSerializer, SoapFormatter
+			  Accepted input: Command
+			  Requirements: .NET Framework, Built in
+			  Runtime versions: .NET Framework 4.8.1
 	(*) TypeConfuseDelegateMono [Tweaked TypeConfuseDelegate gadget to work with Mono; --legacyfx is not supported because that option targets .NET Framework CLR2.]
 		Formatters: BinaryFormatter, LosFormatter, NetDataContractSerializer
 			Labels: An independent gadget

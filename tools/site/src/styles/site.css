@@ -27,6 +27,33 @@ h1, h2, h3, td, a, code { overflow-wrap: anywhere; }
 .module-card .eyebrow { font-size: .8rem; color: var(--sl-color-text); }
 .module-card:hover h2 { text-decoration: underline; }
 .notice { border-inline-start: 3px solid var(--sl-color-text-accent); padding-inline-start: 1rem; }
+.research-citation::after { content: ' ↗' / ''; white-space: nowrap; }
+.sl-markdown-content .research-diagram { container-type: inline-size; margin: 1rem 0 1.25rem; }
+.research-diagram .research-flow {
+  display: grid; gap: 1.6rem; margin: 0; padding: 0; list-style: none;
+}
+.research-diagram .research-flow > li {
+  position: relative; margin: 0; padding: .7rem .9rem; border: 1px solid var(--sl-color-hairline);
+  border-top: 3px solid var(--sl-color-text-accent); border-radius: .4rem;
+  background: var(--sl-color-bg-nav); line-height: 1.45; overflow-wrap: anywhere;
+}
+.research-flow li strong:first-child { display: block; margin-bottom: .25rem; color: var(--sl-color-white); }
+.research-flow .research-flow-arrow {
+  position: absolute; margin: 0; width: 1.2rem; height: 1rem; left: 50%; top: calc(100% + .8rem);
+  transform: translate(-50%, -50%) rotate(90deg); color: var(--sl-color-text-accent);
+}
+.research-diagram img { display: block; max-width: 100%; height: auto; }
+@container (min-width: 37rem) {
+  .research-diagram .research-flow { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .research-flow .research-flow-arrow { top: 50%; left: calc(100% + .8rem); transform: translate(-50%, -50%); }
+}
+.credit-report { display: inline-block; min-width: 24px; text-align: center; white-space: nowrap; }
+.sl-markdown-content .source-credits {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .25rem 1rem;
+  margin: 1rem 0; padding-inline-start: .85rem; border-inline-start: 2px solid var(--sl-color-text-accent);
+}
+.sl-markdown-content .source-credits dt { margin: 0; font-weight: 650; }
+.sl-markdown-content .source-credits dd { margin: 0; overflow-wrap: anywhere; }
 .table-scroll { max-width: 100%; overflow: auto; }
 .sl-markdown-content pre { max-width: 100%; overflow-x: auto; }
 .help-visual-wide, .help-visual-narrow { display: block; }
