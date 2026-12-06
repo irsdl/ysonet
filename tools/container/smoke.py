@@ -49,11 +49,18 @@ def main():
             raise RuntimeError("PSObject " + formatter + " returned a short payload")
         print("PASS PSObject", formatter, len(payload), "bytes")
 
-    invoke(args.image, [
-        "-g", "TypeConfuseDelegate", "-f", "BinaryFormatter",
-        "-c", "echo ysonet-container-probe", "-o", "base64",
-    ])
-    print("PASS TypeConfuseDelegate BinaryFormatter")
+    for gadget in (
+        "TypeConfuseDelegate",
+        "TypeConfuseDelegateFSharp",
+        "TypeConfuseDelegateHashtable",
+    ):
+        encoded = invoke(args.image, [
+            "-g", gadget, "-f", "BinaryFormatter",
+            "-c", "echo ysonet-container-probe", "-o", "base64",
+        ])
+        if len(base64.b64decode(encoded, validate=True)) < 100:
+            raise RuntimeError(gadget + " returned a short payload")
+        print("PASS", gadget, "BinaryFormatter")
     with tempfile.TemporaryDirectory() as directory:
         invoke(args.image, [
             "-g", "ObjectDataProvider", "-f", "Json.Net",

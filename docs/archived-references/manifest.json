@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "updated": "2026-12-05T01:40:11+00:00",
+ "updated": "2026-12-06T22:15:41+00:00",
  "urls": {
   "https://0xdf.gitlab.io/2021/05/01/htb-sharp.html": {
    "also_at": [],
@@ -61262,7 +61262,7 @@
      "preserved": 3,
      "result": "checked",
      "targets": 5,
-     "utc": "2026-12-05T01:13:25+00:00"
+     "utc": "2026-12-06T22:14:27+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -61557,7 +61557,7 @@
      "preserved": 2,
      "result": "checked",
      "targets": 3,
-     "utc": "2026-12-05T01:13:30+00:00"
+     "utc": "2026-12-06T22:14:37+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -70070,7 +70070,7 @@
      "preserved": 1,
      "result": "checked",
      "targets": 16,
-     "utc": "2026-12-05T01:07:07+00:00"
+     "utc": "2026-12-06T22:15:41+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
