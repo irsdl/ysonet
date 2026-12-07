@@ -218,8 +218,18 @@ jobs:
           python3 -m zipfile -e temp/container-artifact/ysonet-ci.zip temp/container-release
           test -f temp/container-release/Dockerfile
           test -f temp/container-release/DOCKER.md
-          cmp temp/container-release/Dockerfile tools/container/Dockerfile.wine
-          cmp temp/container-release/DOCKER.md tools/container/README.md
+          # The ZIP is packaged on Windows, while this checkout uses LF on Linux.
+          python3 - <<'PY'
+          from pathlib import Path
+          for packed, source in (
+              ('Dockerfile', 'tools/container/Dockerfile.wine'),
+              ('DOCKER.md', 'tools/container/README.md'),
+          ):
+              archived = Path('temp/container-release', packed).read_bytes()
+              canonical = Path(source).read_bytes()
+              if archived.replace(b'\r\n', b'\n') != canonical.replace(b'\r\n', b'\n'):
+                  raise SystemExit(f'{packed} differs from {source} after CRLF normalization')
+          PY
           docker build --platform linux/amd64 -t ysonet-wine-ci:local temp/container-release
           python3 tools/container/smoke.py ysonet-wine-ci:local
           package_hash="$(sha256sum temp/container-release/ysonet.exe | cut -d' ' -f1)"
