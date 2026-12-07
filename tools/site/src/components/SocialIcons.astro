@@ -1,7 +1,14 @@
 ---
 import config from 'virtual:starlight/user-config';
 import {Icon} from '@astrojs/starlight/components';
+
+const releaseVersion = Astro.url.pathname.match(/\/releases\/(v\d{4}\.\d+\.\d+)\/?$/)?.[1];
+const downloadHref = releaseVersion
+  ? `https://github.com/irsdl/ysonet/releases/tag/ysonet/${releaseVersion}`
+  : 'https://github.com/irsdl/ysonet/releases/latest';
+const downloadLabel = releaseVersion ? `Download YSoNet ${releaseVersion}` : 'Download latest YSoNet';
 ---
+<a href={downloadHref} class="download-link" aria-label={downloadLabel} title={downloadLabel}>Download</a>
 {(config.social || []).map(({label, href, icon}) => (
   <a {href} rel="me" class="sl-flex" aria-label={label} title={label}>
     <Icon name={icon} />
@@ -10,4 +17,9 @@ import {Icon} from '@astrojs/starlight/components';
 <style>
   a { color: var(--sl-color-text-accent); padding: .5em; margin: -.5em; }
   a:hover { color: var(--sl-color-white); }
+  .download-link { display: inline-flex; align-items: center; justify-content: center; min-height: 2rem;
+    padding: .25rem .625rem; margin: 0; border: 1px solid var(--sl-color-text-accent);
+    border-radius: .375rem; font-size: .875rem; font-weight: 650; line-height: 1.25;
+    text-decoration: none; white-space: nowrap; }
+  .download-link:hover { background: var(--sl-color-text-accent); color: var(--sl-color-bg); }
 </style>

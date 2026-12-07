@@ -241,7 +241,10 @@ class SiteTests(unittest.TestCase):
             self.assertNotIn('template', body)
             site.build()
             output = root / 'output'
-            self.assertIn('Unique release content', (output / 'releases/v2026.10.1/index.html').read_text(encoding='utf-8'))
+            release = (output / 'releases/v2026.10.1/index.html').read_text(encoding='utf-8')
+            self.assertIn('Unique release content', release)
+            self.assertIn('class="release-download-mobile"', release)
+            self.assertIn('href="https://github.com/irsdl/ysonet/releases/tag/ysonet/v2026.10.1"', release)
             self.assertIn('data-pagefind-body', (output / 'releases/v2026.10.1/index.html').read_text(encoding='utf-8'))
             self.assertIn('releases/v2026.10.1/', (output / 'sitemap.xml').read_text(encoding='utf-8'))
             original = (output / 'index.html').read_bytes()

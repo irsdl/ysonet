@@ -40,6 +40,9 @@ try {
   }
   await go('');
   await checkSocialIcons('.project-header');
+  const latestDownload = page.locator('.project-header').getByRole('link', {name: 'Download latest YSoNet'});
+  assert.ok(await latestDownload.isVisible());
+  assert.equal(await latestDownload.getAttribute('href'), 'https://github.com/irsdl/ysonet/releases/latest');
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
   await theme().selectOption('light');
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
@@ -56,6 +59,12 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'search-query');
   const catalog = JSON.parse(await readFile(path.join(directory, 'catalog/catalog.json')));
   const releases = (await readdir(path.join(directory, 'releases'))).filter(name => /^v\d/.test(name));
+  const releaseVersion = releases[0];
+  await go(`releases/${releaseVersion}/`);
+  const versionDownload = page.locator('.project-header').getByRole('link', {name: `Download YSoNet ${releaseVersion}`});
+  assert.ok(await versionDownload.isVisible());
+  assert.equal(await versionDownload.getAttribute('href'), `https://github.com/irsdl/ysonet/releases/tag/ysonet/${releaseVersion}`);
+  assert.equal(await page.locator('main .release-download-mobile').isVisible(), false);
   for (const [query, target] of [['installation', 'getting-started/'], ['ObjectDataProvider', 'catalog/gadget/objectdataprovider/'], [releases.at(-1), `releases/${releases.at(-1)}/`]]) {
     await go('search/?q=' + encodeURIComponent(query));
     await page.waitForFunction(() => document.querySelectorAll('#search-results li').length > 0);
@@ -91,7 +100,14 @@ try {
   assert.notEqual(await menu.getAttribute('aria-expanded'), 'true');
   await menu.locator('button').click(); assert.equal(await menu.getAttribute('aria-expanded'), 'true');
   await checkSocialIcons('.mobile-preferences');
+  const mobileDownload = page.locator('.mobile-preferences').getByRole('link', {name: 'Download latest YSoNet'});
+  assert.ok(await mobileDownload.isVisible());
+  assert.equal(await mobileDownload.getAttribute('href'), 'https://github.com/irsdl/ysonet/releases/latest');
   await page.keyboard.press('Escape'); assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  await go(`releases/${releaseVersion}/`);
+  const mobileReleaseDownload = page.locator('main').getByRole('link', {name: `Download ${releaseVersion} on GitHub`});
+  assert.ok(await mobileReleaseDownload.isVisible());
+  assert.equal(await mobileReleaseDownload.getAttribute('href'), `https://github.com/irsdl/ysonet/releases/tag/ysonet/${releaseVersion}`);
   for (const route of ['catalog/gadget/objectdataprovider/', 'getting-started/']) {
     await go(route);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Mobile page overflows');

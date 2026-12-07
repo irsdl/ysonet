@@ -193,7 +193,10 @@ class Site:
         if not source or source.endswith('.cs') or route.startswith('catalog'):
             body = re.sub(r'<h1(?:\s[^>]*)?>.*?</h1>', '', body, flags=re.S)
         if route.startswith('releases/'):
-            body = '<span id="' + esc(slug(title)) + '"></span>\n\n' + body
+            version = route.split('/')[-1]
+            download = (f'<p class="release-download-mobile"><a href="{REPO}/releases/tag/ysonet/{esc(version)}">'
+                        f'Download {esc(version)} on GitHub</a></p>\n\n')
+            body = '<span id="' + esc(slug(title)) + '"></span>\n\n' + download + body
         data = {'title': title, 'slug': route, 'editUrl': False,
                 'pagefind': searchable, 'lastUpdated': False, 'generated': route.startswith('catalog')}
         if source:
@@ -210,7 +213,7 @@ class Site:
 
 Development documentation / **{self.version}**
 
-[Download YSoNet]({REPO}/releases/latest) | [Quick reference]({self.url('quick-reference/')}) | [About the logo]({self.url('logo/')})
+[Quick reference]({self.url('quick-reference/')}) | [About the logo]({self.url('logo/')})
 
 ## Find a module
 
