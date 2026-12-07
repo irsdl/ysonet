@@ -12,6 +12,12 @@ A well-formed XML document can still refer to text stored in another file. Check
 
 [XmlDocumentSurrogateXxe](XmlDocumentSurrogateXxe.md) studies the same question when a workflow rebuilds a saved XML document.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/XmlDocumentXxeGenerator.cs) sets `XmlDocument.InnerXml`, which parses XML containing an external DTD reference. Variant 1 relies on the target's legacy resolver default. Variant 2 sets `XmlResolver` to `XmlUrlResolver` before `InnerXml`, making the external lookup possible on later framework builds when the formatter preserves that property order.
+
+**Requirements and risk.** The target must use a formatter that calls these setters and permit file or network access. Variant 1 depends on pre-4.5.2 application behavior, an explicit legacy switch, or no target-framework declaration; variant 2 supplies its own resolver. A fetch can expose internal services and external entities can consume CPU or memory. A network request alone does not prove file exfiltration, and an XML parse error can follow an earlier request.
+
 ## Project credits
 
 Alvaro Muñoz and Oleksandr Mirosh described the XML document behavior in 2017. [2017 Black Hat briefing](https://www.blackhat.com/us-17/briefings.html#friday-the-13th-json-attacks).

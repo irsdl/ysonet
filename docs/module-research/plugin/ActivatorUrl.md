@@ -14,6 +14,12 @@ An untrusted caller can influence which types the service creates. [Microsoft’
 
 The [ObjRef gadget](../gadget/ObjRef.md) covers references to objects in another process.
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/ActivatorUrlPlugin.cs) calls `Activator.GetObject` for the supplied remoting URL, then invokes `Equals` on the proxy with a TypeConfuseDelegate graph as the argument. The graph is serialized into the outgoing remoting call. This plugin sends the call immediately; it does not produce a payload document for a separate importer.
+
+**Requirements and risk.** The operator needs a reachable .NET Remoting endpoint that accepts the call and deserializes its argument. `--url` and `--command` are required; the optional secure channel registration changes transport setup. The effect, if any, occurs in the remote service under its account. A client-side connection or exception does not prove the remote reader accepted the argument. The server may also return serialized objects to the client, which is a separate trust boundary.
+
 ## Project credits
 
 Harrison Neal contributed the original ActivatorUrl plugin as `hantwister` in 2019. [Original contribution](https://github.com/pwntester/ysoserial.net/pull/43).

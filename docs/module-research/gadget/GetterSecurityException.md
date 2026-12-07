@@ -6,13 +6,17 @@ Reading a saved exception's method information can start deserialization.
 
 ### How it works
 
-1. **Saved exception** A security exception can hold serialized information about a method.
-2. **Diagnostic view** A viewer asks the exception for its method information.
-3. **Deferred read** The request can start object deserialization while the viewer displays the exception.
+![The outer reader builds a WinForms carrier. Its getter can deserialize saved method data before the control is displayed.](../../images/research/getter-timing.svg)
 
 An exception’s message is text. Its method information describes a program member. A report viewer that inspects the richer information may read saved object data hours after the error occurred. That work belongs to the viewer’s process and account, even if the program that reported the error has exited. [Microsoft’s security exception reference](https://learn.microsoft.com/en-us/dotnet/api/system.security.securityexception?view=netframework-4.8.1).
 
 [GetterSettingsPropertyValue](GetterSettingsPropertyValue.md) also defers object reconstruction until a property is read.
+
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/GetterSecurityExceptionGenerator.cs) puts a BinaryFormatter stream in `SecurityException.Method`, then uses a Windows Forms carrier to request that property. The getter decodes and deserializes the saved method data. The four variants select PropertyGrid, ComboBox, ListBox, and CheckedListBox; ComboBox can read the getter twice.
+
+**Requirements and risk.** The target needs Json.NET to build the carrier and Windows Forms to evaluate its display property. The inner gadget must work with BinaryFormatter. The dangerous read can happen during property inspection after the outer object has been created, and possibly more than once. A failed display or a later exception does not establish that the inner read never ran.
 
 ## Project credits
 

@@ -14,6 +14,12 @@ The source file is used when preparing the example. The application later import
 
 [DataSetOldBehaviour](DataSetOldBehaviour.md) explains the shared table-reading behavior.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DataSetOldBehaviourFromFileGenerator.cs) compiles the local C# file given in `-c`, with optional referenced assemblies, and embeds the resulting assembly bytes inside a legacy DataSet XML graph. The `ExpandedWrapper` directs `ObjectDataProvider` to call `XamlReader.Parse`, which can construct an object that loads the embedded assembly. `--compressed` puts GZip-compressed assembly bytes in the payload to reduce its size.
+
+**Requirements and risk.** The source file and its references are needed on the generation machine, not as files on the target. The target needs the legacy DataSet table path and the relevant WPF and data-services assemblies. The loaded class can run with the target process's permissions. A row-type rejection prevents the later stage; a later parse exception does not rule out an earlier assembly load.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

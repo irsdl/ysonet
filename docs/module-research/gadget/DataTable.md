@@ -16,6 +16,12 @@ A DataTable column has a declared data type shared by its rows. A report viewer 
 
 [Microsoft on reading untrusted DataSet and DataTable data](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/dataset-datatable-dataview/security-guidance).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DataTableGenerator.cs) makes a standalone `DataTable` with an `object` column and places a gadget object in a row. DataTable stores those rows in its own serialization record (`DataTable_N.Records`); the same outer formatter restores the row object. Unlike [DataSet](DataSet.md), this carrier does not start a separate BinaryFormatter stream.
+
+**Requirements and risk.** This root is useful when the target expects a DataTable, but the inner type must also be accepted by that same outer reader. Variant 1 uses TextFormattingRunProperties and needs WPF plus its editor assembly. Variant 2 uses the built-in TypeConfuseDelegate path and needs .NET Framework 4.5 or later. In either case the row object can act before table-level validation or display.
+
 ## Project credits
 
 Soroush Dalili introduced the YSoNet generator for object-valued rows in 2026. [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/DataTableGenerator.cs).

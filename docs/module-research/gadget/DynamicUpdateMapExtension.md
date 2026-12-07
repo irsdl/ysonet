@@ -16,6 +16,12 @@ In Windows Workflow Foundation, an update map describes how a saved workflow ins
 
 [Microsoft on untrusted XAML](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca3010).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DynamicUpdateMapExtensionGenerator.cs) puts a NetDataContractSerializer document inside an `x:XData` section of XAML. `DynamicUpdateMapExtension.XmlContent` passes that content to `NetDataContractSerializer.ReadObject`, creating a second deserialization boundary. The default inner document uses TypeConfuseDelegate, and `-bgc` can select another gadget supported by that inner formatter.
+
+**Requirements and risk.** The target needs .NET Framework 4.5 or later, `System.Activities`, and a XAML reader that constructs the markup extension. The inner gadget's requirements remain in force. The second read can execute code before any workflow update is applied. An application rule that permits the outer extension does not establish that the inner type graph is safe.
+
 ## Project credits
 
 Soroush Dalili contributed the workflow update-map module to YSoNet in 2026. [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/DynamicUpdateMapExtensionGenerator.cs).

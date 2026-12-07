@@ -12,6 +12,12 @@ The plugin covers XML `.resx` files and compiled `.resources` files.
 
 Resource reads use the application’s permissions. The [ResXFileRef gadget](../gadget/ResXFileRef.md) covers the file-reference case.
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/ResxPlugin.cs) has four distinct outputs. `indirect_resx_file` writes a `ResXFileRef` entry that opens a target-side file and interprets it by type. `BinaryFormatter` embeds a selected BinaryFormatter gadget as a Base64 `.resx` value. `SoapFormatter` embeds an ActivitySurrogateSelector SOAP payload. `CompiledDotResources` writes a binary `.resources` file on the generation machine with an embedded BinaryFormatter payload.
+
+**Requirements and risk.** The target must open the matching resource format and reach the selected entry. A file reference can read a local or UNC path, including SMB authentication. A serialized-object entry can execute its inner gadget when the resource reader reconstructs the value. The compiled mode's `--outputfile` is a generator-side artifact, not a target-side write. Local `-t` reads the generated resource and can trigger its effect here. A selected DoS gadget requires explicit acknowledgment.
+
 ## Project credits
 
 Soroush Dalili published the resource-file research in 2018 and contributed the original plugin. [Author’s resource-file summary](https://soroush.me/blog/asp-net-resource-files-resx-and-deserialization-issues) and [original contribution](https://github.com/pwntester/ysoserial.net/pull/22).

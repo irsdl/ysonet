@@ -14,6 +14,12 @@ A principal can hold several identities, and a role check considers the role cla
 
 [ClaimsIdentity](ClaimsIdentity.md) illustrates a similar nested read one level down, within an individual identity.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ClaimsPrincipalGenerator.cs) places a Base64 BinaryFormatter stream in `m_serializedClaimsIdentities`. During `ClaimsPrincipal.OnDeserialized`, the principal decodes that field and restores its identities through a second object reader. YSoNet's default inner chain is TypeConfuseDelegate.
+
+**Requirements and risk.** The target must accept the principal and run its deserialization callback. The inner stream's effect can occur before any role or permission check using the principal. An outer binder or a later access-denied result does not establish that the second read was harmless. The chosen inner chain determines whether code execution, file changes, or another effect is possible.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

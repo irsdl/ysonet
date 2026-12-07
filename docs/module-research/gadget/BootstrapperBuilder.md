@@ -16,6 +16,12 @@ MSBuild bootstrapper packages contain manifests describing prerequisites, such a
 
 [Microsoft's MSBuild reference for BootstrapperBuilder](https://learn.microsoft.com/en-us/dotnet/api/microsoft.build.tasks.deployment.bootstrapper.bootstrapperbuilder?view=msbuild-18-netcore).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/BootstrapperBuilderGenerator.cs) assigns `BootstrapperBuilder.Path`. Applying the property makes the builder inspect `Engine` and `Packages` below that directory and can parse a `setup.xml` package manifest. This work occurs while the object is reconstructed; a separate request to build an installer is not required.
+
+**Requirements and risk.** The target needs the MSBuild bootstrapper assembly and access to the selected directory. A UNC path opens an SMB session and can send Windows authentication material; a remote manifest adds parser work. The observable effect is directory and file access, possibly followed by XML parsing. It does not show that a package was installed or that code in a package ran.
+
 ## Project credits
 
 Soroush Dalili wrote the YSoNet setup-builder example. [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/BootstrapperBuilderGenerator.cs).

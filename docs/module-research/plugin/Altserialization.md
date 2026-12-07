@@ -12,6 +12,12 @@ Legacy ASP.NET can save live objects in its static-object and session-state coll
 
 The static-object reader can restore a value when the collection opens. Session state can defer that work until the value is requested. Altering the stored bytes can change what either reader rebuilds.
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/AltserializationPlugin.cs) wraps a BinaryFormatter gadget in a System.Web collection wire format. `HttpStaticObjectsCollection` uses a short frame whose type marker `20` tells `AltSerialization.ReadValueFromStream` to deserialize the following bytes. `SessionStateItemCollection` can use a live default object or splice a selected BinaryFormatter stream into its value frame. The splice path is used for a custom `-g` or `--minify`.
+
+**Requirements and risk.** The target needs the matching ASP.NET collection reader and a gadget supported by BinaryFormatter. The static-object path can act when the collection opens; session state may defer it until the value is accessed. The inner gadget decides whether the effect is code execution, file change, or DoS, and YSoNet requires explicit DoS acknowledgment for a DoS selection. A collection name or a successful outer parse does not validate the nested stream.
+
 ## Project credits
 
 Soroush Dalili documented both collection readers in his 2018 research and contributed the plugin to ysoserial.net. [Author’s research summary](https://soroush.me/blog/more-research-on-net-deserialization) and [original contribution](https://github.com/pwntester/ysoserial.net/pull/22).

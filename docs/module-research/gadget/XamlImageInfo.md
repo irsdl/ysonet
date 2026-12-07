@@ -19,6 +19,12 @@ Restoring this image description can hand content to a XAML reader. That reader 
 
 [ResourceDictionary](ResourceDictionary.md) also illustrates a desktop resource that can refer to external markup.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/XamlImageInfoGenerator.cs) makes a Json.NET `XamlImageInfo` with a `stream` value that is handed to a XAML reader. Variant 1 uses `LazyFileStream` to read markup from a target-side file or UNC path. Variant 2 uses `ReadOnlyStreamFromStrings` to carry markup inside the JSON and builds an ObjectDataProvider command path.
+
+**Requirements and risk.** The target needs WPF; variant 2 also needs Microsoft.Web.Deployment. Variant 1 depends on a reachable XAML file whose contents are separately controlled, and a UNC path can send Windows authentication material. Variant 2 can run a command during parsing. The stream may be opened before any image is displayed, and a later image error does not rule out earlier XAML construction.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

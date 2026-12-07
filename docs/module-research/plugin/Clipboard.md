@@ -12,6 +12,12 @@ The Windows clipboard can carry a serialized object or XAML markup between appli
 
 Conversion runs with the receiving application’s permissions. [Microsoft’s clipboard guidance](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/winforms-wpf-ole-guidance).
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/ClipboardPlugin.cs) changes this machine's Windows clipboard. In `winforms` mode it stores an `AxHost.State` / TextFormattingRunProperties object under a chosen Windows Forms data format. In `wpfxaml` mode it stores ObjectDataProvider XAML as raw text under WPF's `Xaml` format; `--xamlvariant` chooses the bare provider or ResourceDictionary wrapper. The receiving application decides which format it requests on paste.
+
+**Requirements and risk.** A WinForms consumer must request the selected object format and deserialize it. A WPF consumer must read the XAML format through a non-restrictive XAML path. Merely copying to the clipboard does not execute code in another application. A paste can trigger nested deserialization or XAML construction with the receiver's permissions. This plugin also replaces the operator's current clipboard contents, and local `-t` can exercise a dangerous paste path here.
+
 ## Project credits
 
 Soroush Dalili documented the clipboard behavior in his 2018 research and contributed the plugin to ysoserial.net. [Author’s research summary](https://soroush.me/blog/more-research-on-net-deserialization) and [original contribution](https://github.com/pwntester/ysoserial.net/pull/22).

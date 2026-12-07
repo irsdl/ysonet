@@ -14,6 +14,12 @@ A listener has a destination directory and a separate log file. The application 
 
 [BootstrapperBuilder](BootstrapperBuilder.md) also accesses the file system while applying a location setting.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/FileLogTraceListenerGenerator.cs) sets `Microsoft.VisualBasic.Logging.FileLogTraceListener.CustomLocation`. Applying that property creates the named directory before the application writes a log entry. The target needs Microsoft.VisualBasic and permission to create that directory; the CLR v2 identity needs `--legacyfx` in supported 3.5 reader paths.
+
+**Effect and risk.** This is a directory-creation primitive, not a log-write or command-execution primitive. In a privileged process, creating a directory in a sensitive location can disrupt service startup or another application operation. A failed later trace write does not undo the earlier directory creation. The module is not classified as an intentional DoS gadget, but disruption is a possible consequence of the chosen path.
+
 ## Project credits
 
 Piotr Bazydło documented the directory-creation behavior at Hexacon 2023. He implemented it in the NetNonRceGadgets plugin for [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship). [Bazydło's Hexacon research](https://chudypb.github.io/#:~:text=Hexacon%202023). [Upstream plugin history](https://github.com/pwntester/ysoserial.net/commits/master/ysoserial/Plugins/NetNonRceGadgetsPlugin.cs).

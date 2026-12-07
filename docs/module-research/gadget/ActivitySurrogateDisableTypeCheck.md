@@ -16,6 +16,12 @@ On .NET Framework, one process can contain several application domains. Two read
 
 [Microsoft's .NET Framework reference for ActivitySurrogateSelector](https://learn.microsoft.com/en-us/dotnet/api/system.workflow.componentmodel.serialization.activitysurrogateselector?view=netframework-4.8.1).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/HostedPayloads/ActivitySurrogateDisableTypeCheckGenerator.cs) wraps a XAML object in either a TypeConfuseDelegate carrier (variant 1) or a TextFormattingRunProperties carrier (variant 2). Its purpose is to set Workflow's `DisableActivitySurrogateSelectorTypeCheck` application-domain setting. The command input is ignored. Variant 1 also offers three sorted-container roots; variant 2 needs the extra editor assembly.
+
+**Effect and limit.** On the serviced .NET Framework 4.8 family, a successful read changes the effective setting for later workflow reads in the same application domain. It is a persistent security-policy change, not an immediate command. A second payload and a later read are needed to exploit the weaker type check. An application-domain boundary limits the effect; a process boundary does not describe it precisely.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

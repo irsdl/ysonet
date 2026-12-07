@@ -16,6 +16,12 @@ A saved workflow and the XML document inside it have separate readers. The secon
 
 Read [Microsoft on external references in XML](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca3075).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/XmlDocumentSurrogateXxeGenerator.cs) restores the private workflow `XmlDocumentReference` carrier's `innerXml` field. Its `IObjectReference.GetRealObject` method constructs an XmlDocument and assigns `InnerXml`, which starts a second XML parse. No surrogate selector has to be registered by the target. Variant 1 requests an external DTD; variant 2 uses a hosted DTD to read a target file and send its content out of band.
+
+**Requirements and risk.** The target needs System.Workflow.ComponentModel and legacy XML resolver behavior. This carrier creates a fresh XmlDocument, so it cannot bring its own resolver as XmlDocumentXxe variant 2 can. The variant 2 DTD must be hosted and reachable. A first request proves contact, not disclosure; external entity expansion can also consume resources. The exact framework version installed is less important than the application's XML compatibility setting.
+
 ## Project credits
 
 YSoNet’s history records Soroush Dalili’s work on the workflow example. [YSoNet change history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/XmlDocumentSurrogateXxeGenerator.cs). A separate publication establishing its discovery credit has not been verified. (?)

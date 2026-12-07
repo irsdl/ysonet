@@ -16,6 +16,12 @@ The last-write time is file-system metadata, expressed here in UTC. Setting it c
 
 [FileSystemInfo](FileSystemInfo.md) covers a network access that can occur during name resolution.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/FileSystemInfoTimeSetterGenerator.cs) builds a XAML object whose timestamp setter runs on the target. Variant 1 uses `DirectoryInfo`; variant 2 uses `FileInfo`. `--member` selects a supported creation, access, or write-time property. The setter delegates to the corresponding file-system API rather than merely storing a date in the object.
+
+**Requirements and risk.** The path must identify a target-side file or directory the process may modify. A UNC path needs no short-name component and can open an SMB session, which can send authentication material. The timestamp change can confuse backup, synchronization, or audit logic. For files, the setter opens the path for write; a later serialization error does not reverse that metadata change.
+
 ## Project credits
 
 Soroush Dalili wrote the YSoNet timestamp variation. James Forshaw previously documented the underlying file-system class. [Forshaw's 2012 Black Hat session](https://www.blackhat.com/html/bh-us-12/speakers/James-Forshaw.html). [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/FileSystemInfoTimeSetterGenerator.cs).

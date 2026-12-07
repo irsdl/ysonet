@@ -14,6 +14,12 @@ Windows Forms applies a hosted ActiveX control's saved state after creating the 
 
 [ToolboxItemContainer](ToolboxItemContainer.md) also stores an object inside a stream.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/AxHostStateGenerator.cs) writes a `System.Windows.Forms.AxHost.State` object whose `PropertyBagBinary` member contains a second BinaryFormatter stream. The default inner stream comes from TextFormattingRunProperties. The outer formatter restores the control state, then Windows Forms interprets the property bag bytes.
+
+**Requirements and risk.** The target needs Windows Forms and a reader that accepts the outer state type. The inner BinaryFormatter read is a separate trust boundary; any checks made only on the outer type do not establish what the inner stream can construct. The effect and additional dependencies follow the selected inner content. A failed control display does not prove that the inner read never started.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

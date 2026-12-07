@@ -2324,9 +2324,9 @@ Project: https://ysonet.net or https://ysonet.com (both open the repo).
 		      --no-comment           Output only the serialized payload or form body,
 		                               without the trailing explanatory HTML comment.
 		                               Default value: "false".
-		      --var, --variant=VALUE Variant number for CVE-2025-49704 only. Choices:
-		                               1 (default, uses DataSetOldBehaviourGenerator
-		                               variant 2), 2 (uses
+		      --var, --variant=VALUE Variant number for CVE-2025-49704 and CVE-2025-
+		                               53770. Choices: 1 (default, uses
+		                               DataSetOldBehaviourGenerator variant 2), 2 (uses
 		                               DataSetOldBehaviourFromFileGenerator variant 2)
 		                               Default value: "1".
 		                               Suggested values: 1, 2.

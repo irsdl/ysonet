@@ -14,6 +14,12 @@ Several WPF dictionaries can define a brush named `Accent`. A matching entry in 
 
 [XamlImageInfo](XamlImageInfo.md) illustrates another desktop resource that can contain markup.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ResourceDictionaryGenerator.cs) emits a WPF `ResourceDictionary` whose `Source` points to `-c`. Setting `Source` asks WPF to fetch and parse another XAML document. This differs from the ResourceDictionary wrapper in [ObjectDataProvider](ObjectDataProvider.md), which stores an object locally and leaves `Source` unset.
+
+**Requirements and risk.** The target must parse this XAML with WPF and allow the URI or target path. An HTTP address can cause a server-side fetch. A UNC address can start an SMB session and send Windows authentication material. If the fetched markup is accepted, it can construct active objects and execute code; a request alone proves only retrieval, and missing or invalid markup can still leave a network trace.
+
 ## Project credits
 
 Alvaro Muñoz and Oleksandr Mirosh discussed the WPF dictionary in 2017. [2017 Black Hat briefing](https://www.blackhat.com/us-17/briefings.html#friday-the-13th-json-attacks).

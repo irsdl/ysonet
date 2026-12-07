@@ -14,6 +14,12 @@ Some dictionaries treat “Red” and “red” as the same key. A comparer make
 
 [TypeConfuseDelegateFSharp](TypeConfuseDelegateFSharp.md) illustrates the role of a comparer from another library.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TypeConfuseDelegatePowerShellGenerator.cs) puts a confused equality delegate inside a PowerShell comparer, then makes a dictionary rebuild ask that comparer about keys. Workflow's surrogate reconstruction is part of the path that restores the comparer. The two command strings must be distinct, so a one-part raw command is refused.
+
+**Requirements and risk.** The target needs `Microsoft.PowerShell.Commands.Utility` version 3.0.0.0 and `microsoft:WorkflowComponentModel:DisableActivitySurrogateSelectorTypeCheck=true` already effective. A setting changed by another object in the same graph arrives too late for this chain. The measured target is .NET Framework 4.8.1. If the equality callback runs, it can start a process during dictionary restoration. Local `-t` runs only when the effective setting is already enabled.
+
 ## Project credits
 
 James Forshaw published the original delegate example in 2017. [Forshaw’s 2017 Project Zero publication](https://projectzero.google/archive.html#:~:text=Exploiting%20.NET%20Managed%20DCOM).

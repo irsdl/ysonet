@@ -16,6 +16,12 @@ In a saved desktop theme, an attribute starts as text. WPF converts that text to
 
 Read [Microsoft on untrusted XAML](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca3010).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/XamlTypeConverterFetchGenerator.cs) puts a URI in an ordinary XAML attribute. WPF's type converter turns the text into an `ImageSource` or `Cursor`, depending on the variant, and can fetch the remote resource during conversion. There is no ObjectDataProvider call or constructor-only gadget in this path.
+
+**Requirements and risk.** The target must parse the XAML with WPF and allow the selected URI scheme and network destination. A remote address can produce SSRF; a UNC location can initiate SMB authentication. The request can occur before the UI displays an image or cursor. Fetching a resource does not establish command execution, and a decode failure does not prove that no request was sent.
+
 ## Project credits
 
 Soroush Dalili wrote the YSoNet resource-conversion example. [YSoNet change history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/XamlTypeConverterFetchGenerator.cs).

@@ -16,6 +16,12 @@ A Windows principal can answer an access question such as whether the current us
 
 [Microsoft's .NET Framework reference for WindowsPrincipal](https://learn.microsoft.com/en-us/dotnet/api/system.security.principal.windowsprincipal?view=netframework-4.8.1).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/WindowsPrincipalGenerator.cs) builds a `WindowsPrincipal` containing a crafted WindowsIdentity. The nested identity carries claims state that can start a BinaryFormatter read. Different outer formatters use different wire shapes to deliver that identity, but the dangerous step is still the inner restoration, before a role check.
+
+**Requirements and risk.** The target needs the .NET Framework principal and identity behavior and the dependencies of the inner gadget. A Windows group-membership result cannot validate the way the object graph was built. If the inner read runs, its effect can occur even when the final principal is rejected or unusable.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

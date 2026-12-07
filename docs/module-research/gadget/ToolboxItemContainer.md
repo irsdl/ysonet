@@ -16,6 +16,12 @@ A designer’s toolbox might display “Button.” That label names a toolbox it
 
 Read [Microsoft on BinaryFormatter risks](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ToolboxItemContainerGenerator.cs) writes `ToolboxItemContainer` with `TbxIC_DataObjectValues` holding a toolbox-item serializer object. That object contains a `Stream` member with BinaryFormatter bytes. When the design-time item is reconstructed, a second reader interprets the stream. The default inner gadget is TextFormattingRunProperties.
+
+**Requirements and risk.** The target needs the .NET Framework design-time toolbox types and a path that restores the container, not merely a displayed item label. The inner BinaryFormatter stream can build types beyond the toolbox item's apparent type and can run its effect before the UI shows an icon or name. A later toolbox error cannot prove that the nested read was skipped.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

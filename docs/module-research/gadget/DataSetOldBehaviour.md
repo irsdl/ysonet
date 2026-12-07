@@ -14,6 +14,12 @@ The DataSet XML reader can accept both values and a schema describing their type
 
 [DataSet](DataSet.md) examines the binary table representation.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DataSetOldBehaviourGenerator.cs) supplies a legacy `XmlSchema` and `XmlDiffGram` in the DataSet serialization record. The schema names an `ExpandedWrapper` containing `LosFormatter` and `ObjectDataProvider`; when the table values are rebuilt, the wrapper can call `LosFormatter.Deserialize` on the embedded stream. Variant 2 puts the wrapper in a list-shaped column used by some SharePoint paths.
+
+**Requirements and risk.** The target needs the older DataSet XML behavior, the named WPF and `System.Data.Services` types, and a reader that accepts the declared column type. Current DataSet type restrictions can reject this graph before the row is created. If the nested LosFormatter read starts, its chosen inner payload can execute code or have another effect even if the outer DataSet later fails to load.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

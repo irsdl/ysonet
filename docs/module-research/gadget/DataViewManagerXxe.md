@@ -14,6 +14,12 @@ A DataViewManager holds display choices such as row filters and sort orders for 
 
 [DataSetXxe](DataSetXxe.md) concerns a schema read by a data set.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DataViewManagerXxeGenerator.cs) assigns `DataViewSettingCollectionString`, which DataViewManager parses as XML. Its value includes an external DTD reference. This is a property-setter path; field-only serializers that never call the setter do not reach the parser.
+
+**Requirements and risk.** The target needs DataViewManager and legacy XML resolver behavior. A pre-4.5.2 application setting, an explicit legacy switch, or missing target-framework declaration can make an otherwise updated machine behave this way. The observable effect is an external fetch, with possible server-side request and resource-exhaustion consequences. A later XML error does not undo a request already made.
+
 ## Project credits
 
 Oleksandr Mirosh and Alvaro Muñoz described XML processing in DataViewManager in their 2017 paper. Soroush Dalili added the YSoNet module in 2026. [Friday the 13th: JSON Attacks](https://blackhat.com/us-17/briefings.html#friday-the-13th-json-attacks). [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/DataViewManagerXxeGenerator.cs).

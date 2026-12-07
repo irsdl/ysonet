@@ -14,6 +14,12 @@ A report can include an XML schema that describes its columns. If the schema ref
 
 [Microsoft on external references in XML](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca3075).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DataSetXxeGenerator.cs) puts attacker-selected XML in DataSet's `XmlSchema` member. Variant 1 makes the target request an external DTD. Variant 2 combines a target file reference with an attacker-hosted DTD to send file content to an out-of-band endpoint; it needs `--file`, `--dtd-out`, and a host under the operator's control.
+
+**Requirements and risk.** The external read depends on the target's XML resolver settings: pre-4.5.2 defaults, an enabled legacy setting, or an application without a target-framework declaration can leave the older behavior active. A request proves network contact, not file disclosure. External entities can also consume network, CPU, or memory resources; the effect depends on the DTD and the parser's limits.
+
 ## Project credits
 
 SCRT published the XML schema finding in 2016. Soroush Dalili implemented the YSoNet module in 2026. [SCRT's .NET Serialiception](https://blog.scrt.ch/2016/#:~:text=.NET%20serialiception). [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/DataSetXxeGenerator.cs).

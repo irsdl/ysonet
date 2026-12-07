@@ -14,6 +14,12 @@ A resource set holds named resources for one culture. One key might identify a t
 
 [DataTable](DataTable.md) illustrates the same distinction between a container and the types of its values.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ResourceSetGenerator.cs) builds a `ResourceSet` containing an object-valued entry. Variant 1 uses a TypeConfuseDelegate inner object; variant 2 uses TextFormattingRunProperties. When the resource set's serialized contents are restored, the value can be reconstructed before a caller looks up its key.
+
+**Requirements and risk.** The target must deserialize the ResourceSet rather than use a data-only resource reader. Variant 2 needs the editor assembly and WPF; variant 1 uses framework types. The inner gadget's effect can occur during resource restoration, not only when the named resource is requested. A later key lookup or missing-key result does not establish that every entry was harmless.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

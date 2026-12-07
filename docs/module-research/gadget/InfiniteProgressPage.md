@@ -14,6 +14,12 @@ A setup program might store the progress animation beside the installer or on a 
 
 [PictureBox](PictureBox.md) illustrates the same resource-loading behavior in Windows Forms.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/InfiniteProgressPageGenerator.cs) sets `Microsoft.ApplicationId.Framework.InfiniteProgressPage.AnimatedPictureFile`. Preparing the page opens that location as an image source. The accepted input can be an HTTP, HTTPS, FTP, or file URL; the target needs the extra `Microsoft.ApplicationId.Framework` assembly.
+
+**Effect and risk.** A remote URL can cause a server-side request, and a UNC file location can initiate Windows authentication. An invalid image can still produce a network request before decoding fails. The generator does not install a package or run a command. Slow or oversized remote content may delay page preparation, subject to the application's resource limits.
+
 ## Project credits
 
 Piotr Bazydło documented the progress page’s image loading at Hexacon 2023. His example appeared in the NetNonRceGadgets plugin for [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship). [Hexacon 2023 abstract](https://2023.hexacon.fr/conference/speakers/#:~:text=Exploiting%20Hardened%20.NET%20Deserialization). [Upstream plugin contribution](https://github.com/pwntester/ysoserial.net/pull/156).

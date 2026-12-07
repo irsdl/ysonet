@@ -14,6 +14,12 @@ The 3.5 label identifies the .NET Framework libraries. They run on the version 2
 
 [TypeConfuseDelegateNetFx40](TypeConfuseDelegateNetFx40.md) studies the .NET Framework 4.0 implementation.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TypeConfuseDelegateNetFx35Generator.cs) targets CLR v2's `Array.FunctorComparer<string>` through Workflow's `ObjectSerializedRef` carrier. A TreeSet rebuild invokes that comparer and reaches the confused `String.Compare` / `Process.Start` delegate. The SoapFormatter form uses a direct list and TreeSet document; it does not wrap a second BinaryFormatter stream.
+
+**Requirements and risk.** The target needs .NET Framework 3.5 libraries, System.Core 3.5, and System.Workflow.ComponentModel on CLR v2. The graph is not a general 2.0 or CLR 4 payload. NetDataContractSerializer cannot reproduce the required workflow member shape. A successful comparison can start the process before the target receives the collection; a later read exception does not undo it.
+
 ## Project credits
 
 James Forshaw published the original delegate example in 2017. [Forshaw’s 2017 Project Zero publication](https://projectzero.google/archive.html#:~:text=Exploiting%20.NET%20Managed%20DCOM).

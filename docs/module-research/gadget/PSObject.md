@@ -16,6 +16,12 @@ A PowerShell inventory report might contain a machine name as plain text. On Win
 
 [Microsoft’s CVE-2017-8565 advisory](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2017-8565).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/Patched/PSObjectGenerator.cs) writes a PowerShell `PSObject` serialization shape containing CLIXML that names a WPF XAML reader. On affected Windows PowerShell builds, the PowerShell object-restoration path interprets that embedded markup and can construct its object graph. The generator loads a local copy of `System.Management.Automation` while preparing and testing this shape.
+
+**Requirements and risk.** The target needs the PowerShell assembly, WPF, and a build affected by CVE-2017-8565. A patched target may reject or neutralize the markup path. Successful interpretation can reach the command-starting XAML graph under the reader's account. The presence of a PSObject in a report is not enough; the vulnerable CLIXML reconstruction path must actually run.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

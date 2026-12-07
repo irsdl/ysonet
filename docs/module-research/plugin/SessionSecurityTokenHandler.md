@@ -14,6 +14,12 @@ The handler relies on the cookie’s protection to establish who supplied those 
 
 ASP.NET applications can also use the [machine-key handler](MachineKeySessionSecurityTokenHandler.md).
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/SessionSecurityTokenHandlerPlugin.cs) generates a BinaryFormatter TextFormattingRunProperties stream, deflates it, protects it through Windows `ProtectedDataCookieTransform`, and inserts the resulting bytes into session-token XML. The handler must unprotect and inflate the cookie before it can deserialize the embedded object.
+
+**Requirements and risk.** The target must use a compatible Windows data-protection context. A cookie protected for a different account or machine normally cannot be read by that target. The token handler and inner gadget's dependencies must also be present. If all checks pass, the inner BinaryFormatter stream can execute under the target process's account. The plugin's local `-t` checks a local handler and does not prove that a different server can decrypt the same cookie.
+
 ## Project credits
 
 Soroush Dalili documented the default token handler in his 2018 research and contributed the plugin to ysoserial.net. [Author’s research summary](https://soroush.me/blog/more-research-on-net-deserialization) and [original contribution](https://github.com/pwntester/ysoserial.net/pull/22).

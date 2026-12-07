@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="350" viewBox="0 0 360 350" role="img" aria-labelledby="title desc">
+  <title id="title">Three XPS markup parts can carry the payload</title>
+  <desc id="desc">An XPS package starts at FixedDocumentSequence. It links to FixedDocument, which links to FixedPage. The plugin can place active XAML in any one part or all three.</desc>
+  <rect x="1" y="1" width="358" height="348" rx="12" fill="#f8fafc" stroke="#a6b5c6"/>
+  <g font-family="system-ui, sans-serif" fill="#16283c" text-anchor="middle">
+    <text x="180" y="31" font-size="18" font-weight="700">XPS package walk</text>
+    <rect x="18" y="48" width="324" height="70" rx="8" fill="#e2edfc" stroke="#5378a0"/>
+    <text x="180" y="75" font-size="17" font-weight="700">FixedDocumentSequence</text>
+    <text x="180" y="100" font-size="16">mode: fdseq</text>
+    <path d="M180 121v22m-6-6 6 6 6-6" fill="none" stroke="#355d88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="18" y="153" width="324" height="70" rx="8" fill="#def2ed" stroke="#447e72"/>
+    <text x="180" y="180" font-size="17" font-weight="700">FixedDocument</text>
+    <text x="180" y="205" font-size="16">mode: fdoc</text>
+    <path d="M180 226v22m-6-6 6 6 6-6" fill="none" stroke="#447e72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="18" y="258" width="324" height="70" rx="8" fill="#fff0d7" stroke="#a46b29"/>
+    <text x="180" y="285" font-size="17" font-weight="700">FixedPage</text>
+    <text x="180" y="310" font-size="16">mode: fpage</text>
+  </g>
+</svg>

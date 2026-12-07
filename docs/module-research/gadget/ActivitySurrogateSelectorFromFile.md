@@ -14,6 +14,12 @@ The source file is used when preparing the example. The runtime later uses compi
 
 [ActivitySurrogateSelector](ActivitySurrogateSelector.md) uses a class bundled with the project.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ActivitySurrogateSelectorFromFileGenerator.cs) takes a local C# source path in `-c`, optionally followed by a semicolon and comma-separated assembly references. YSoNet compiles that source while generating the payload, then embeds the resulting assembly in the same workflow surrogate chain as [ActivitySurrogateSelector](ActivitySurrogateSelector.md). The source path is a generator-side requirement; the target receives compiled code, not that source file.
+
+**Requirements and risk.** The target needs the workflow types. Variants 1 and 3 can be prepared for .NET Framework 3.5 with `--legacyfx`; variant 2 remains a CLR 4 path. The supplied class constructor can run during reconstruction with the target's permissions. Missing source or references prevent generation, while missing workflow types or a rejecting reader prevent that target-side path.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

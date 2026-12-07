@@ -20,6 +20,12 @@ A hash table can run comparison code while restoring its keys, before the applic
 - **Reviewing an importer.** A cache file only needs keys and values. With a data-only format, the application can build the table and choose its own comparer.
 - **Reading a crash trace.** A comparison during cache loading can come from rebuilding the table, even if the application never looked up a key. An error later in the import cannot undo work that already ran.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TypeConfuseDelegateHashtableGenerator.cs) uses `Hashtable.OnDeserialization`: reinserting keys computes hashes and can call a stored equality comparer when hashes collide. It builds a legacy `CompatibleComparer` carrying a confused `Comparison<string>` delegate. The hash-collision strings are chosen for the intended process architecture; the default form supports x86 and x64, while `--exactargv` preserves the original child arguments only on x86.
+
+**Requirements and risk.** The target must use the default non-randomized .NET Framework string hash and the measured 4.8.1 comparer behavior. A different hash policy can prevent the equality call. If reached, the delegate starts a process during table rebuilding. This alternate root only changes the outer collection type; it does not make an unsafe reader safe against or immune to other type checks.
+
 ## Project credits
 
 Soroush Dalili wrote the YSoNet Hashtable adaptation. James Forshaw published the original delegate example on April 28, 2017. [YSoNet implementation credits](../../credits.md#ysonet-implementation-credits). [Project Zero archive entry for *Exploiting .NET Managed DCOM*](https://projectzero.google/archive.html#:~:text=Exploiting%20.NET%20Managed%20DCOM).

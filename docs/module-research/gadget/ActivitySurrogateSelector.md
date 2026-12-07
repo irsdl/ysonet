@@ -14,6 +14,12 @@ A serialization surrogate lets one object restore state on behalf of another. In
 
 The [file-based version](ActivitySurrogateSelectorFromFile.md) studies the same workflow behavior with a different class.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ActivitySurrogateSelectorGenerator.cs) embeds a compiled `ExploitClass` assembly and builds a workflow surrogate chain that reaches the class constructor while the target reconstructs the graph. The default chain uses a new enumerator route. Variant 2 is a shorter old route with narrower version compatibility; variant 3 uses a larger DataSet root carrier. This module ignores the command input.
+
+**Requirements and risk.** The target needs the .NET Framework workflow assemblies and must allow the surrogate-related types through its reader. For a CLR v2 / .NET Framework 3.5 target, `--legacyfx` prepares the compatible assembly and delegate identities for variants 1 and 3. The constructor runs under the deserializing process's account, so its effects are those of code loaded into that process. It does not need the target to start a workflow job.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

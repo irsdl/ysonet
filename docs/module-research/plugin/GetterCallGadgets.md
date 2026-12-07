@@ -12,6 +12,12 @@ Reading a .NET property calls a method called its getter.
 
 An object supplied by an untrusted source can perform work during a routine display update. The [GetterSettingsPropertyValue gadget](../gadget/GetterSettingsPropertyValue.md) illustrates a deferred read.
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/GetterCallGadgetsPlugin.cs) reads an inner Json.NET document from the local file named by `--inner` and inserts it into a Windows Forms property-inspection carrier. PropertyGrid puts it in `SelectedObjects`. ListBox, CheckedListBox, and ComboBox put it in `Items` and set `DisplayMember` to the requested getter name, then access `Text`. The carrier can read the inner object's property while rebuilding its display state.
+
+**Requirements and risk.** The target needs Json.NET settings that accept the type names and the relevant Windows Forms types. The inner document must describe an object with the getter the carrier requests; the list and combo variants require `--member`. ComboBox may call the getter twice, so a side effect may repeat. The effect is determined by the selected inner getter: it may deserialize another stream, load an assembly, change files, or perform other work. A control need not become visible for a getter to run.
+
 ## Project credits
 
 Piotr Bazydło presented this research at Hexacon 2023 and contributed the plugin as `chudyPB`. [Conference abstract](https://2023.hexacon.fr/conference/speakers/) and [original contribution history](https://github.com/pwntester/ysoserial.net/pull/156/commits).

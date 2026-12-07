@@ -16,6 +16,12 @@ Typed data sets let application code refer to tables and columns by model-specif
 
 [Microsoft on reading untrusted DataSet and DataTable data](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/dataset-datatable-dataview/security-guidance).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DataTableTypeSpoofGenerator.cs) writes DataTable's serialization data under the name of a real DataTable subclass. Its default target is `System.Data.Entity.Design.SsdlGenerator.TableDetailsCollection`; `--target-type` and `--target-assembly` can name another subclass present on the target. The subclass inherits DataTable's row reconstruction, so the object column can still carry the selected inner gadget.
+
+**Requirements and risk.** The named subclass must exist, be compatible with the DataTable serialization constructor, and be accepted by the reader. This is a different mechanism from DataSetTypeSpoof's malformed binder name. Variant 1 needs TextFormattingRunProperties dependencies; variant 2 uses TypeConfuseDelegate. If the subclass is resolved and restored, the row's effect can occur before the application checks the returned table.
+
 ## Project credits
 
 Veeam credits Piotr Bazydło of watchTowr with reporting CVE-2025-23120. YSoNet cites that report for its subclass example. Soroush Dalili implemented the module. [Veeam's advisory](https://www.veeam.com/kb4724). [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/DataTableTypeSpoofGenerator.cs).

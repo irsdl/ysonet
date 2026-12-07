@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="350" viewBox="0 0 360 350" role="img" aria-labelledby="title desc">
+  <title id="title">A property getter can start a second action</title>
+  <desc id="desc">The outer reader builds a Windows Forms carrier. The carrier reads a property. That getter can deserialize saved bytes or load an assembly, even if the control is never displayed.</desc>
+  <rect x="1" y="1" width="358" height="348" rx="12" fill="#f8fafc" stroke="#a6b5c6"/>
+  <g font-family="system-ui, sans-serif" fill="#16283c" text-anchor="middle">
+    <rect x="18" y="16" width="324" height="72" rx="8" fill="#e2edfc" stroke="#5378a0"/>
+    <text x="180" y="45" font-size="19" font-weight="700">Outer reader</text>
+    <text x="180" y="71" font-size="16">Builds a WinForms carrier</text>
+    <path d="M180 91v25m-6-6 6 6 6-6" fill="none" stroke="#355d88" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="18" y="126" width="324" height="72" rx="8" fill="#def2ed" stroke="#447e72"/>
+    <text x="180" y="155" font-size="19" font-weight="700">Property getter</text>
+    <text x="180" y="181" font-size="16">Runs during inspection</text>
+    <path d="M180 201v25m-6-6 6 6 6-6" fill="none" stroke="#447e72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="18" y="236" width="324" height="96" rx="8" fill="#fff0d7" stroke="#a46b29"/>
+    <text x="180" y="264" font-size="19" font-weight="700">Second action</text>
+    <text x="180" y="290" font-size="16">Read saved bytes or</text>
+    <text x="180" y="313" font-size="16">load an assembly</text>
+  </g>
+</svg>

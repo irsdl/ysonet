@@ -14,6 +14,12 @@ A resource entry can refer to a separate file and describe how its bytes should 
 
 The [Resx plugin](../plugin/Resx.md) covers the resource document that can hold such entries.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ResXFileRefGenerator.cs) supplies a `ResXFileRef` value for the resource type converter. The converter opens the target-side path and interprets its bytes according to a type name. Variant 1 reads text with an optional encoding. Variant 2 (the default) constructs `ResourceSet` from a `.resources` file, which can start an inner BinaryFormatter read. Variant 3 resolves `--type` and passes a MemoryStream of the file bytes to its public `Stream` constructor.
+
+**Requirements and risk.** The file must be reachable by the target, including over UNC if selected. Variant 1 can disclose text only if the surrounding application returns that value. Variant 2 inherits the inner stream's code-execution or file effects. Variant 3 has an effect chosen by the named type; construction alone does not prove code execution. Local `-t` opens the file and, for variants 2 or 3, runs the inner reader or constructor on this machine.
+
 ## Project credits
 
 Soroush Dalili published the resource-file research in 2018. His Resx plugin already used this file reference in [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship). [Dalili’s 2018 resource-file research](https://soroush.me/blog/asp-net-resource-files-resx-and-deserialization-issues). [2018 plugin history](https://github.com/pwntester/ysoserial.net/commits/master/ysoserial/Plugins/ResxPlugin.cs?since=2018-01-01&until=2018-12-31).

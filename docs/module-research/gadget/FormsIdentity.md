@@ -16,6 +16,12 @@ An ASP.NET forms-authentication ticket records a user name and issue and expirat
 
 [Microsoft's .NET Framework reference for FormsIdentity](https://learn.microsoft.com/en-us/dotnet/api/system.web.security.formsidentity?view=netframework-4.8.1).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/FormsIdentityGenerator.cs) writes a `FormsIdentity` record with the inherited `ClaimsIdentity.m_serializedClaims` field set to Base64 BinaryFormatter data. The base class's `OnDeserialized` callback decodes and reads those bytes. The default inner gadget is TextFormattingRunProperties.
+
+**Requirements and risk.** The target must deserialize an identity object, not merely parse a forms-authentication ticket string. It needs System.Web and any dependencies of the inner gadget. The nested read can act before the application inspects the ticket or user name. An authentication failure after deserialization does not prove the embedded stream did no work.
+
 ## Project credits
 
 Soroush Dalili added this ASP.NET forms identity generator to YSoNet in 2026. [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/FormsIdentityGenerator.cs).

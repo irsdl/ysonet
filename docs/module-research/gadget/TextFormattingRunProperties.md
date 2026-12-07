@@ -16,6 +16,12 @@ Consider an editor importing a theme. A fixed color field needs only a color par
 
 [WorkflowDesigner](WorkflowDesigner.md) also interprets desktop markup stored in visual preferences.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TextFormattingRunPropertiesGenerator.cs) writes a Visual Studio editor `TextFormattingRunProperties` object with a brush encoded as XAML. Restoring that brush makes WPF parse the markup; the default XAML contains an ObjectDataProvider that can call `Process.Start`. The `--xamlurl` path can instead use a ResourceDictionary that fetches external markup.
+
+**Requirements and risk.** The target needs the extra editor assembly and WPF. The effect depends on whether the saved brush is restored, not on whether text is later painted. The default path can start a process under the target's account; the URL form can first make a network request and then construct active objects from fetched markup. An outer formatter's success or failure does not by itself establish which step ran.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

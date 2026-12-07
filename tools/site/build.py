@@ -35,6 +35,9 @@ ASSETS = {'docs/images/logo/transparent.svg': 'assets/logo.svg',
           'docs/images/research/key-equality.svg': 'assets/research/key-equality.svg',
           'docs/images/research/record-inspection.svg': 'assets/research/record-inspection.svg',
           'docs/images/research/xml-resolution.svg': 'assets/research/xml-resolution.svg',
+          'docs/images/research/getter-timing.svg': 'assets/research/getter-timing.svg',
+          'docs/images/research/comparison-callback.svg': 'assets/research/comparison-callback.svg',
+          'docs/images/research/xps-parts.svg': 'assets/research/xps-parts.svg',
           'docs/schemas/catalog-v1.schema.json': 'catalog/schema.json'}
 MARKER = '.ysonet-site'
 
@@ -334,7 +337,7 @@ focused reading material. [Read the research guide]({self.url('research-archive/
                 capabilities = module.get('targetCapabilities')
                 if capabilities is not None:
                     rows = ''.join('<tr>' + ''.join(f'<td>{esc(", ".join(row.get(field, [])) if field != "variant" else (row[field] if row[field] is not None else "Default"))}</td>' for field in ('variant', 'formatters', 'inputs', 'requirements', 'runtimeVersions')) + '</tr>' for row in capabilities)
-                    requirements = '<h2 id="requirements">Target declarations</h2><div class="table-scroll"><table class="target-declarations"><thead><tr><th>Variant</th><th>Formatters</th><th>Inputs</th><th>Requirements</th><th>Runtime tokens</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+                    requirements = '<h2 id="requirements">Target declarations</h2><p class="mobile-table-hint">Swipe sideways to read every table column.</p><div class="table-scroll"><table class="target-declarations"><thead><tr><th>Variant</th><th>Formatters</th><th>Inputs</th><th>Requirements</th><th>Runtime tokens</th></tr></thead><tbody>' + rows + '</tbody></table></div>'
                 else:
                     requirements = '<h2 id="requirements">Target declarations</h2><p>Runtime tokens: ' + esc(', '.join(module.get('targetRuntimeVersions') or []) or 'Not declared') + '.</p><p>Structured formatter and requirement metadata is not declared. Read the description and option help for conditions.</p>'
                 variants = module.get('variants') or []

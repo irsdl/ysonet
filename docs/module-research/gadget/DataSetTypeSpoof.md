@@ -16,6 +16,12 @@ An audit log that copies the name answers the same question as the decoder. To e
 
 [Microsoft's DataSet guidance](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/dataset-datatable-dataview/security-guidance).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DataSetTypeSpoofGenerator.cs) uses a custom serialization record with a real DataSet payload but changes `SerializationInfo.FullTypeName` to append `, x=]`. This is a binder-name parsing trick: the displayed type string and the type ultimately constructed can differ. The same binary-table member as [DataSet](DataSet.md) then carries a nested BinaryFormatter stream.
+
+**Requirements and risk.** This technique depends on a reader and binder whose type-name handling is susceptible to that exact record shape. A record decoder reporting `System.Data.DataSet` is only a report of wire metadata; it does not prove the target's binder decision or the inner read. If the target accepts it, the inner gadget can run before the caller receives the DataSet.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

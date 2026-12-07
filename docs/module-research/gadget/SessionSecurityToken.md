@@ -14,6 +14,12 @@ A bootstrap context preserves information from the original sign-in token. .NET 
 
 The [SessionSecurityTokenHandler plugin](../plugin/SessionSecurityTokenHandler.md) covers how an application reads session tokens.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/SessionSecurityTokenGenerator.cs) writes a `SessionSecurityToken` whose binary `SessionToken` member includes a bootstrap context with a Base64 BinaryFormatter payload. The token's restoration path interprets that context while rebuilding session state. The default inner stream is TextFormattingRunProperties.
+
+**Requirements and risk.** The target needs the System.IdentityModel token type and must deserialize this object, not just inspect an opaque cookie. A surrounding handler's cryptographic protection is relevant only if it is actually checked before this object read. The inner payload can act with the reader's permissions. A failed later token validation does not show that construction was safe.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

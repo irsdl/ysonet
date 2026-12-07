@@ -12,6 +12,19 @@ This plugin groups separate SharePoint Server vulnerabilities by CVE.
 
 CVE-2025-53770 concerns a separate untrusted-data issue on on-premises servers. [Microsoft’s customer guidance](https://www.microsoft.com/en-us/msrc/blog/2025/07/customer-guidance-for-sharepoint-vulnerability-cve-2025-53770).
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/SharePointPlugin.cs) selects a different payload construction path with `--cve`. The modes are not interchangeable:
+
+- **CVE-2018-8421:** A SOAP request carries workflow markup that constructs active XAML. The workflow-validation endpoint must process it. `--useurl` selects a fetched dictionary.
+- **CVE-2019-0604:** A workflow value carries a DataContractSerializer object graph. The affected reader must decode the generated `__bp` data. `--useurl` changes the XAML source.
+- **CVE-2020-1147:** DataSet XML carries an `ObjectStateFormatter` / LosFormatter inner gadget. A quicklinks suggestion path must read the XML, and `-g` needs LosFormatter support.
+- **CVE-2024-38018:** A web-part property carries a DataSet-shaped object with inner BinaryFormatter bytes. SharePoint 2013 uses an unsigned LosFormatter envelope; 2016 and 2019 use `SPObjectStateFormatter`. `--spver` must match the target generation, and `-g` needs BinaryFormatter support. Generation for 2016 or 2019 loads local SharePoint DLLs; the 2013 path writes their assembly names without those DLLs.
+- **CVE-2025-49704 / CVE-2025-53770:** ToolPane markup carries GZip-compressed DataSet bytes. The 53770 mode changes two markup names for the patch bypass. The affected ToolPane path must parse the markup; `--variant` changes the inner DataSet construction.
+- **CVE-2026-50522:** A WS-Federation `wresult` token carries a deflate-only BinaryFormatter cookie. The affected trust endpoint must process it. `--formbody` needs `--target` and emits the full URL-encoded form body.
+
+**Effects and risk.** These are separate SharePoint vulnerabilities with different inputs and prerequisites. Several modes can execute the selected gadget under the SharePoint service account; a DoS gadget selection requires explicit acknowledgment. The 2026 mode generates a token or form body locally and never contacts `--target`. `--target` supplies `wctx`, not a key. A valid-looking payload does not establish that the target is vulnerable or that its chosen endpoint accepted it.
+
 ## Project credits
 
 Soroush Dalili contributed the original plugin and later added support for the 2020, 2024, 2025, and 2026 cases listed here. [Original contribution](https://github.com/pwntester/ysoserial.net/pull/38/commits) and [plugin history](https://github.com/irsdl/ysonet/commits/master/ysonet/Plugins/SharePointPlugin.cs).

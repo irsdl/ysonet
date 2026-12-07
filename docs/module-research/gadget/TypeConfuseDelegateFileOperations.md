@@ -6,13 +6,17 @@ A comparison performed during collection restoration can change files.
 
 ### How it works
 
-1. **Load collection** The reader begins restoring an ordered collection.
-2. **Compare entries** The collection expects each comparison to tell it which entry comes first.
-3. **Observe file state** An unrelated file change can occur before the collection is returned.
+![Rebuilding a collection calls its comparer. A changed delegate slot can modify a file before the collection is returned.](../../images/research/comparison-callback.svg)
 
 When an index sorts two document titles, a comparison normally returns a number indicating their order. Here a comparison can also change files using the indexer’s account. If the read later fails, an earlier write can still be visible on disk. [Microsoft’s comparison delegate reference](https://learn.microsoft.com/en-us/dotnet/api/system.comparison-1?view=netframework-4.8.1).
 
 [TypeConfuseDelegate](TypeConfuseDelegate.md) explains the underlying delegate confusion.
+
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TypeConfuseDelegateFileOperationsGenerator.cs) uses the same confused comparison callback as TypeConfuseDelegate but replaces the second delegate with a two-string file API. Variants 1 and 5 call `File.WriteAllText`; variant 1 embeds text read from a local file during generation, while variant 5 supplies an empty string. Variants 2, 3, and 4 call `File.Copy`, `File.Move`, and `Directory.Move` with target-side paths. `--rootcontainer` selects the sorted collection carrying the callback.
+
+**Requirements and risk.** The graph needs .NET Framework 4.5 or later and target-side file permissions. Copy can create another file; move can remove the old location; WriteAllText can overwrite or truncate existing content. A UNC path may also cause network access. These effects occur during collection reconstruction, before the caller receives it. The action has no automatic rollback if deserialization later fails.
 
 ## Project credits
 

@@ -6,15 +6,19 @@ Restoring an ordered collection can invoke an unexpected method.
 
 ### How it works
 
-1. **Saved words** A sorted set stores words and the rule that orders them.
-2. **Restore order** The set compares the words as it rebuilds its tree.
-3. **Return the set** The comparison code can run before the caller gets the collection.
+![Rebuilding a collection calls its comparer. A changed delegate slot can start a process before the collection is returned.](../../images/research/comparison-callback.svg)
 
 To sort two names, `SortedSet<string>` asks its `IComparer<string>` for a number. Negative means the first name comes earlier, positive means it comes later, and zero means the set treats the names as the same entry. For example, a case-insensitive set stores `Ant` and `ant` only once. [Comparison contract in the .NET Framework source](https://github.com/microsoft/referencesource/blob/ec9fa9ae770d522a5b5f0607898044b7478574a3/mscorlib/system/collections/generic/icomparer.cs#L25-L29). [Microsoft's SortedSet reference](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.sortedset-1?view=netframework-4.8.1).
 
 The security issue is who supplies that ordering rule. Even when the names are ordinary strings, restoring a saved rule can run code in the reader's process before the application sees either name.
 
 [TypeConfuseDelegateHashtable](TypeConfuseDelegateHashtable.md) examines a related risk during key comparison in a hash table.
+
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TypeConfuseDelegateGenerator.cs) combines a `Comparison<string>` delegate with itself, then replaces one invocation-list entry with `Process.Start(string, string)`. `Comparer<string>.Create` wraps that delegate. When a sorted collection reconstructs its entries, its comparer invokes the changed list. The delegate's return-type mismatch does not prevent the process-start side effect.
+
+**Requirements and risk.** The ordinary graph needs .NET Framework 4.5 or later, where the required comparer type exists. Variant 1 uses SortedSet, variant 2 SortedDictionary, and variant 3 an internal TreeSet root. Those roots alter the exact serialized type name, but they do not bypass a strict type allowlist or a rule that rejects the delegate records. A process can start before the collection is returned, even if a later comparison throws.
 
 ## Project credits
 

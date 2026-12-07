@@ -14,6 +14,12 @@ The Managed Extensibility Framework uses a catalog to describe the parts an asse
 
 [AssemblyInstallerLoad](AssemblyInstallerLoad.md) also inspects an assembly, but its inspection can create installer objects.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/AssemblyCatalogLoadGenerator.cs) uses XAML `x:Arguments` to pass `-c` into `AssemblyCatalog(string codeBase)`. The constructor first opens the path to read its assembly name, then asks the CLR to load that assembly. XAML is needed because this type has no useful settable member or parameterless constructor for the other advertised serializers.
+
+**Effect and limit.** The first open can contact a UNC server over SMB and send Windows authentication material, even if the assembly is absent or the later load fails. Loading an ordinary managed assembly does not by itself run its methods. Execution needs a later catalog/type access or a native initializer in a mixed-mode assembly. A log of an SMB request proves neither a successful load nor execution.
+
 ## Project credits
 
 The earliest public YSoNet record for this module is by Soroush Dalili. [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/AssemblyCatalogLoadGenerator.cs).

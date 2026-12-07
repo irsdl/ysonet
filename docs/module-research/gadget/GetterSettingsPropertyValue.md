@@ -6,13 +6,17 @@ An application setting can keep its value serialized until the first read.
 
 ### How it works
 
-1. **Stored setting** An application setting can keep a saved value in serialized form.
-2. **Settings view** Opening a settings view can request the actual value for display.
-3. **Value read** With binary object serialization, the request can create objects inside the viewer.
+![The outer reader builds a WinForms carrier. Its getter can start an inner BinaryFormatter read before the control is displayed.](../../images/research/getter-timing.svg)
 
 The settings model distinguishes the stored representation from the value the application uses. A viewer can list a preference called “Window layout” using its name alone. Displaying the layout itself can require reconstructing the saved value, even when the user never edits the preference. [Microsoft’s settings-value reference](https://learn.microsoft.com/en-us/dotnet/api/system.configuration.settingspropertyvalue?view=netframework-4.8.1).
 
 [GetterSecurityException](GetterSecurityException.md) illustrates the same timing issue in diagnostic data.
+
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/GetterSettingsPropertyValueGenerator.cs) stores BinaryFormatter bytes in `SettingsPropertyValue.SerializedValue`, marks the value as not yet deserialized, and puts the object under a getter carrier. Reading `PropertyValue` invokes the deferred BinaryFormatter read. Variants 1 to 4 use Windows Forms controls; variant 5 uses `BindingSource` and needs no visible control.
+
+**Requirements and risk.** The target must construct the carrier and read its selected property. The supported outer formatter differs by carrier; the site's variant and formatter declarations show the exact combinations. The default inner chain is TypeConfuseDelegate. Its effect can occur later than object reconstruction, and repeated getter reads can repeat work. A settings name or serialized-value length does not identify the inner types.
 
 ## Project credits
 

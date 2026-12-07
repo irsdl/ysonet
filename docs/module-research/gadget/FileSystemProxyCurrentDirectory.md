@@ -14,6 +14,12 @@ On Windows, threads in the same process share the working directory. Suppose a w
 
 [FileSystemInfoTimeSetter](FileSystemInfoTimeSetter.md) illustrates a change to file metadata at a particular path.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/FileSystemProxyCurrentDirectoryGenerator.cs) assigns the Visual Basic `FileSystemProxy.CurrentDirectory` property. Its setter calls the process directory-changing API. The value therefore changes how subsequent relative paths resolve; it is not just a field in the returned object.
+
+**Requirements and risk.** The chosen directory must exist and be accessible to the target process. The change affects other code in the same process, including other threads, until something changes it again. File reads and writes using relative names may be redirected. A remote directory can also initiate network access. The payload itself does not select a later file operation or execute a command.
+
 ## Project credits
 
 Piotr Bazydło discussed the Visual Basic proxy in his 2023 research on directory changes. YSoNet records Soroush Dalili's implementation. [Bazydło's Hexacon research](https://chudypb.github.io/#:~:text=Hexacon%202023). [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/FileSystemProxyCurrentDirectoryGenerator.cs).

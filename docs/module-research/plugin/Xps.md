@@ -6,11 +6,15 @@ An XPS document stores its page sequence, documents, and pages as separate marku
 
 ### How it works
 
-1. **Package** An XPS reader locates the parts that describe the document.
-2. **Page model** Windows Presentation Foundation builds objects from the markup.
-3. **Rendering** The application uses those objects to display or print the page.
+![An XPS reader visits FixedDocumentSequence, FixedDocument, and FixedPage. The plugin can put active XAML in any of these parts.](../../images/research/xps-parts.svg)
 
 In CVE-2020-0605, affected .NET Framework readers could run code while building the page model. [Microsoft’s security advisory](https://msrc.microsoft.com/update-guide/vulnerability/CVE-2020-0605).
+
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/XpsPlugin.cs) builds an XPS package with three related markup parts: FixedDocumentSequence (`fdseq`), FixedDocument (`fdoc`), and FixedPage (`fpage`). `--mode` selects which part carries ObjectDataProvider XAML; `all` writes it into all three. A reader can parse a selected part while walking the document and construct the active XAML before checking that the result is the expected XPS type.
+
+**Requirements and risk.** The target needs an affected .NET Framework WPF/XPS path such as `XpsDocument` or `PrintQueue.AddJob(path)`. Different updates blocked different parts, so the exact framework build and part opened matter. The output is binary XPS and should be saved with `--outputpath` when a file is needed. Its inner XAML can start a process with the viewer or print service's permissions. Local `-t` opens the document twice to compare patched-default and legacy behavior; a generated package alone is not evidence that the target parses the chosen part unrestricted.
 
 ## Project credits
 

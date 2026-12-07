@@ -14,6 +14,12 @@ An application can finish reading a remoting object and keep running until the r
 
 [TempFileCollection](TempFileCollection.md) shows another effect that can occur during finalization.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/WSManPluginInstanceGenerator.cs) names the Windows PowerShell `WSManPluginInstance` type. Most formatters construct it directly. BinaryFormatter, LosFormatter, and SoapFormatter instead use a serializable `HashMembershipCondition` carrier whose `HashAlgorithm` string makes the framework resolve and construct the target type.
+
+**Danger: denial of service.** The PowerShell object's finalizer can throw an unhandled exception and terminate the process after the initial read returns. The target needs System.Management.Automation; a single .NET Framework version range is not the deciding condition. YSoNet requires an explicit DoS acknowledgment, excludes the gadget from ordinary sweeps, and does not deserialize it in automated tests. The delay means a successful read and a later crash can belong to the same payload.
+
 ## Project credits
 
 Oleksandr Mirosh and Alvaro Muñoz documented the PowerShell type in 2019. [SSO Wars session](https://archive.bsideslv.org/2019/schedule-2/#:~:text=SSO%20Wars).

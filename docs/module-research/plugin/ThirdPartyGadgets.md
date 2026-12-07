@@ -12,6 +12,25 @@ This plugin groups cases from third-party .NET libraries that an application may
 
 Some classes access files during initialization. The effect depends on both the library and the reader’s settings. [Microsoft’s Json.NET security guidance](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca2326).
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/ThirdPartyGadgetsPlugin.cs) selects a library-specific Json.NET template with `--gadget`. All listed templates use `--formatter Json.NET`. The versions below are versions tested by the plugin author, not promises that every other version is affected. `-l` prints the plugin's full list and examples.
+
+| Template and tested version | `--input` and target-side effect |
+|---|---|
+| `UnmanagedLibrary`, Grpc.Core 2.46.6 | Local or UNC native DLL path. Loading the library can run native initialization code. Documented for .NET Framework and .NET 5 to 7. |
+| `WindowsLibrary`, MongoDB Libmongocrypt 1.8.0 | Local or UNC native DLL path. The Windows loader can run native initialization code. The plugin lists separate Linux and macOS library classes, but implements this Windows template. |
+| `Xunit1Executor`, xunit.runner.utility 2.5.1 | DLL path. The DLL needs `Xunit.Sdk.Executor` with a string constructor; loading and constructing that class can run code. |
+| `GetterActiveMQObjectMessage`, Apache NMS ActiveMQ 2.1.0 | Command string. A PropertyGrid getter reads an ActiveMQ message, which starts an inner BinaryFormatter TypeConfuseDelegate chain. |
+| `PreserveWorkingFolder`, xUnit 2.5.1 | Existing directory path. Changes the process working directory, including for later relative file paths. A UNC directory can also open an SMB session. |
+| `OptimisticLockedTextFile`, AWSSDK.Core 3.7.202.19 | Target-side file path. Reads the file; disclosure requires the surrounding application to serialize and return the result. |
+| `QueryPartitionProvider`, Azure Cosmos 3.35.4 | Local generator-side file containing an inner JSON document. The plugin first reads that file; the target then serializes the supplied object again with Json.NET. The inner object determines the later effect. |
+| `FileDiagnosticsTelemetryModule`, Application Insights 2.21.0 | A path with an environment variable can expand the target's value into an SMB request. A local path can create a directory instead. |
+| `SingleProcessFileAppender`, NLog 5.2.4 | Target-side path. Can create a directory or empty file. Related NLog appender variants are described by `-l`. |
+| `FileDataStore`, Google APIs 1.62.1 | Target-side directory path. Creates the directory. |
+
+**Requirements and risk.** The target needs the named library and a Json.NET configuration that accepts the template's type metadata. A file read or environment-value lookup discloses data only if the value reaches an attacker-controlled response or endpoint. A process directory change can redirect later relative file operations. Directory or file creation in a sensitive location can disrupt a service or cause denial of service. `--rawinput` skips JSON escaping and requires input already suitable for the template. `-r` removes assembly versions and public-key tokens, which can help a version mismatch but also changes type resolution. Local `-t` evaluates the selected template on the operator's machine and may perform its side effect there.
+
 ## Project credits
 
 Piotr Bazydło presented these third-party library cases at Hexacon 2023 and contributed the plugin as `chudyPB`. [Conference abstract](https://2023.hexacon.fr/conference/speakers/) and [original contribution history](https://github.com/pwntester/ysoserial.net/pull/156/commits).

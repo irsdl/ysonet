@@ -6,13 +6,17 @@ Inspecting a .NET installer assembly can run an installer constructor.
 
 ### How it works
 
-1. **Setup preview** An application inspects a setup package before installation.
-2. **Installer object** The installation framework creates an installer object during inspection.
-3. **Early execution** The object's constructor can run before installation starts.
+![The outer reader builds a WinForms carrier. Its getter can load an installer assembly before the control is displayed.](../../images/research/getter-timing.svg)
 
 The .NET Framework installation API distinguishes installation, commit, and rollback. A record of inspecting the package establishes none of those outcomes. Any constructor work during inspection runs under the reviewing application's account. [Microsoft on installer transactions](https://learn.microsoft.com/en-us/dotnet/api/system.configuration.install.installer?view=netframework-4.8.1).
 
 [AssemblyCatalogLoad](AssemblyCatalogLoad.md) covers a related effect that can stop at loading an assembly.
+
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/AssemblyInstallerLoadGenerator.cs) sets `AssemblyInstaller.Path` to a DLL or managed EXE and makes a Windows Forms property getter read `AssemblyInstaller.HelpText`. That getter causes `GetInstallers` to load the assembly and construct classes marked `[RunInstaller(true)]`. The separate `--getter` choice selects PropertyGrid, ComboBox, ListBox, CheckedListBox, or BindingSource as the getter carrier; it is not the DLL-path variant number.
+
+**Requirements and risk.** Variant 1 needs a file already reachable from the target. Variant 2 fetches a UNC file over SMB, which can send authentication material. An Internet-zone share may also require `loadFromRemoteSources=true` in the target. The assembly must contain a suitable installer class for constructor execution. The getter may be read more than once, but loading and construction should be evaluated separately. Local `-t` loads the supplied assembly on the operator's machine.
 
 ## Project credits
 

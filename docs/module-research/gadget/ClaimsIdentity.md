@@ -16,6 +16,12 @@ A claim has a type, a value and an issuer, the party making the statement. Recov
 
 [Microsoft's .NET Framework reference for ClaimsIdentity](https://learn.microsoft.com/en-us/dotnet/api/system.security.claims.claimsidentity?view=netframework-4.8.1).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ClaimsIdentityGenerator.cs) writes the inherited `m_serializedClaims` field as Base64 text holding a BinaryFormatter payload. `ClaimsIdentity.OnDeserialized` decodes and deserializes that field after the outer identity fields are restored. The default inner payload uses TextFormattingRunProperties.
+
+**Requirements and risk.** The target must reconstruct the real ClaimsIdentity type with a formatter that invokes the callback. The inner gadget's own WPF or assembly requirements still apply even though the outer identity is built in. The nested read can execute its effect before the application examines a claim or authenticates its issuer. A claim name and value alone do not reveal the embedded object stream.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

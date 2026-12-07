@@ -12,6 +12,12 @@ CVE-2017-9822 affected the way DNN read a visitor’s profile cookie.
 
 DNN 9.1.1 addressed the issue. [CVE-2017-9822 record](https://www.cve.org/CVERecord?id=CVE-2017-9822).
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/DotNetNukePlugin.cs) emits DNN profile XML for CVE-2017-9822. Each mode uses an `ExpandedWrapper` and ObjectDataProvider to call a method chosen by the XML: `read_file` calls DNN's `FileSystemUtils.WriteFile` with a target path; `write_file` calls `PullFile` with a source URL and destination path; `run_command` calls `ObjectStateFormatter.Deserialize` on an embedded LosFormatter gadget.
+
+**Requirements and risk.** The target must run an affected DNN profile-cookie reader with the named DNN, WPF, and data-services types. `read_file` needs a readable target file and an application response path that exposes its content. `write_file` can fetch remote content and modify a target file. `run_command` can execute under the web application's account. Missing parameters or a patched DNN release block the corresponding path; the three modes do not share one effect.
+
 ## Project credits
 
 Oleksandr Mirosh and Alvaro Muñoz documented the DNN finding in their 2017 research. Muñoz wrote the original plugin as `pwntester`. [DEF CON talk abstract, page 26 (PDF)](https://media.defcon.org/DEF%20CON%2025/DEF%20CON%2025%20program.pdf#page=26) and [plugin history](https://github.com/pwntester/ysoserial.net/commits/master/ysoserial/Plugins/DotNetNukePlugin.cs).

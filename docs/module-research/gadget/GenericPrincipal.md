@@ -16,6 +16,12 @@ The .NET Framework implementation compares supplied role names without regard to
 
 [Microsoft's .NET Framework reference for GenericPrincipal](https://learn.microsoft.com/en-us/dotnet/api/system.security.principal.genericprincipal?view=netframework-4.8.1).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/GenericPrincipalGenerator.cs) offers two locations for a BinaryFormatter stream. Variant 1 uses the inherited `ClaimsPrincipal.m_serializedClaimsIdentities` field. Variant 2 puts it in a nested ClaimsIdentity's `m_serializedClaims` field. Both paths rely on a deserialization callback, but they differ in which object starts the second read. The default inner chain is TypeConfuseDelegate.
+
+**Requirements and risk.** The target must restore the principal and the relevant inherited state; variant 2 is available on fewer outer formatters. The second read can run before any `IsInRole` result is returned. A role check cannot validate a payload that already executed during object reconstruction.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

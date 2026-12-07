@@ -14,6 +14,12 @@ Ordering “Ada” and “Bo” alphabetically gives a different result from ord
 
 [TypeConfuseDelegateNetFx35](TypeConfuseDelegateNetFx35.md) documents the same question on an earlier runtime.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TypeConfuseDelegateNetFx40Generator.cs) reconstructs .NET Framework 4.0's private `Array.FunctorComparer<string>` through Workflow `ObjectSerializedRef`. A List root preloads the comparer before a SortedSet, whose rebuild calls the confused `String.Compare` / `Process.Start` delegate. Its SoapFormatter document expresses the list and set directly.
+
+**Requirements and risk.** This profile requires an installed .NET Framework 4.0 build and System.Workflow.ComponentModel. .NET Framework 4.5 and later replace 4.0 in place and have a different comparer shape; use the ordinary TypeConfuseDelegate profile for those targets. NetDataContractSerializer does not reproduce this carrier. The local test is refused on incompatible installed builds. A process start can precede a later exception from collection restoration.
+
 ## Project credits
 
 James Forshaw published the original delegate example in 2017. [Forshaw’s 2017 Project Zero publication](https://projectzero.google/archive.html#:~:text=Exploiting%20.NET%20Managed%20DCOM).

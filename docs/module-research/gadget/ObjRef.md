@@ -16,6 +16,12 @@ Consider a program that saves a reference to a print queue on another computer. 
 
 [Microsoft’s ObjRef class reference](https://learn.microsoft.com/en-us/dotnet/api/system.runtime.remoting.objref?view=netframework-4.8.1).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ObjRefGenerator.cs) makes an `ObjRef` with the supplied URI, marks it as a lite reference, and stores it in an Exception's `ClassName` serialization member. During Exception reconstruction, the conversion of that member to text can call through the remoting proxy. The target can therefore contact the endpoint during the read, without application code explicitly invoking a method on the returned object.
+
+**Requirements and risk.** The URI must use `http`, `tcp`, or local `ipc` remoting; HTTP and TCP need a port. The target needs .NET Framework Remoting and a reachable endpoint. Contact proves a callback, not that a server-supplied response was deserialized or that code ran. A hostile remoting server can create a second deserialization risk on the response path.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

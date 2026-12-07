@@ -12,6 +12,12 @@ ASP.NET Web Forms sends a page’s state to the browser and reads it back on the
 
 Exposed machine keys can make forged state pass that check. Microsoft documented a case that led to code execution on the server. [Microsoft Threat Intelligence report](https://www.microsoft.com/en-us/security/blog/2025/02/06/code-injection-attacks-using-publicly-disclosed-asp-net-machine-keys/).
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/ViewStatePlugin.cs) creates a LosFormatter payload with the selected gadget, or accepts an already serialized payload through `--unsignedpayload`. It then computes a protected `__VIEWSTATE` value. `--dryrun` uses a harmless fixed state for checking the envelope. Legacy mode uses the older page generator / MAC calculation; the 4.5+ mode uses the newer purpose-based protection path. Page path, application path, optional ViewStateUserKey, and encryption settings can all change the result.
+
+**Requirements and risk.** A target Web Forms page must accept postback state and the supplied validation key and algorithms must match its configuration. Encryption also needs the correct decryption key when used. `--generator` supplies a legacy `__VIEWSTATEGENERATOR` and overrides path-derived calculation. A valid MAC lets the server reach LosFormatter; it does not guarantee that the selected gadget's dependencies are present. The inner gadget can execute code, alter files, or cause DoS under the web process's account. The `--dryrun` path checks formatting without invoking an exploit gadget.
+
 ## Project credits
 
 Soroush Dalili published his ViewState research and contributed the original ysoserial.net plugin in April 2019. [Author’s publication list](https://soroush.me/blog/category/securityposts) and [original contribution](https://github.com/pwntester/ysoserial.net/pull/29).

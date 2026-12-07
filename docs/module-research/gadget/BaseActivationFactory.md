@@ -14,6 +14,12 @@ In the Windows Runtime, an activation factory creates instances of a particular 
 
 [GetterCompilerResults](GetterCompilerResults.md) also concerns library loading during an operation that appears to inspect data.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/BaseActivationFactoryGenerator.cs) writes a Json.NET object named `WinRT.BaseActivationFactory`. Its `typeNamespace` supplies a path prefix. The target's activation-factory lookup appends `.dll` and reaches native library loading. YSoNet therefore requires a `-c` path ending in `.dll` and removes that suffix before writing the payload.
+
+**Requirements and risk.** This path is documented for .NET 5, 6, and 7 with WPF / PresentationFramework present. The target must accept the type name and be able to open the local or UNC library. A native DLL can run initialization code when loaded, and a UNC path can initiate a network request. The generator's local `-t` branch does not implement a modern-.NET effect test, so generation alone is not proof of a target load.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

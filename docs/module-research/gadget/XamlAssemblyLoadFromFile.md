@@ -16,6 +16,12 @@ An assembly is a unit of compiled .NET code. Reading desktop markup can bring on
 
 Read [Microsoft on untrusted XAML](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca3010).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/HostedPayloads/XamlAssemblyLoadFromFileGenerator.cs) compiles the local C# source named in `-c`, with optional assembly references, then embeds the assembly bytes in XAML. The markup builds a MemoryStream and GZipStream and uses an ObjectDataProvider call to load the decompressed assembly. Variant 1 carries the XAML through TypeConfuseDelegate; variant 2 carries it through TextFormattingRunProperties.
+
+**Requirements and risk.** The source path is needed on the generation machine, not on the target. The target needs WPF and the chosen outer carrier's assemblies. The loaded code can run in the target process; the exact point depends on the class and XAML object graph. Variant 1 supports several root-container shapes, while variant 2 needs the extra editor assembly. An assembly-load event alone does not prove which managed method ran.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

@@ -14,6 +14,12 @@ A compiler may create intermediate files for one build and keep selected files f
 
 [WSManPluginInstance](WSManPluginInstance.md) also illustrates an effect delayed until cleanup.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TempFileCollectionGenerator.cs) writes the in-box `System.CodeDom.Compiler.TempFileCollection` with a `files` table of target paths and keep flags. Cleanup deletes entries marked not to keep. The extra-file option adds another path to the same cleanup table; it does not make a second gadget. Relative paths resolve against the target process's working directory.
+
+**Requirements and risk.** The target must resolve the in-box .NET Framework type and have permission to delete the chosen paths. Disposal or finalization can happen after deserialization, so the deletion may be delayed and asynchronous. A target can lose files even if the application never compiles code. Local `-t` performs cleanup here and can delete the operator's files. The module is a file-deletion effect, with service disruption possible if important files are selected.
+
 ## Project credits
 
 James Forshaw documented the file cleanup behavior in 2012. [Forshaw’s Black Hat session](https://www.blackhat.com/html/bh-us-12/speakers/James-Forshaw.html).

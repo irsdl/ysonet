@@ -16,6 +16,12 @@ WPF supports a bitmap whose color profile is stored separately. It can use one p
 
 [Microsoft on untrusted XAML](https://learn.microsoft.com/en-us/dotnet/fundamentals/code-analysis/quality-rules/ca3010).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ColorConvertedBitmapExtensionGenerator.cs) writes one XAML `ColorConvertedBitmapExtension` with three independent locations: an image URI, a source ICC profile URI, and a destination ICC profile URI. WPF resolves these while constructing the converted bitmap. The two profile resources must be valid enough for the conversion path to continue.
+
+**Requirements and risk.** The target must parse the markup with WPF and be allowed to reach the supplied URIs. Any remote URI can cause an outbound request; a UNC URI can also initiate SMB authentication. A request for one resource does not prove that all three were fetched or that the bitmap was displayed. This module's direct effect is resource retrieval, not command execution.
+
 ## Project credits
 
 Soroush Dalili wrote the YSoNet example. The project describes remote image and profile loading as existing WPF behavior. [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/ColorConvertedBitmapExtensionGenerator.cs).

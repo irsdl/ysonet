@@ -14,6 +14,12 @@ A form can show an empty picture box after the server has returned an HTML error
 
 [InfiniteProgressPage](InfiniteProgressPage.md) also loads an image as part of restoring display settings.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/PictureBoxGenerator.cs) assigns `PictureBox.ImageLocation`. Windows Forms tries to open the supplied HTTP, HTTPS, FTP, or file URL as it prepares the control. The image may fail to decode after the request has already reached the remote host.
+
+**Requirements and risk.** The target must construct the control and use a formatter that calls the relevant property setter. The process needs network or file access to the location. A remote request can act as SSRF; a UNC path can initiate Windows authentication. An image-load completion event can report failure or cancellation, so it is not evidence that no request occurred. Large or slow images may also consume UI time and memory.
+
 ## Project credits
 
 Piotr Bazydło documented the Windows Forms image control at Hexacon 2023. His example appeared in the NetNonRceGadgets plugin for [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship). [Hexacon 2023 abstract](https://2023.hexacon.fr/conference/speakers/#:~:text=Exploiting%20Hardened%20.NET%20Deserialization). [Upstream plugin contribution](https://github.com/pwntester/ysoserial.net/pull/156).

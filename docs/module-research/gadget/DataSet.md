@@ -14,6 +14,12 @@ A report importer may recognize a DataSet as its expected input. In the binary r
 
 [Microsoft's DataSet security guidance](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/dataset-datatable-dataview/security-guidance).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/DataSetGenerator.cs) writes `DataSet.RemotingFormat = Binary` and puts a complete BinaryFormatter stream in `DataSet.Tables_0`. The outer BinaryFormatter, SoapFormatter, or LosFormatter read reconstructs the DataSet; its binary table restoration starts the second read. The default inner stream is TextFormattingRunProperties.
+
+**Requirements and risk.** The target must use a binary-remoting DataSet path and accept the outer DataSet type. An application that expects a DataSet root can still hand attacker-controlled bytes to the nested BinaryFormatter reader. The inner gadget decides the actual effect and may need extra assemblies. A type check performed after DataSet construction comes too late to stop work already done by the inner read.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

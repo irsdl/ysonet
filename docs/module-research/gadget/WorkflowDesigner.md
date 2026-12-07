@@ -14,6 +14,12 @@ The property inspector shows the settings of the selected workflow activity. The
 
 [TextFormattingRunProperties](TextFormattingRunProperties.md) illustrates this boundary for a text brush.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/WorkflowDesignerGenerator.cs) sets `WorkflowDesigner.PropertyInspectorFontAndColorData`, a write-only appearance string. Its setter parses the supplied dictionary markup through WPF `XamlReader.Load`. The default inner XAML contains an ObjectDataProvider command path. This runs while inspector preferences are applied, without starting the workflow itself.
+
+**Requirements and risk.** The target needs System.Activities.Presentation, WPF, and a suitable STA thread. This particular setter creates its XML reader with a null resolver, so it is not an XXE route. It can still construct active XAML objects and start a process with the editor's permissions. A later failure to display the inspector does not prove the XAML parser did no work.
+
 ## Project credits
 
 Alvaro Muñoz and Oleksandr Mirosh discussed the designer in 2017. Soroush Dalili added the earlier ObjectDataProvider form to [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship). [2017 Black Hat briefing](https://www.blackhat.com/us-17/briefings.html#friday-the-13th-json-attacks). [2020 upstream history](https://github.com/pwntester/ysoserial.net/commits/master/ysoserial/Generators/ObjectDataProviderGenerator.cs?since=2020-04-01&until=2020-04-04).

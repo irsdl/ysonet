@@ -16,6 +16,12 @@ The [ViewState plugin](../plugin/ViewState.md) covers how ASP.NET protects page 
 
 Read [Microsoft on BinaryFormatter risks](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/SessionViewStateHistoryItemGenerator.cs) puts a LosFormatter string inside `SessionViewState+SessionViewStateHistoryItem`. Reconstructing the history item causes the saved page state to be interpreted by a second reader. The default inner gadget is TextFormattingRunProperties.
+
+**Requirements and risk.** The target needs ASP.NET mobile page-state types and a path that deserializes the history object. This is server-side stored history, so the same bytes need not have appeared in a browser response. The nested LosFormatter read can execute its inner effect before the application displays the restored page state. Outer record validation after reconstruction cannot stop earlier work.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

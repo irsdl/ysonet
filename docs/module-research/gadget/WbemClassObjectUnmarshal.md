@@ -16,6 +16,12 @@ A Windows management object can represent something on another computer. To rebu
 
 [Microsoft’s COM unmarshalling reference](https://learn.microsoft.com/en-us/windows/win32/api/combaseapi/nf-combaseapi-counmarshalinterface).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/WbemClassObjectUnmarshalGenerator.cs) writes a serialized `byte[]` for a WMI object. Its serialization constructor passes those bytes to native COM unmarshalling. Variant 1 builds an OBJREF that can contact the supplied host on RPC port 135. Variant 2 takes an already prepared blob from a local file and sends it unchanged; its effect is whatever that blob causes, not automatically code execution.
+
+**Requirements and risk.** The target needs Windows COM/WMI and a formatter that calls the serialization constructor. A reachable host is needed for the default network callback. A connection is evidence of contact, not of authentication or execution. A malformed blob can fail or consume native parser resources; neither outcome is established by payload generation alone. Local `-t` can make this machine perform the native unmarshalling step.
+
 ## Project credits
 
 James Forshaw discussed this Windows management type in 2012. [Forshaw’s Black Hat session](https://www.blackhat.com/html/bh-us-12/speakers/James-Forshaw.html).

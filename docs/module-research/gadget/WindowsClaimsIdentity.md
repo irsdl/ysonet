@@ -16,6 +16,12 @@ This Windows Identity Foundation type extends a Windows identity with claims, su
 
 Read [Microsoft on BinaryFormatter risks](https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/WindowsClaimsIdentityGenerator.cs) uses the older Windows Identity Foundation `WindowsClaimsIdentity` type. Variants 1 to 3 place a Base64 BinaryFormatter stream in the inherited actor, bootstrap-context, or claims state. Variant 4 uses WIF's own `_actor` field and is available only on the listed outer formatters. The field chosen determines which restoration path starts the inner read.
+
+**Requirements and risk.** The target must have the extra Microsoft.IdentityModel assembly as well as any dependency of the inner gadget. This is an object-deserialization path, not ordinary Windows account-name lookup. The inner stream can run before the application examines claims or completes authorization. A missing WIF assembly or unsupported field shape prevents that path.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

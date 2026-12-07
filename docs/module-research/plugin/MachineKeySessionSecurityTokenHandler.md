@@ -14,6 +14,12 @@ Exposed machine keys undermine the check on who issued the cookie. [Microsoft’
 
 The [default session token handler](SessionSecurityTokenHandler.md) uses Windows data protection.
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/MachineKeySessionSecurityTokenHandlerPlugin.cs) builds a BinaryFormatter TextFormattingRunProperties stream, compresses it with `DeflateCookieTransform`, protects it with `MachineKeyDataProtector`, and places the result in a session-token XML cookie. The web handler reverses those transforms before rebuilding the token content.
+
+**Requirements and risk.** Generation requires the target application's `validationKey`, `decryptionKey`, and matching algorithms. The target must use the machine-key session handler in a web environment and accept the forged cookie; a key or purpose mismatch blocks decoding. The inner gadget still needs its WPF/editor assemblies. Successful reconstruction can run code under the web process's account. This plugin's `-t` does not reproduce the web sink and only prints guidance, so it is not target-effect evidence.
+
 ## Project credits
 
 L@2uR1te contributed the machine-key plugin under the GitHub account `2308652512`. [Original contribution history](https://github.com/pwntester/ysoserial.net/pull/172/commits).

@@ -14,6 +14,12 @@ Windows can give a long file name a second, shorter name in the 8.3 format. Some
 
 [FileSystemInfoTimeSetter](FileSystemInfoTimeSetter.md) accesses a path to change metadata.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/FileSystemInfoGenerator.cs) serializes either `DirectoryInfo` (variant 1) or `FileInfo` (variant 2) with a path that has an 8.3 short-name component. When the target normalizes that path, Windows can query the file system to expand it. A UNC path turns the metadata lookup into an outbound SMB request.
+
+**Requirements and risk.** The target needs Windows path handling that performs short-name expansion; a plain UNC path without the short-name component is not the same trigger. `FileInfo` adds a file-read permission demand. An SMB session can send Windows authentication material even when no file contents are read. A callback proves path resolution, not that the file was opened for content.
+
 ## Project credits
 
 James Forshaw described the effect of restoring a file-system path in 2012. Soroush Dalili added the YSoNet example in 2026. [Forshaw's 2012 Black Hat session](https://www.blackhat.com/html/bh-us-12/speakers/James-Forshaw.html). [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/FileSystemInfoGenerator.cs).

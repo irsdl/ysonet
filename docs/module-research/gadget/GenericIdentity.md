@@ -16,6 +16,12 @@ The .NET Framework name property returns the string already stored in the identi
 
 [Microsoft's .NET Framework reference for GenericIdentity](https://learn.microsoft.com/en-us/dotnet/api/system.security.principal.genericidentity?view=netframework-4.8.1).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/GenericIdentityGenerator.cs) uses a built-in `GenericIdentity` root but populates its inherited `ClaimsIdentity.m_serializedClaims` field with Base64 BinaryFormatter data. The base `OnDeserialized` callback starts the inner read before the caller asks for `Name`. The default inner gadget is TextFormattingRunProperties.
+
+**Requirements and risk.** The target must deserialize the identity object with a callback-capable formatter; a name string alone cannot trigger this path. The inner payload may require WPF or another assembly and can act during reconstruction. Reading `Name` afterward only returns the stored name and is not the dangerous operation.
+
 ## Project credits
 
 Soroush Dalili added this generic identity generator to YSoNet in 2026. [YSoNet history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/GenericIdentityGenerator.cs).

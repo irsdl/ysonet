@@ -14,6 +14,12 @@ An ASP.NET page can ask whether the current user is an editor. RolePrincipal can
 
 [ClaimsPrincipal](ClaimsPrincipal.md) explains the corresponding behavior in the underlying identity model.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/RolePrincipalGenerator.cs) writes a `System.Web.Security.RolePrincipal` with serialized claims-principal state. Its inherited identity restoration can decode a nested BinaryFormatter payload before the caller checks a role. The default inner payload is TextFormattingRunProperties.
+
+**Requirements and risk.** The target needs System.Web, the appropriate claims identity behavior, and all dependencies of the inner gadget. This path requires deserializing a RolePrincipal object; ordinary use of an authenticated user's roles is not enough. The inner read can act before `IsInRole` returns, and a later negative role result cannot undo it.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

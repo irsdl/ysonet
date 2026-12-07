@@ -12,6 +12,12 @@ A .NET Framework application trust record can carry an object alongside its poli
 
 The origin of the policy record matters because code can run during that later read. [Microsoft’s ApplicationTrust implementation](https://github.com/microsoft/referencesource/blob/main/mscorlib/system/security/policy/applicationtrust.cs).
 
+### Implementation and limits
+
+The [plugin](../../../ysonet/Plugins/ApplicationTrustPlugin.cs) generates a BinaryFormatter gadget, hex-encodes its bytes, and places them in an `ApplicationTrust` XML record's `ExtraInfo` slot. `ApplicationTrust.FromXml` can keep that value as serialized data; reading `ExtraInfo` performs the later object read. This separates XML acceptance from the dangerous deserialization step.
+
+**Requirements and risk.** The target must use .NET Framework ApplicationTrust and request the extra information. The selected `-g` must support BinaryFormatter and meet its own assembly and runtime requirements. The inner gadget can act under the target process's permissions when `ExtraInfo` is evaluated. An XML parser accepting the policy record is not proof that the later getter was reached. A DoS inner gadget requires the plugin's explicit acknowledgment.
+
 ## Project credits
 
 Soroush Dalili documented the delayed object read in his 2018 research and contributed the plugin to ysoserial.net. [Author’s research summary](https://soroush.me/blog/more-research-on-net-deserialization) and [original contribution](https://github.com/pwntester/ysoserial.net/pull/22).

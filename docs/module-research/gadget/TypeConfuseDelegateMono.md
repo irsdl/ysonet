@@ -14,6 +14,12 @@ Mono supplies its own implementation of .NET class libraries. A list of names ca
 
 [TypeConfuseDelegate](TypeConfuseDelegate.md) describes the corresponding .NET Framework example.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TypeConfuseDelegateMonoGenerator.cs) builds a sorted collection with a `Comparison<string>` delegate and changes an invocation-list slot to `Process.Start`. Mono uses a different private delegate field (`delegates` or `_invocationList`), so the generator addresses that representation when preparing the graph.
+
+**Requirements and risk.** The target must be Mono with the compatible delegate and collection implementation. `--legacyfx` is for .NET Framework CLR v2 and does not apply. A comparer call during restoration can start a process before the set is returned. Matching .NET API names on Microsoft .NET alone do not prove this Mono-specific private-field path will fire.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

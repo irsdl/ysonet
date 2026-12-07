@@ -14,6 +14,12 @@ An equality comparer decides whether two keys identify the same entry. For examp
 
 [TypeConfuseDelegatePowerShell](TypeConfuseDelegatePowerShell.md) illustrates a similar responsibility in a different library.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/TypeConfuseDelegateFSharpGenerator.cs) builds a `Dictionary<string,string>` whose FSharp.Core equality comparer contains a chain of F# function adapters. `Dictionary.OnDeserialization` compares keys while rebuilding entries. The chain reaches a confused two-string delegate whose later call can invoke `Process.Start`. This is a dictionary equality path, not a SortedSet ordering path.
+
+**Requirements and risk.** The target must have the named FSharp.Core 2.3 assembly. BinaryFormatter and LosFormatter reach the documented CLR v2 path from .NET Framework 2.0; the direct SoapFormatter form additionally needs System.Core 3.5. The generator rewrites its authoring graph to the older F# type identities. Missing FSharp.Core or a mismatched internal type shape blocks the chain. If it fires, the process starts under the target's account during dictionary restoration.
+
 ## Project credits
 
 Soroush Dalili wrote the YSoNet F# adaptation. James Forshaw published the original delegate example on April 28, 2017. [YSoNet implementation credits](../../credits.md#ysonet-implementation-credits). [Project Zero archive entry for *Exploiting .NET Managed DCOM*](https://projectzero.google/archive.html#:~:text=Exploiting%20.NET%20Managed%20DCOM).

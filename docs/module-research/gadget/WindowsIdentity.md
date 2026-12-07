@@ -14,6 +14,12 @@ An application might need only the account’s logon name. A saved Windows ident
 
 [ClaimsIdentity](ClaimsIdentity.md) describes the shared distinction between an identity and its saved claims.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/WindowsIdentityGenerator.cs) writes a `WindowsIdentity` root and chooses one of three inherited ClaimsIdentity keys: actor, bootstrapContext, or claims. Each variant carries a Base64 BinaryFormatter stream that the identity-restoration path can read. The default inner stream is TextFormattingRunProperties.
+
+**Requirements and risk.** The target must deserialize the identity object and invoke the relevant callback. Merely printing a Windows user name does not trigger this chain. The selected field and outer formatter must both be supported, and the inner gadget's WPF/editor-assembly requirements still apply. Work from the inner stream can happen before the caller obtains a usable identity.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

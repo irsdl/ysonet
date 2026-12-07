@@ -14,6 +14,12 @@ A WPF calendar might obtain its months by calling a calendar object. The provide
 
 [WorkflowDesigner](WorkflowDesigner.md) also shows why a desktop UI description can be active content.
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/ObjectDataProviderGenerator.cs) sets `ObjectInstance` to `System.Diagnostics.Process`, `MethodName` to `Start`, and `MethodParameters` to the selected executable and arguments. When WPF refreshes the provider, it invokes `Process.Start`. XAML variant 2 holds the provider in a ResourceDictionary; the dictionary is a container here, not the network-fetching `Source` gadget. XmlSerializer variant 2 instead carries a nested LosFormatter stream.
+
+**Requirements and risk.** The target must resolve PresentationFramework and let its chosen formatter build or refresh the provider. `--legacyfx` is needed for measured .NET Framework 3.5 paths. MessagePack Typeless added this type to its own deny list in versions 2.5.205 and 3.1.5, so those cells depend on the target's library version. A successful read starts a process under the target's account. A later formatter exception can occur after that effect.
+
 ## Project credits
 
 **Original project** · [ysoserial.net, developed by Alvaro Muñoz](../../credits.md#project-authorship).

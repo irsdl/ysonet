@@ -6,13 +6,17 @@ Inspecting a compiler result can load the assembly it describes.
 
 ### How it works
 
-1. **Compiler output** A compiler result can keep the location of its output file.
-2. **Inspection** A property viewer asks for the assembly object represented by that result.
-3. **Assembly load** Satisfying the request can load the file into the viewer's process.
+![The outer reader builds a WinForms carrier. Its getter can load an assembly before the control is displayed.](../../images/research/getter-timing.svg)
 
 A compiler result can carry diagnostics, the output path and a compiled assembly. A path in the report identifies a file. An assembly-load event in the viewer’s process is stronger evidence that the file was loaded there. Establishing that a particular method ran takes separate evidence. [Microsoft’s compiler-result reference](https://learn.microsoft.com/en-us/dotnet/api/system.codedom.compiler.compilerresults?view=netframework-4.8.1).
 
 [GetterSettingsPropertyValue](GetterSettingsPropertyValue.md) shows a different kind of work deferred until a property is read.
+
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/GetterCompilerResultsGenerator.cs) places a `CompilerResults` object under a Windows Forms getter-call carrier. The carrier requests its `CompiledAssembly` property, which loads the assembly named by `PathToAssembly`. `--variant` selects PropertyGrid, ComboBox, ListBox, or CheckedListBox; ComboBox may ask more than once.
+
+**Requirements and risk.** The target must deserialize the WinForms carrier with Json.NET and read the property. On .NET Framework it also needs System.CodeDom and a reachable local assembly. The documented modern-.NET path needs WPF and can load a remote DLL. Assembly loading is an execution risk for mixed/native code or later type use; a recorded file open alone does not prove a particular managed method ran.
 
 ## Project credits
 

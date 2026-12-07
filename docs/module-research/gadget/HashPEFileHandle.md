@@ -16,6 +16,12 @@ A native handle has meaning within the process that owns the resource. Saving it
 
 [Microsoft's .NET Framework Hash class reference](https://learn.microsoft.com/en-us/dotnet/api/system.security.policy.hash?view=netframework-4.8.1).
 
+### Implementation and limits
+
+The [generator](../../../ysonet/Generators/HashPEFileHandleGenerator.cs) writes `System.Security.Policy.Hash` with `Md5`, `Sha1`, `RawData`, and `PEFile` members. The last member is an `IntPtr` carrying the target-process address supplied with `-c`. On CLR v2, the Hash serialization constructor can adopt that value as a native PE-file handle. The LosFormatter form wraps the same BinaryFormatter record.
+
+**Danger: denial of service.** Later native use or release may crash or corrupt the process. This is a CLR v2 / .NET Framework 2.0 claim; .NET 4 removed the branch. No controlled memory read, memory write, or code execution is established. YSoNet requires the explicit DoS acknowledgment, refuses `-t`, and its automated tests do not deserialize this payload. Generation or a safe handle-adoption demonstration is not crash proof.
+
 ## Project credits
 
 Soroush Dalili wrote the YSoNet CLR v2 example. [YSoNet change history](https://github.com/irsdl/ysonet/commits/master/ysonet/Generators/HashPEFileHandleGenerator.cs).
