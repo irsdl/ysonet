@@ -115,6 +115,13 @@ source links instead of fetching them during printing.
 Saved figures are reused on resume. Use `images --retry-missing` to retry prior
 failures; `--force` refreshes successful figures too. The manifest is updated by
 one controller, so do not run two manifest-changing commands concurrently.
+For a reference whose raster URL no longer works, use `images --only <url>
+--wayback-missing`. This checks exact raw Wayback captures after a publisher
+fetch fails, preserves the snapshot and replay URL with any recovered pixels,
+and leaves an unresolved gap when no usable capture exists. It is deliberately
+limited to one reference per invocation; reprint with `pdf --only <url> --force`
+and regenerate the gap reports with `index` after recovery. SVGs and small page
+decoration remain subject to the normal image policy.
 
 Poppler extraction and page rendering include CJK mapping data. If the text layer
 is missing or damaged, render page images and transcribe/OCR all affected pages.

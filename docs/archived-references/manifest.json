@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "updated": "2026-12-06T22:15:41+00:00",
+ "updated": "2026-12-07T01:00:03+00:00",
  "urls": {
   "https://0xdf.gitlab.io/2021/05/01/htb-sharp.html": {
    "also_at": [],
@@ -3032,7 +3032,7 @@
      "preserved": 1,
      "result": "checked",
      "targets": 2,
-     "utc": "2026-09-23T11:16:05+00:00"
+     "utc": "2026-12-07T00:30:18+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -5247,9 +5247,9 @@
      "inputs_sha256": "48cf8690fceece3ce292c101c6cda599ab38ac246e87674641e543c647f4347c",
      "pages": 18,
      "result": "rendered",
-     "sha256": "868f630d823dbcf7a7b2515433b846f167b63c1cf9ed67145e74ec3ffaea7e74",
+     "sha256": "659946b931df930891188a068ba641f552e98437364d35cd40ee57496183ded0",
      "source": "markdown",
-     "utc": "2026-09-22T17:38:12+00:00"
+     "utc": "2026-12-07T00:58:28+00:00"
     },
     "recover-source": {
      "previous_sha256": "6b38c3760fdde4cca32542942f2a2546eef8c88ee06be8a11b4d5b40d4bd174b",
@@ -5544,7 +5544,13 @@
    },
    "images": {
     "https://substackcdn.com/image/fetch/$s_!4roP!,w_2400,c_limit,f_auto,q_auto:good,fl_lossy/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9bd97f90-7ec1-4e18-bf95-a40b9addd80c_800x376.gif": {
-     "reason": "image HTTP status 0"
+     "bytes": 5988,
+     "height": 376,
+     "replay_url": "https://web.archive.org/web/20251022115416id_/https://substackcdn.com/image/fetch/$s_!4roP!,w_2400,c_limit,f_auto,q_auto:good,fl_lossy/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9bd97f90-7ec1-4e18-bf95-a40b9addd80c_800x376.gif",
+     "sha256": "2383958157b5581af93d9dca1b9c31eb9d352d68db1e927ca2b71e1fccacd6f6",
+     "snapshot": "20251022115416",
+     "source": "wayback-raw",
+     "width": 800
     },
     "https://substackcdn.com/image/fetch/$s_!LOG5!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7b2943f2-9010-4ba7-99c4-ba9d73398fac_1000x1000.png": {
      "bytes": 112677,
@@ -5559,7 +5565,13 @@
      "width": 549
     },
     "https://substackcdn.com/image/fetch/$s_!eNj-!,w_2400,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F63d73dbf-c78c-4545-a108-b57ba0ce1146_800x352.gif": {
-     "reason": "image HTTP status 0"
+     "bytes": 5128,
+     "height": 352,
+     "replay_url": "https://web.archive.org/web/20251212181113id_/https://substackcdn.com/image/fetch/$s_!eNj-!,w_2400,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F63d73dbf-c78c-4545-a108-b57ba0ce1146_800x352.gif",
+     "sha256": "928724dabc9062f9031c555e1800d7b0ad6d5b34cb061a69a34cc4a875692f05",
+     "snapshot": "20251212181113",
+     "source": "wayback-raw",
+     "width": 800
     },
     "https://substackcdn.com/image/fetch/$s_!eoA-!,w_2400,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb2e51882-3cd4-4089-93bb-bf5bfff4cb14_800x354.gif": {
      "bytes": 6930,
@@ -5576,7 +5588,10 @@
     "https://substackcdn.com/image/fetch/$s_!tpN0!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F11c0db46-ff2c-4a45-9576-8cddf7fd6132_800x406.gif": {
      "bytes": 15852,
      "height": 406,
+     "replay_url": "https://web.archive.org/web/20251212111753id_/https://substackcdn.com/image/fetch/$s_!tpN0!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F11c0db46-ff2c-4a45-9576-8cddf7fd6132_800x406.gif",
      "sha256": "5a512ba41038e84c5724f9a5e2dd88decba90a9e018acd1fcf0411863949bb1f",
+     "snapshot": "20251212111753",
+     "source": "wayback-raw",
      "width": 800
     }
    },
@@ -5658,10 +5673,10 @@
      "utc": "2026-08-03T17:24:33+00:00"
     },
     "images": {
-     "preserved": 5,
+     "preserved": 7,
      "result": "checked",
      "targets": 7,
-     "utc": "2026-09-23T11:16:48+00:00"
+     "utc": "2026-12-07T00:24:44+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -5669,14 +5684,14 @@
      "utc": "2026-09-22T12:01:17+00:00"
     },
     "pdf": {
-     "bytes": 419836,
+     "bytes": 430274,
      "file": "docs/archived-references/pdf/research/2023-black-lantern-security-blsops-introducing-badsecrets.pdf",
-     "inputs_sha256": "92af056025e6c22dd48f218de6dfbc6bd9582d9f99c26fb83eafa12b890679c7",
+     "inputs_sha256": "086024b6d0d235bf0d58c9eb11c20a93f55395258306b283d64267f4a0f19d58",
      "pages": 10,
      "result": "rendered",
-     "sha256": "b8408b27cd442c8be2b518a361d199ce843b5f721d901441f8820384803f7335",
+     "sha256": "ba4eae37ab30a9787f1dba4ac9a9d8c702b589ca03d8bf9f13e0170b72ae0725",
      "source": "markdown",
-     "utc": "2026-09-22T17:38:14+00:00"
+     "utc": "2026-12-07T00:24:56+00:00"
     },
     "render": {
      "depth": "full",
@@ -13903,7 +13918,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 2,
-     "utc": "2026-09-23T11:19:33+00:00"
+     "utc": "2026-12-07T00:31:57+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -18475,7 +18490,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 1,
-     "utc": "2026-09-23T11:20:15+00:00"
+     "utc": "2026-12-07T00:30:28+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -23115,7 +23130,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 2,
-     "utc": "2026-09-23T11:21:16+00:00"
+     "utc": "2026-12-07T00:32:14+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -28428,7 +28443,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 6,
-     "utc": "2026-09-23T11:24:39+00:00"
+     "utc": "2026-12-07T00:30:38+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -31446,7 +31461,7 @@
      "preserved": 2,
      "result": "checked",
      "targets": 3,
-     "utc": "2026-09-23T11:24:42+00:00"
+     "utc": "2026-12-07T00:30:40+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -32240,7 +32255,7 @@
      "preserved": 4,
      "result": "checked",
      "targets": 9,
-     "utc": "2026-09-23T11:24:58+00:00"
+     "utc": "2026-12-07T00:30:42+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -35160,7 +35175,7 @@
      "reason": "SVG is a script host and is never rasterised"
     },
     "https://cdn.prod.website-files.com/672b73a514e25dd5c8889d38/685424477127f68394d93ee3_threat%20on%20(1": {
-     "reason": "image HTTP status 0"
+     "reason": "image HTTP status 403"
     }
    },
    "kind": "article",
@@ -35244,7 +35259,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 2,
-     "utc": "2026-09-23T11:25:38+00:00"
+     "utc": "2026-12-07T00:30:51+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -35445,7 +35460,7 @@
      "preserved": 7,
      "result": "checked",
      "targets": 9,
-     "utc": "2026-09-23T11:25:38+00:00"
+     "utc": "2026-12-07T00:31:01+00:00"
     },
     "paper-search": {
      "reason": "ValueError: Invalid IPv6 URL",
@@ -57953,7 +57968,7 @@
      "preserved": 2,
      "result": "checked",
      "targets": 4,
-     "utc": "2026-09-23T11:31:10+00:00"
+     "utc": "2026-12-07T00:31:11+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -58134,7 +58149,7 @@
      "preserved": 2,
      "result": "checked",
      "targets": 4,
-     "utc": "2026-09-23T11:31:18+00:00"
+     "utc": "2026-12-07T00:31:21+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -58315,7 +58330,7 @@
      "preserved": 2,
      "result": "checked",
      "targets": 4,
-     "utc": "2026-09-23T11:31:21+00:00"
+     "utc": "2026-12-07T00:31:31+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -61262,7 +61277,7 @@
      "preserved": 3,
      "result": "checked",
      "targets": 5,
-     "utc": "2026-12-06T22:14:27+00:00"
+     "utc": "2026-12-07T00:32:31+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -61557,7 +61572,7 @@
      "preserved": 2,
      "result": "checked",
      "targets": 3,
-     "utc": "2026-12-06T22:14:37+00:00"
+     "utc": "2026-12-07T00:31:33+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -62600,9 +62615,9 @@
      "inputs_sha256": "3332fdd3c03eff971cb988c085be6eec6ceff87e97ec0a84011bba2325566312",
      "pages": 24,
      "result": "rendered",
-     "sha256": "efa2d4c899f9b364d57022c201397af291ae2b53086e232195e27e643ac9fcbd",
+     "sha256": "9b08b19cc448fa37c1e200307d8edba3fbe0eaf64e36b078f2e53f80847e1cd8",
      "source": "markdown",
-     "utc": "2026-09-22T17:43:44+00:00"
+     "utc": "2026-12-07T00:59:57+00:00"
     },
     "recover-source": {
      "previous_sha256": "b9fbf385cd53ac77ecf146d2c5ca9c9f9722625a667d10ed65982158184f2dda",
@@ -63002,9 +63017,9 @@
      "inputs_sha256": "f93edf9e7afac95bfaf1be7b6af20bda70b353ceffcc8cf4f0eae2fff26c16ab",
      "pages": 11,
      "result": "rendered",
-     "sha256": "6f167455e298caa70b6b69f5c3427060294444433f2856fa001eee1208632601",
+     "sha256": "610dee6db122acf0efd430fa6d0a7c49926b23b1651524e201387134566be9e8",
      "source": "markdown",
-     "utc": "2026-09-22T17:43:44+00:00"
+     "utc": "2026-12-07T01:00:00+00:00"
     },
     "recover-source": {
      "previous_sha256": "2f89086ba6ff2252093608b3772404c1728551149e34ba72f8d96ef12fa2803f",
@@ -63458,9 +63473,9 @@
      "inputs_sha256": "c4795cbd8103683e56dc78a29d74706be5ef4f5820fe0d726d5cfc78d58ada7d",
      "pages": 17,
      "result": "rendered",
-     "sha256": "32302bd4587f7a7570832eddb03a8e19a7b964e6321f0f23b41036fbd7424c5a",
+     "sha256": "1d256833945e1d7eaaf24505b82a9fc007efc543a829e3a9f60f21ae5d581d87",
      "source": "markdown",
-     "utc": "2026-09-22T17:43:46+00:00"
+     "utc": "2026-12-07T01:00:03+00:00"
     },
     "recover-source": {
      "previous_sha256": "fd74011ea2dd437ae1b58df467407ec5235e36ff9d64da5af33ca78261580542",
@@ -67415,7 +67430,7 @@
    },
    "images": {
     "https://i.sstatic.net/1lN2C.jpg?s=64": {
-     "reason": "image HTTP status 403"
+     "reason": "64x64 is furniture rather than a figure"
     },
     "https://lh3.googleusercontent.com/a-/AOh14GglkWcurR1od_OzOg75uxF3d_UwS_mm3OtQp-PjdQ=k-s64": {
      "reason": "64x64 is furniture rather than a figure"
@@ -67512,7 +67527,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 2,
-     "utc": "2026-09-23T11:32:20+00:00"
+     "utc": "2026-12-07T00:31:39+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -67579,10 +67594,10 @@
    },
    "images": {
     "https://i.sstatic.net/DIwx6.jpg?s=64": {
-     "reason": "image HTTP status 403"
+     "reason": "64x64 is furniture rather than a figure"
     },
     "https://i.sstatic.net/b4dhx.png?s=64": {
-     "reason": "image HTTP status 403"
+     "reason": "64x64 is furniture rather than a figure"
     }
    },
    "kind": "article",
@@ -67677,7 +67692,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 2,
-     "utc": "2026-09-23T11:32:20+00:00"
+     "utc": "2026-12-07T00:32:42+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -67750,10 +67765,10 @@
    },
    "images": {
     "https://i.sstatic.net/DIwx6.jpg?s=64": {
-     "reason": "image HTTP status 403"
+     "reason": "64x64 is furniture rather than a figure"
     },
     "https://i.sstatic.net/mZZN5.gif?s=64": {
-     "reason": "image HTTP status 403"
+     "reason": "64x64 is furniture rather than a figure"
     }
    },
    "kind": "article",
@@ -67847,7 +67862,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 2,
-     "utc": "2026-09-23T11:32:26+00:00"
+     "utc": "2026-12-07T00:32:52+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -77363,7 +77378,13 @@
    },
    "images": {
     "https://i0.wp.com/undercodetesting.com/wp-content/uploads/2025/04/RtXe0VuD4_response.jpeg?w=1200&ssl=1": {
-     "reason": "image HTTP status 404"
+     "bytes": 72910,
+     "height": 577,
+     "replay_url": "https://web.archive.org/web/20250422120502id_/https://i0.wp.com/undercodetesting.com/wp-content/uploads/2025/04/RtXe0VuD4_response.jpeg?w=1200&ssl=1",
+     "sha256": "d5679b0d07cf4b2363cba62e80e5ef1e6bf9bfbac2d1e81b41dcec2ce35525ad",
+     "snapshot": "20250422120502",
+     "source": "wayback-raw",
+     "width": 1100
     }
    },
    "kind": "article",
@@ -77444,10 +77465,10 @@
      "utc": "2026-08-03T17:28:32+00:00"
     },
     "images": {
-     "preserved": 0,
+     "preserved": 1,
      "result": "checked",
      "targets": 1,
-     "utc": "2026-09-23T13:24:54+00:00"
+     "utc": "2026-12-07T00:21:37+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -77455,14 +77476,19 @@
      "utc": "2026-09-22T12:04:14+00:00"
     },
     "pdf": {
-     "bytes": 95264,
+     "bytes": 167991,
      "file": "docs/archived-references/pdf/research/2025-undercode-testing-unauthenticated-rce-vulnerability-mojoportal-cms-cve-dire.pdf",
-     "inputs_sha256": "65537e072db4f68cc2b8434608c53d3b9ba5829a854a91fc8b88f1ac5496f894",
+     "inputs_sha256": "2096a596e59e9dcf748004104c35ad86152f307d50c0b71bba3fb0f2fa1bfc94",
      "pages": 4,
      "result": "rendered",
-     "sha256": "4e4b1825c25ca55a933b207286826ac9749623f60a62124c3b57a2a813ba0bbd",
+     "sha256": "6bdaf379b53f625c0fbfd63066b2833d20bea281068f41357e5be12707334299",
      "source": "markdown",
-     "utc": "2026-09-22T17:44:57+00:00"
+     "utc": "2026-12-07T00:21:53+00:00"
+    },
+    "pdf-pages": {
+     "pages": 4,
+     "result": "rendered",
+     "utc": "2026-12-07T00:26:09+00:00"
     },
     "render": {
      "depth": "full",
@@ -80151,7 +80177,7 @@
      "preserved": 0,
      "result": "checked",
      "targets": 26,
-     "utc": "2026-09-23T13:28:23+00:00"
+     "utc": "2026-12-07T00:39:47+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -80243,25 +80269,61 @@
    },
    "images": {
     "https://xzfile.aliyuncs.com/media/upload/picture/20181024195242-5091d134-d783-1.png": {
-     "reason": "image HTTP status 403"
+     "bytes": 35796,
+     "height": 375,
+     "replay_url": "https://web.archive.org/web/20191218180015id_/https://xzfile.aliyuncs.com/media/upload/picture/20181024195242-5091d134-d783-1.png",
+     "sha256": "a6317842da028141de6a1f4d6f64cbf4b07b9e4b25d663f0251f6f95a86efd42",
+     "snapshot": "20191218180015",
+     "source": "wayback-raw",
+     "width": 429
     },
     "https://xzfile.aliyuncs.com/media/upload/picture/20181024195249-548c31c6-d783-1.png": {
-     "reason": "image HTTP status 403"
+     "bytes": 32437,
+     "height": 268,
+     "replay_url": "https://web.archive.org/web/20191219180941id_/https://xzfile.aliyuncs.com/media/upload/picture/20181024195249-548c31c6-d783-1.png",
+     "sha256": "5ec210976c602ae806f5b1de3e80f082792b397564284716db2cc63d6d03c9e4",
+     "snapshot": "20191219180941",
+     "source": "wayback-raw",
+     "width": 734
     },
     "https://xzfile.aliyuncs.com/media/upload/picture/20181024195259-5a70194a-d783-1.png": {
      "reason": "image HTTP status 403"
     },
     "https://xzfile.aliyuncs.com/media/upload/picture/20181024195317-6531a9c0-d783-1.png": {
-     "reason": "image HTTP status 403"
+     "bytes": 122605,
+     "height": 332,
+     "replay_url": "https://web.archive.org/web/20191216065535id_/https://xzfile.aliyuncs.com/media/upload/picture/20181024195317-6531a9c0-d783-1.png",
+     "sha256": "0e2e0d93e150fbe335531430b60d61402355ecd947af445aa11c484f9ba48730",
+     "snapshot": "20191216065535",
+     "source": "wayback-raw",
+     "width": 1100
     },
     "https://xzfile.aliyuncs.com/media/upload/picture/20181024195326-6a6e6e28-d783-1.png": {
-     "reason": "image HTTP status 403"
+     "bytes": 158627,
+     "height": 618,
+     "replay_url": "https://web.archive.org/web/20191216123804id_/https://xzfile.aliyuncs.com/media/upload/picture/20181024195326-6a6e6e28-d783-1.png",
+     "sha256": "102be75fcf03812261d18e2be44e6c5159a31855628ae5d09650698f42b16fde",
+     "snapshot": "20191216123804",
+     "source": "wayback-raw",
+     "width": 1100
     },
     "https://xzfile.aliyuncs.com/media/upload/picture/20181024195342-744a0f1a-d783-1.png": {
-     "reason": "image HTTP status 403"
+     "bytes": 26470,
+     "height": 425,
+     "replay_url": "https://web.archive.org/web/20191219041954id_/https://xzfile.aliyuncs.com/media/upload/picture/20181024195342-744a0f1a-d783-1.png",
+     "sha256": "78e6c58ee7156b7de323e843ea7831ca1f2c4476723b1c5e3d82400b84ca6372",
+     "snapshot": "20191219041954",
+     "source": "wayback-raw",
+     "width": 675
     },
     "https://xzfile.aliyuncs.com/media/upload/picture/20181024195351-7980332e-d783-1.png": {
-     "reason": "image HTTP status 403"
+     "bytes": 44845,
+     "height": 489,
+     "replay_url": "https://web.archive.org/web/20191217190251id_/https://xzfile.aliyuncs.com/media/upload/picture/20181024195351-7980332e-d783-1.png",
+     "sha256": "70e4e257816ac77d2142fd6f4d9e5689cdebeaaa0bc392b7924e62c6e5c8e332",
+     "snapshot": "20191217190251",
+     "source": "wayback-raw",
+     "width": 675
     }
    },
    "kind": "article",
@@ -80352,10 +80414,10 @@
      "wall_seen": false
     },
     "images": {
-     "preserved": 0,
+     "preserved": 6,
      "result": "checked",
      "targets": 7,
-     "utc": "2026-09-23T13:28:23+00:00"
+     "utc": "2026-12-07T00:35:26+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -80363,14 +80425,14 @@
      "utc": "2026-09-22T12:04:14+00:00"
     },
     "pdf": {
-     "bytes": 156034,
+     "bytes": 577554,
      "file": "docs/archived-references/pdf/research/xz-aliyun-com-hitcon-ctf-2018-why-so-serials-writeup.pdf",
-     "inputs_sha256": "97ba0e9d2e411d4fb2ae66033c0d2b0e49c7d129f5b00f6395f29c9465d52594",
-     "pages": 6,
+     "inputs_sha256": "780063cff75f11e7338b7e983bc51c443723fc24b8799e3280fe16901bd8eef3",
+     "pages": 9,
      "result": "rendered",
-     "sha256": "4df8d9368fd51fbee8100ea90b7a964306e0f9a2c8d77e11ba44de8b8f86c2a3",
+     "sha256": "e3c621f74fe1bd72cf91bcacfec6b18a4f4b6c8125e9974e62e6d7c224605477",
      "source": "markdown",
-     "utc": "2026-09-22T17:45:13+00:00"
+     "utc": "2026-12-07T00:35:38+00:00"
     },
     "recover-english": {
      "previous_sha256": "35ed73b972ae31e5efe68a5c36040a50a44bbad60f982b53df1a5e2aca2732dd",
@@ -80877,7 +80939,7 @@
      "preserved": 20,
      "result": "checked",
      "targets": 22,
-     "utc": "2026-09-23T13:28:34+00:00"
+     "utc": "2026-12-07T00:33:09+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",
@@ -87165,7 +87227,7 @@
      "preserved": 3,
      "result": "checked",
      "targets": 13,
-     "utc": "2026-09-23T13:31:19+00:00"
+     "utc": "2026-12-07T00:31:41+00:00"
     },
     "paper-search": {
      "reason": "No unambiguous same-document PDF in the stored page; live publisher/author search may find one.",

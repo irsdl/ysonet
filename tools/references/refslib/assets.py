@@ -2,7 +2,32 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from . import fetcher, images, isolation, layout, linked_documents, manifest as state, preservation
+from . import fetcher, images, isolation, layout, linked_documents, manifest as state, preservation, wayback
+
+
+def wayback_figure(url, client, tries=3):
+    """Recover the exact raster URL from a raw Wayback replay, if available.
+
+    The CDX result is only a lead. Check its identity, decode the replay inside
+    the image worker, and retain pixels alone. A missing or unusable snapshot
+    never replaces the publisher image or clears its documented gap.
+    """
+    attempted = 0
+    for candidate in wayback.ranked(url, client):
+        if not wayback.same_target(url, candidate.original):
+            continue
+        attempted += 1
+        try:
+            response = client.get(candidate.replay_url, max_bytes=images.MAX_SOURCE_BYTES)
+            if response.status == 200:
+                clean, width, height = images.sanitise(response.body)
+                return clean, width, height, candidate
+        except Exception:
+            # A replay can fail independently of the index; try the next one.
+            pass
+        if attempted >= tries:
+            break
+    return None
 
 
 def papers(args):
@@ -76,6 +101,13 @@ def figures(args):
     from concurrent.futures import ThreadPoolExecutor
     root, config, manifest, store = preservation.context()
     client = fetcher.Fetcher(timeout=args.timeout, per_host_gap=args.gap)
+    selected = preservation.selected(manifest, args.only, args.limit)
+    if getattr(args, "wayback_missing", False) and args.only:
+        exact = [row for row in selected if row[0] == args.only]
+        if exact:
+            selected = exact
+    if getattr(args, "wayback_missing", False) and (not args.only or len(selected) != 1):
+        raise ValueError("--wayback-missing requires --only matching exactly one reference")
     kept = failed = remaining = 0
     def capture(row):
         key, entry = row
@@ -93,8 +125,19 @@ def figures(args):
             previous = records.get(target) or {}
             if store.has(previous.get("sha256")) and not args.force:
                 continue
-            if previous.get("reason") and not args.force and not getattr(args, "retry_missing", False):
+            if (previous.get("reason") and not args.force
+                    and not (getattr(args, "retry_missing", False)
+                             or getattr(args, "wayback_missing", False))):
                 continue
+            # A historical replay cannot turn page furniture or an SVG into a
+            # usable raster. Keep these recorded gaps for separate review.
+            if (getattr(args, "wayback_missing", False) and not args.force
+                    and ("furniture" in previous.get("reason", "")
+                         or "SVG is a script host" in previous.get("reason", "")
+                         or urlsplit(target).path.lower().endswith(".svg"))):
+                continue
+            url = ""
+            provenance = {}
             try:
                 if total >= images.MAX_EMBEDDED_BYTES:
                     raise ValueError("embedded image budget reached")
@@ -105,10 +148,29 @@ def figures(args):
                 if response.status != 200:
                     raise ValueError("image HTTP status %d" % response.status)
                 clean, width, height = images.sanitise(response.body)
+            except Exception as error:
+                recovered = None
+                if (getattr(args, "wayback_missing", False) and url
+                        and "embedded image budget" not in str(error)
+                        and "furniture" not in str(error)
+                        and "SVG is a script host" not in str(error)):
+                    try:
+                        recovered = wayback_figure(url, client)
+                    except wayback.LookupFailed:
+                        pass
+                if recovered is None:
+                    refused += 1
+                    if not store.has(previous.get("sha256")):
+                        records[target] = {"reason": str(error)[:180]}
+                    continue
+                clean, width, height, snapshot = recovered
+                provenance = {"source": "wayback-raw", "snapshot": snapshot.timestamp,
+                              "replay_url": snapshot.replay_url}
+            try:
                 if total + len(clean) > images.MAX_EMBEDDED_BYTES:
                     raise ValueError("embedded image budget reached")
                 records[target] = {"sha256": store.put(clean), "bytes": len(clean),
-                                   "width": width, "height": height}
+                                   "width": width, "height": height, **provenance}
                 total += len(clean)
                 captured += 1
             except Exception as error:
@@ -118,7 +180,7 @@ def figures(args):
         return key, (records, len(targets), captured, refused)
     # Parsing and retrieval are isolated; only the controller records results.
     with ThreadPoolExecutor(max_workers=getattr(args, "jobs", 4)) as pool:
-        for key, result in pool.map(capture, preservation.selected(manifest, args.only, args.limit)):
+        for key, result in pool.map(capture, selected):
             if result is None:
                 continue
             records, count, captured, refused = result
@@ -154,4 +216,5 @@ def add_commands(subparsers):
         else:
             parser.add_argument("--jobs", type=int, choices=range(1, 5), default=4)
             parser.add_argument("--retry-missing", action="store_true", help="Retry previously unavailable figures while keeping successful captures.")
+            parser.add_argument("--wayback-missing", action="store_true", help="For one reference, try exact raw Wayback captures after a raster fetch fails.")
         parser.set_defaults(handler=handler)

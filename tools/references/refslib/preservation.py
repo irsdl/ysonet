@@ -24,6 +24,24 @@ def selected(manifest, only="", limit=None):
     return rows if limit is None else rows[:limit]
 
 
+def stored_hashes(entry):
+    """Hashes naming acquired bytes, including nested papers and figures.
+
+    Published PDF and review hashes live under ``steps``/``review`` and name
+    tracked files rather than content-store objects, so they stay out of this
+    inventory.
+    """
+    for field, value in entry.items():
+        if field.endswith("_sha256") and value:
+            yield field, value
+    paper = (entry.get("paper") or {}).get("sha256")
+    if paper:
+        yield "paper.sha256", paper
+    for target, item in (entry.get("images") or {}).items():
+        if item.get("sha256"):
+            yield "images." + target, item["sha256"]
+
+
 def write_bytes(path, body):
     """Atomic replacement; interrupted runs keep the previous complete file."""
     import os
@@ -307,8 +325,11 @@ def reports(root, config, manifest, store):
         reviewed = path.is_file() and review.get("markdown_sha256") == hashlib.sha256(path.read_bytes()).hexdigest()
         if not reviewed:
             groups["review-gaps"].append((key, "Check full source coverage, identity, prose, code, tables, figures and English; conversion alone is not review."))
-        missing = [field for field in ("raw_sha256", "content_sha256", "translation_sha256")
-                   if entry.get(field) and not store.has(entry[field])]
+        missing = [field for field, digest in stored_hashes(entry) if not store.has(digest)]
+        image_count = sum(field.startswith("images.") for field in missing)
+        missing = [field for field in missing if not field.startswith("images.")]
+        if image_count:
+            missing.append("%d image object(s) missing" % image_count)
         if not entry.get("raw_sha256"):
             missing.append("raw source was not preserved")
         if missing:

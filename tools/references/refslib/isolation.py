@@ -168,7 +168,12 @@ def call(operation, *args, **kwargs):
             out.seek(0)
             raw = out.read(LIMIT + 1)
             if done.returncode or len(raw) > LIMIT:
-                raise toolbox.Unavailable("isolated source operation failed: " + operation)
+                err.seek(0)
+                detail = err.read(500).decode("utf-8", "replace").strip()
+                raise toolbox.Unavailable(
+                    "isolated source operation failed: %s (exit %s%s)" % (
+                        operation, done.returncode,
+                        "; " + detail if detail else ""))
         try:
             reply = json.loads(raw)
             if not isinstance(reply, dict):

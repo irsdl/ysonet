@@ -70,6 +70,7 @@ python tools/references/refs.py translate --apply --only <url>
 python tools/references/refs.py render --only <url>
 python tools/references/refs.py papers --only <url>
 python tools/references/refs.py images --only <url>
+python tools/references/refs.py images --only <url> --wayback-missing
 python tools/references/refs.py pdf --only <url>
 python tools/references/refs.py historical-urls --only <url>
 python tools/references/refs.py wayback --only <url>
@@ -108,6 +109,10 @@ their PDF is a reading copy, never a claim to preserve the audiovisual recording
    a lead's identity, then pass a selected replay to `wayback --replay-url`.
    Discovery results are never accepted automatically. Preserve canonical
    citations, retrieval routes, dates, hashes and snapshot timestamps.
+   For failed raster figures in one document, `images --only <url>
+   --wayback-missing` checks exact raw image replays after the live fetch. The
+   isolated worker decodes and re-encodes any result; a missing replay leaves
+   the recorded figure gap intact. Reprint that PDF and rerun `index`.
 5. For unreadable PDFs, render page images in Docker and recover every affected
    page, including listings, diagrams and captions. See
    [conditional recipes](references/pipeline-recipes.md).

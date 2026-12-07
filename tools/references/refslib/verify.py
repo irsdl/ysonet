@@ -522,11 +522,11 @@ def _check_store(manifest, store, workspace_cache=False):
     findings = []
     referenced = set()
     named = []
+    from . import preservation
     for key, entry in (manifest.data.get("urls") or {}).items():
-        for field, value in entry.items():
-            if field.endswith("_sha256") and value:
-                referenced.add(value)
-                named.append((key, value))
+        for _field, value in preservation.stored_hashes(entry):
+            referenced.add(value)
+            named.append((key, value))
     if named and not store.has_object_directory():
         return [Finding(
             "fail", STORE_UNAVAILABLE,

@@ -116,6 +116,10 @@ Run `images --only <url>` to collect supported raster figures, then `pdf --only
 and appended data. SVG is refused by the raster route. Missing, refused or
 budget-limited figures remain explicit gaps. Offline printing cannot fetch a
 remote asset; it uses stored images and labels unavailable ones with their links.
+For a failed raster URL, retry one reference with `images --only <url>
+--wayback-missing`. It tests exact raw Wayback captures, retains snapshot
+provenance for any recovered pixels, and leaves unsupported or missing figures
+as explicit gaps. Then reprint that PDF and run `index`.
 
 Do not claim image re-encoding removes every hidden signal or makes content safe.
 Never run an example program to recreate a figure.

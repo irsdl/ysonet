@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from refslib import manifest as manifest_module
+from refslib import manifest as manifest_module, preservation
 from refslib import verify
 from refslib.store import Store
 
@@ -132,6 +132,22 @@ class TestManifestAndStore(unittest.TestCase):
         self.manifest.record("https://example.org/a", "check", status="ok")
         findings = verify._check_store(self.manifest, self.store)
         self.assertTrue(any("missing store object" in item.what for item in findings))
+
+    def test_nested_paper_and_image_objects_are_checked_and_reported(self):
+        (self.root / "store" / "objects").mkdir(parents=True)
+        url = "https://example.org/a"
+        entry = self.manifest.entry(url)
+        entry.update({"slug": "a", "grade": "research", "depth": "full",
+                      "raw_sha256": self.store.put(b"source"),
+                      "paper": {"sha256": "1" * 64},
+                      "images": {"https://example.org/figure.png": {"sha256": "2" * 64}}})
+        findings = verify._check_store(self.manifest, self.store)
+        self.assertEqual(sum(item.what == "missing store object" for item in findings), 2)
+        groups = preservation.reports(self.root, {"archive_dir": "archive"},
+                                      self.manifest, self.store)
+        reason = dict(groups["store-gaps"])[url]
+        self.assertIn("paper.sha256", reason)
+        self.assertIn("1 image object(s) missing", reason)
 
     def test_an_absent_store_is_one_setup_failure(self):
         for suffix in ("a", "b"):

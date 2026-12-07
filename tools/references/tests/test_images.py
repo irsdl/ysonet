@@ -8,9 +8,12 @@ written back out as a new file.
 from . import support  # noqa: F401
 
 import io
+import json
 import unittest
+from argparse import Namespace
+from unittest.mock import patch
 
-from refslib import images
+from refslib import assets, fetcher, images, wayback
 
 
 def raster(width=800, height=600, colour=(30, 40, 50), **save):
@@ -147,6 +150,62 @@ class TestEmbedding(unittest.TestCase):
     def test_a_data_uri_is_what_the_renderer_gets(self):
         clean, _width, _height = images.sanitise(raster())
         self.assertTrue(images.data_uri(clean).startswith("data:image/jpeg;base64,"))
+
+
+class TestWaybackFigureRecovery(unittest.TestCase):
+
+    def test_exact_only_url_wins_over_substring_matches(self):
+        exact = "https://example.test/research"
+        rows = [(exact, {}), (exact + "/child", {})]
+        args = Namespace(only=exact, limit=None, timeout=1, gap=0,
+                         wayback_missing=True, force=False, retry_missing=False,
+                         jobs=1)
+        with patch.object(assets.preservation, "context", return_value=(None, None, None, None)), \
+             patch.object(assets.preservation, "selected", return_value=rows), \
+             patch.object(assets.preservation, "choose_pdf", return_value=("original-pdf", None)) as choose:
+            self.assertEqual(assets.figures(args), 0)
+        self.assertEqual(choose.call_count, 1)
+
+    def test_exact_raw_replay_is_sanitised_after_a_bad_capture(self):
+        url = "https://example.test/research/diagram.png"
+        old = wayback.Snapshot("20200101000000", 3000, url)
+        good = wayback.Snapshot("20210101000000", 2000, url)
+        wrong = wayback.Snapshot("20220101000000", 4000,
+                                 "https://example.test/other.png")
+
+        class Client:
+            calls = []
+
+            def get(self, request, max_bytes=0):
+                self.calls.append((request, max_bytes))
+                if "/cdx/search/cdx?" in request:
+                    rows = [["timestamp", "original", "length", "statuscode"]]
+                    rows += [[s.timestamp, s.original, str(s.length), "200"]
+                             for s in (old, good, wrong)]
+                    return fetcher.Response(request, 200, {}, json.dumps(rows).encode(), [])
+                body = b"<html>missing</html>" if request == old.replay_url else raster()
+                return fetcher.Response(request, 200, {}, body, [])
+
+        client = Client()
+        clean, width, height, selected = assets.wayback_figure(url, client)
+        self.assertEqual(selected.timestamp, good.timestamp)
+        self.assertEqual((width, height), (800, 600))
+        self.assertTrue(clean.startswith(b"\xff\xd8\xff"))
+        self.assertNotIn(wrong.replay_url, [call[0] for call in client.calls])
+        self.assertIn((good.replay_url, images.MAX_SOURCE_BYTES), client.calls)
+
+    def test_no_usable_capture_leaves_the_gap(self):
+        url = "https://example.test/research/diagram.png"
+
+        class Client:
+            def get(self, request, max_bytes=0):
+                if "/cdx/search/cdx?" in request:
+                    rows = [["timestamp", "original", "length", "statuscode"],
+                            ["20200101000000", url, "500", "200"]]
+                    return fetcher.Response(request, 200, {}, json.dumps(rows).encode(), [])
+                return fetcher.Response(request, 404, {}, b"", [])
+
+        self.assertIsNone(assets.wayback_figure(url, Client()))
 
 
 if __name__ == "__main__":
